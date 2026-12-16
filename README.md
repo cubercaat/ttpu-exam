@@ -2,7 +2,7 @@
 
 Matematika 1, Fizika 1 va Ingliz tili 1 fanlaridan finalga tayyorlanish uchun test sayti.
 
-**Saytni ochish:** https://cubercaat.github.io/matematika-1-final/
+**Saytni ochish:** https://cubercaat.github.io/ttpu-exam/
 
 Zafarga rahmat deyishni unutmang!
 
