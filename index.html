@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika 1 — Final tayyorgarlik</title>
+<meta name="claude:search" content="Interactive exam trainer for a first-semester university Mathematics 1 final, with 100 multiple-choice questions in 20 topics. Practice by topic, take a timed 12-question mock exam, drill hard questions, and review a mistake notebook styled like lined paper. Uzbek interface with short solution hints, like a quiz app or flashcard trainer.">
+<meta name="description" content="Matematika 1 finaliga tayyorgarlik: 100 ta savol, 20 mavzu, imtihon rejimi va xato daftar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fc,#0a0f24);--ink:light-dark(#0d1330,#eef1fb);--mut:light-dark(#5b6481,#9aa3c2);
+--navy:#0b1a5c;--blue:#2f55ff;--acc:#ffd84a;--card:light-dark(#ffffff,#131a38);--line:light-dark(#e1e5f2,#262f58);
+--ok:light-dark(#0a7d42,#4ee08f);--okbg:light-dark(#e3f7ec,#10301f);--bad:light-dark(#d1182b,#ff7d88);--badbg:light-dark(#fde8eb,#3a141b);
+--paper:light-dark(#fffdf6,#141a33);--rule:light-dark(#d7e2f5,#243058);--margin:light-dark(#f2a3a8,#7a2c3a);
+--sh:0 1px 2px rgba(13,19,48,.06),0 8px 24px rgba(13,19,48,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:26px 0 34px}
+.hero svg.bgm{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:40px;padding:6px 14px 6px 6px;font-weight:700;font-size:14px}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--navy);display:grid;place-items:center;font-style:normal;font-family:Unbounded;font-size:14px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);line-height:1.04;margin:16px 0 12px;font-weight:800}
+.hero h1 span{color:var(--acc)}
+.hero p.lead{margin:0 0 20px;color:#cdd5ff;max-width:52ch;font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.b1{background:var(--acc);color:var(--navy);font-weight:800;border-radius:14px;padding:14px 22px;min-height:48px;font-size:16px}
+.b2{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;font-weight:700;border-radius:14px;padding:14px 20px;min-height:48px}
+.b1:hover{filter:brightness(1.05)}.b2:hover{background:rgba(255,255,255,.18)}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;backdrop-filter:blur(4px)}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{width:150px;height:150px;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font-family:Unbounded;font-size:34px;line-height:1}
+.ring .c small{display:block;font-size:12px;color:#cdd5ff;margin-top:4px}
+.kv{display:grid;gap:10px}
+.kv div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.18);padding-bottom:8px}
+.kv div:last-child{border:0;padding:0}
+.kv span{color:#cdd5ff;font-size:14px}.kv b{font-family:Unbounded;font-size:18px}
+.cd{grid-column:1/-1;background:var(--acc);color:var(--navy);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;text-align:center}
+
+/* sections */
+main{padding:26px 0 40px}
+.sec{margin:0 0 34px}
+.sec h2{font-size:22px;margin:0 0 4px}
+.sec p.sub{margin:0 0 14px;color:var(--mut)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mode{background:var(--card);border-radius:18px;padding:18px;text-align:left;box-shadow:var(--sh);border:1px solid var(--line);display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 14px;align-items:start;min-height:96px;transition:transform .15s,box-shadow .15s}
+.mode:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(13,19,48,.12)}
+.mode:disabled{opacity:.55;cursor:default}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;grid-row:span 2}
+.ic svg{width:26px;height:26px}
+.mode b{font-size:17px;font-weight:800}
+.mode span.d{color:var(--mut);font-size:14px}
+.mode .n{font-family:Unbounded;font-size:13px;background:var(--bg);border-radius:20px;padding:2px 9px;margin-left:6px}
+.i1{background:#e6ebff;color:#2f55ff}.i2{background:#fff3c4;color:#8a6400}.i3{background:#fde6e8;color:#c3192b}.i4{background:#e2f6ea;color:#0a7d42}.i5{background:#efe6ff;color:#6a35d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .i1{background:#1c2a6b;color:#9fb2ff}:root:not([data-theme=light]) .i2{background:#3d3410;color:#ffd84a}:root:not([data-theme=light]) .i3{background:#3d1820;color:#ff8d96}:root:not([data-theme=light]) .i4{background:#123526;color:#5fe39b}:root:not([data-theme=light]) .i5{background:#2c1d54;color:#c4a6ff}}
+:root[data-theme=dark] .i1{background:#1c2a6b;color:#9fb2ff}:root[data-theme=dark] .i2{background:#3d3410;color:#ffd84a}:root[data-theme=dark] .i3{background:#3d1820;color:#ff8d96}:root[data-theme=dark] .i4{background:#123526;color:#5fe39b}:root[data-theme=dark] .i5{background:#2c1d54;color:#c4a6ff}
+
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grp{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--sh);border:1px solid var(--line)}
+.grp h3{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.grp h3 small{font-family:Manrope;color:var(--mut);font-weight:700}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border-radius:12px;min-height:44px}
+.tp:hover{background:var(--bg)}
+.tp b{font-weight:700;font-size:15px}
+.tp small{color:var(--mut);font-size:13px;font-weight:700}
+.tb{grid-column:1/-1;height:6px;background:var(--line);border-radius:4px;overflow:hidden}
+.tb i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#5fd0ff);border-radius:4px}
+
+/* quiz */
+.qtop{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px}
+.qbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qbar .grow{flex:1}
+.ghost{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:6px 12px;font-size:14px;font-weight:800}
+.timer{background:var(--acc);color:var(--navy);border-color:var(--acc);font-family:Unbounded;font-size:13px}
+.prog{height:8px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.qwrap{max-width:820px;margin:0 auto}
+.qcard{background:var(--card);border-radius:20px;padding:20px;margin:8px 0 14px;box-shadow:var(--sh);border:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:12px;font-weight:800;border-radius:20px;padding:3px 10px;background:var(--bg);color:var(--mut)}
+.chip.d4{background:#fde6e8;color:#c3192b}.chip.d3{background:#fff3c4;color:#8a6400}.chip.d2{background:#e6ebff;color:#2f55ff}.chip.d1{background:#e2f6ea;color:#0a7d42}
+.qtext{font-size:19px;overflow-x:auto;overflow-y:hidden;padding-block:4px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;min-height:56px;overflow-x:auto;overflow-y:hidden;transition:border-color .15s,background .15s,transform .1s}
+.opt .l{width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-weight:800;font-family:Unbounded;font-size:13px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt.sel{border-color:var(--blue);background:light-dark(#eef2ff,#1a2557)}.opt.sel .l{background:var(--blue);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .l{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.opt .mk{font-weight:800;font-size:18px}
+.hint{margin-top:14px;border-radius:16px;padding:14px 16px;overflow-x:auto;overflow-y:hidden;border:1px solid var(--line)}
+.hint.ok{background:var(--okbg);border-color:transparent}.hint.bad{background:var(--badbg);border-color:transparent}
+.hint b.t{display:block;font-family:Unbounded;font-size:15px;margin-bottom:6px}
+.hint .nb{font-size:13px;color:var(--mut);margin-top:8px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border-radius:14px;padding:12px 24px;font-weight:800;min-height:48px}
+.btn:hover{filter:brightness(1.08)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dot{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:800}
+.dot.a{background:var(--blue);color:#fff;border-color:var(--blue)}
+.dot.cur{outline:3px solid var(--acc);outline-offset:1px}
+.keys{color:var(--mut);font-size:13px;margin-top:14px;text-align:center}
+
+/* result */
+.res{background:var(--navy);color:#fff;border-radius:24px;padding:26px;text-align:center;margin:10px 0 22px;position:relative;overflow:hidden}
+.res .big{font-family:Unbounded;font-size:clamp(48px,10vw,76px);font-weight:800;line-height:1}
+.res .big span{color:var(--acc)}
+.res p{color:#cdd5ff;margin:10px 0 18px}
+.res .cta{justify-content:center}
+.rv{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.rv.ok{border-left-color:var(--ok)}.rv.bad{border-left-color:var(--bad)}
+.rv small{color:var(--mut);font-weight:700}
+.rv .a{margin-top:6px;font-size:15px}
+
+/* notebook */
+.nbhead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:6px 0 16px}
+.nbhead h2{font-size:clamp(24px,4vw,34px);margin:0}
+.paper{background:var(--paper);border-radius:6px 20px 20px 6px;box-shadow:var(--sh);border:1px solid var(--line);position:relative;padding:8px 18px 18px 58px;
+background-image:linear-gradient(90deg,transparent 42px,var(--margin) 42px,var(--margin) 44px,transparent 44px),repeating-linear-gradient(var(--paper) 0 31px,var(--rule) 31px 32px)}
+.paper:before{content:"";position:absolute;left:14px;top:18px;bottom:18px;width:12px;background:radial-gradient(circle,var(--bg) 5px,transparent 6px) 0 0/12px 46px repeat-y}
+.entry{padding:14px 0;border-bottom:2px dashed var(--rule);overflow-x:auto;overflow-y:hidden}
+.entry:last-child{border:0}
+.entry .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
+.entry .hw{font-family:Caveat,cursive;font-size:22px;color:var(--blue);line-height:1.2;margin-top:6px}
+.entry .ans{margin-top:6px}
+.entry .ans b{color:var(--ok)}
+.entry .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sm{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px;min-height:40px}
+.empty{text-align:center;padding:40px 10px;font-family:Caveat,cursive;font-size:28px;color:var(--mut)}
+.x{font-size:12px;font-weight:800;background:var(--badbg);color:var(--bad);border-radius:20px;padding:2px 9px}
+
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:20}
+.katex{font-size:1.05em}
+
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.panel{grid-template-columns:120px minmax(0,1fr)}.ring,.ring svg{width:120px;height:120px}.ring .c b{font-size:28px}}
+@media(max-width:420px){.panel{grid-template-columns:minmax(0,1fr);justify-items:center}.kv{width:100%}.opt{grid-template-columns:34px minmax(0,1fr) auto;padding:9px 10px}.qtext{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
+.opt.ok{animation:pop .3s}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+<svg class="bgm" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.2">
+<g opacity=".7"><path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200"/><path d="M80 0V420M200 0V420M320 0V420M440 0V420M560 0V420M680 0V420M800 0V420M920 0V420M1040 0V420M1160 0V420"/></g>
+<path d="M640 360 C 720 100, 820 100, 900 240 S 1080 380, 1180 60" stroke="#ffd84a" stroke-width="3"/>
+<circle cx="1000" cy="150" r="70"/><path d="M930 150H1070M1000 80V220"/>
+<g fill="#fff" stroke="none" font-family="serif" font-style="italic" font-size="30" opacity=".9"><text x="700" y="80">∫</text><text x="1080" y="300">lim</text><text x="760" y="380">det A</text><text x="1090" y="120">eˣ</text><text x="860" y="60">π</text><text x="40" y="400">Σ</text></g>
+</svg>
+<div class="wrap">
+<div>
+<span class="brand"><i>Z</i>Zafar tayyorladi · TTPU</span>
+<h1>Matematika 1 finaliga <span>tayyormisiz?</span></h1>
+<p class="lead">Kurs bo'yicha 100 ta namunaviy savol, 20 mavzu. Imtihondagidek variantlar aralashadi, har bir xatoga qisqa yechim va o'z xato daftaringiz bor.</p>
+<div class="cta"><button class="b1" id="hExam">Imtihonni boshlash</button><button class="b2" id="hAll">Mashq qilish</button></div>
+</div>
+<div class="panel">
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="rArc" cx="60" cy="60" r="52" stroke="#ffd84a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c"><div><b id="rPct">0%</b><small>o'zlashtirildi</small></div></div></div>
+<div class="kv">
+<div><span>To'g'ri yechilgan</span><b id="sDone">0/100</b></div>
+<div><span>Xato daftarda</span><b id="sBad">0</b></div>
+<div><span>Eng yaxshi imtihon</span><b id="sBest">–</b></div>
+</div>
+<div class="cd" id="cd" hidden></div>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="home">
+<div class="sec">
+<h2>Qanday mashq qilasiz?</h2>
+<p class="sub">Imtihon 12 savoldan iborat, har biri 2 ball, 50 daqiqa.</p>
+<div class="modes">
+<button class="mode" id="mExam"><span class="ic i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><b>Imtihon rejimi</b><span class="d">12 savol, 50 daqiqa, oxirida ball</span></button>
+<button class="mode" id="mBook"><span class="ic i3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/></svg></span><b>Xato daftar <span class="n" id="nBook">0</span></b><span class="d">Xato qilganlaringiz va yechimlari</span></button>
+<button class="mode" id="mHard"><span class="ic i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><b>Qiyin savollar <span class="n" id="nHard">17</span></b><span class="d">Eng qiyin daraja, alohida</span></button>
+<button class="mode" id="mAll"><span class="ic i4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Hamma 100 ta</b><span class="d">Aralash tartibda, darhol javob</span></button>
+<button class="mode" id="mNew"><span class="ic i5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>Yechilmaganlar <span class="n" id="nNew">100</span></b><span class="d">Hali ishlamagan savollaringiz</span></button>
+</div>
+</div>
+<div class="sec">
+<h2>Mavzular</h2>
+<p class="sub">LMS'dagi tartibda, 4 bo'limga ajratilgan.</p>
+<div class="groups" id="groups"></div>
+</div>
+</section>
+
+<section id="quiz" hidden>
+<div class="qwrap">
+<div class="qtop">
+<div class="qbar"><button class="ghost" id="back">← Chiqish</button><span class="grow"></span><span class="pill" id="qTitle"></span><span class="pill" id="qPos"></span><span class="pill timer" id="timer" hidden></span></div>
+<div class="prog"><i id="qProg"></i></div>
+<div class="dots" id="dots" hidden></div>
+</div>
+<div class="qcard"><div class="meta" id="qMeta"></div><div class="qtext" id="qText"></div></div>
+<div class="opts" id="opts"></div>
+<div id="hint"></div>
+<div class="nav"><button class="ghost" id="prev">← Oldingi</button><button class="btn" id="next">Keyingi →</button></div>
+<p class="keys">Klaviatura: 1–5 javob, Enter keyingi savol.</p>
+</div>
+</section>
+
+<section id="result" hidden></section>
+
+<section id="book" hidden>
+<div class="nbhead"><div><button class="ghost" id="bBack">← Bosh sahifa</button><h2 style="margin-top:14px">Xato daftar</h2><p class="sub" style="margin:4px 0 0;color:var(--mut)">Xato qilgan savol shu yerga yoziladi. Uni ketma-ket 2 marta to'g'ri ishlasangiz, daftardan o'chadi.</p></div><button class="btn" id="bRedo">Hammasini qayta ishlash</button></div>
+<div class="paper" id="paper"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span><b>Zafar</b> tayyorladi · Matematika 1 · TTPU, 1-semestr</span><span>Natijalar faqat sizning brauzeringizda saqlanadi. <button class="sm" id="reset">Qaytadan boshlash</button></span></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const R=String.raw;
+const pm=(rows)=>R`\begin{pmatrix}`+rows.map(r=>r.join('&')).join(R`\\`)+R`\end{pmatrix}`;
+// q: question, o: options (o[0] is correct), t: topic id, d: difficulty 1-4, h: hint (Uzbek)
+const Q=[
+{n:1,t:0,d:1,q:R`Let $A=\{1,2,3,6\}$ and $B=\{3,4,5,6\}$. Find $A\cap B$.`,o:[R`$\{3,6\}$`,R`$\{1,2\}$`,R`$\{4,5\}$`,R`$\{1,2,3,4,5,6\}$`],h:R`Kesishma $\cap$ = ikkala to'plamda ham bor elementlar: 3 va 6.`},
+{n:2,t:1,d:1,q:R`Evaluate $\sqrt{(-13)^2}$.`,o:[R`$13$`,R`$-13$`,R`$169$`,R`$\pm13$`],h:R`$\sqrt{a^2}=|a|$, ildiz hech qachon manfiy emas: $|-13|=13$.`},
+{n:3,t:2,d:1,q:R`Combine like terms in $5x^7+3x^7$.`,o:[R`$8x^7$`,R`$8x^{14}$`,R`$15x^7$`,R`$2x^7$`],h:R`O'xshash hadlarni qo'shganda faqat koeffitsiyentlar qo'shiladi, daraja o'zgarmaydi.`},
+{n:4,t:4,d:1,q:R`Evaluate $\dfrac{14!}{2!\,12!}$.`,o:[R`$91$`,R`$182$`,R`$14$`,R`$78$`],h:R`$\frac{14!}{2!12!}=\frac{14\cdot13}{2}=91$.`},
+{n:5,t:5,d:1,q:R`Solve $6x-3=63$.`,o:[R`$x=11$`,R`$x=10$`,R`$x=-11$`,R`$x=66$`],h:R`$6x=66\Rightarrow x=11$.`},
+{n:6,t:7,d:1,q:R`Find $A+B$ for $A=${pm([[4,1],[3,2]])}$ and $B=${pm([[5,9],[0,7]])}$.`,o:[`$${pm([[9,10],[3,9]])}$`,`$${pm([[-9,-10],[-3,-9]])}$`,`$${pm([[9,3],[10,9]])}$`,`$${pm([[10,10],[3,10]])}$`],h:R`Mos o'rindagi elementlar qo'shiladi: $4+5=9,\ 1+9=10,\ 3+0=3,\ 2+7=9$.`},
+{n:7,t:8,d:1,q:R`Evaluate $\det A$, where $A=${pm([[3,2],[-1,4]])}$.`,o:[R`$14$`,R`$-14$`,R`$16$`,R`$12$`],h:R`$2\times2$: $ad-bc=3\cdot4-2\cdot(-1)=12+2=14$.`},
+{n:8,t:10,d:1,q:R`Solve the system and find $x+y$: $\begin{cases}x-3y=7\\-2x-4y=6\end{cases}$`,o:[R`$-1$`,R`$0$`,R`$1$`,R`$-3$`],h:R`1-tenglamani 2 ga ko'paytirib 2-siga qo'shing: $-10y=20\Rightarrow y=-2$, $x=1$. $x+y=-1$.`},
+{n:9,t:11,d:1,q:R`Let $f(x)=3x+7$. Find $f(4)$.`,o:[R`$19$`,R`$15$`,R`$28$`,R`$10$`],h:R`$x$ o'rniga 4 qo'ying: $12+7=19$.`},
+{n:10,t:12,d:1,q:R`Let $f(x)=4x-3$ and $g(x)=5x^2-2$. Find $(f\circ g)(2)$.`,o:[R`$69$`,R`$71$`,R`$67$`,R`$18$`],h:R`Avval ichkisi: $g(2)=18$. Keyin $f(18)=72-3=69$.`},
+{n:11,t:14,d:1,q:R`Evaluate $\left(\dfrac{32}{243}\right)^{3/5}$.`,o:[R`$\dfrac{8}{27}$`,R`$\dfrac{27}{8}$`,R`$\dfrac{2}{3}$`,R`$\dfrac{4}{9}$`],h:R`$32=2^5,\ 243=3^5$. Avval 5-darajali ildiz: $\frac23$, keyin kub: $\frac{8}{27}$.`},
+{n:12,t:14,d:1,q:R`Evaluate $5^{-3/2}$ exactly.`,o:[R`$\dfrac{\sqrt5}{25}$`,R`$5\sqrt5$`,R`$-5\sqrt5$`,R`$\dfrac{\sqrt5}{5}$`],h:R`$5^{-3/2}=\frac{1}{5\sqrt5}=\frac{\sqrt5}{25}$. Manfiy daraja = teskari son, manfiy son emas.`},
+{n:13,t:15,d:1,q:R`Evaluate $\log_3\left(\dfrac19\right)$.`,o:[R`$-2$`,R`$2$`,R`$-3$`,R`$\dfrac12$`],h:R`$\frac19=3^{-2}$, demak $\log_3 3^{-2}=-2$.`},
+{n:14,t:15,d:1,q:R`Evaluate $\log_{64}8$.`,o:[R`$\dfrac12$`,R`$2$`,R`$\dfrac13$`,R`$\dfrac23$`],h:R`$64^{1/2}=8$, demak javob $\frac12$.`},
+{n:15,t:16,d:1,q:R`Convert $18^\circ$ to radians and $-3\pi$ radians to degrees, in that order.`,o:[R`$\dfrac{\pi}{10};\ -540^\circ$`,R`$\dfrac{\pi}{10};\ -180^\circ$`,R`$\dfrac{\pi}{5};\ -540^\circ$`,R`$\dfrac{\pi}{18};\ 540^\circ$`],h:R`Gradusni radianga: $\times\frac{\pi}{180}$: $18\cdot\frac{\pi}{180}=\frac{\pi}{10}$. Radianni gradusga: $\pi=180^\circ$, $-3\pi=-540^\circ$.`},
+{n:16,t:18,d:1,q:R`Let $a_n=\dfrac{(-1)^n}{3^n-1}$ for integers $n\ge1$. Find $a_4$.`,o:[R`$\dfrac{1}{80}$`,R`$-\dfrac{1}{80}$`,R`$\dfrac{1}{81}$`,R`$\dfrac{1}{26}$`],h:R`$n=4$: $(-1)^4=1$, $3^4-1=80$.`},
+{n:17,t:19,d:1,q:R`Evaluate $\displaystyle\lim_{x\to2}(2x^2+3x-1)^2$.`,o:[R`$169$`,R`$13$`,R`$121$`,R`$225$`],h:R`Uzluksiz funksiya: shunchaki $x=2$ qo'ying: $(8+6-1)^2=13^2=169$.`},
+{n:18,t:0,d:2,q:R`Let $A=\{\alpha,\beta,\gamma\}$ contain three distinct elements. How many elements does $\mathcal P(A)$ contain?`,o:[R`$8$`,R`$3$`,R`$6$`,R`$9$`],h:R`$n$ elementli to'plamning barcha qism to'plamlari soni $2^n=2^3=8$.`},
+{n:19,t:1,d:2,q:R`Find the set of real solutions to $|3x-4|-2=3$.`,o:[R`$\left\{-\dfrac13,\,3\right\}$`,R`$\left\{\dfrac13,\,3\right\}$`,R`$\left\{-3,\,\dfrac13\right\}$`,R`$\left\{-\dfrac13\right\}$`],h:R`$|3x-4|=5$: $3x-4=5\Rightarrow x=3$ yoki $3x-4=-5\Rightarrow x=-\frac13$.`},
+{n:20,t:2,d:2,q:R`Multiply and simplify $(-9x^3y)(-2x^6y^4)$.`,o:[R`$18x^9y^5$`,R`$-18x^9y^5$`,R`$18x^{18}y^4$`,R`$18x^9y^4$`],h:R`Minus·minus = plyus; koeffitsiyentlar ko'paytiriladi, darajalar qo'shiladi.`},
+{n:21,t:3,d:2,q:R`State all excluded real values and simplify $\dfrac{3}{x+4}+\dfrac{6}{x+5}$.`,o:[R`$\dfrac{9x+39}{(x+4)(x+5)}$, with $x\notin\{-5,-4\}$`,R`$\dfrac{9x+42}{(x+4)(x+5)}$, with $x\notin\{-5,-4\}$`,R`$\dfrac{9}{2x+9}$, with $x\notin\{-5,-4\}$`,R`$\dfrac{9x+27}{(x+4)(x+5)}$, with $x\notin\{-5,-4\}$`],h:R`Umumiy maxraj: $3(x+5)+6(x+4)=9x+39$.`},
+{n:22,t:4,d:2,q:R`From a committee of 8 people, a chairman and a vice chairman are to be chosen. One person cannot hold both positions. How many choices are possible?`,o:[R`$56$`,R`$28$`,R`$64$`,R`$16$`],h:R`Tartib muhim (o'rinlashtirish): $8\cdot7=56$.`},
+{n:23,t:5,d:2,q:R`Find the set of real solutions to $x^2-3x-10=0$.`,o:[R`$\{-2,5\}$`,R`$\{2,-5\}$`,R`$\{-2,-5\}$`,R`$\{2,5\}$`],h:R`$(x-5)(x+2)=0$. Viyet: yig'indi 3, ko'paytma $-10$.`},
+{n:24,t:6,d:2,q:R`Find the set of real solutions to $x^4-10x^2+9=0$.`,o:[R`$\{-3,-1,1,3\}$`,R`$\{1,3\}$`,R`$\{-9,-1,1,9\}$`,R`$\{-3,3\}$`],h:R`$t=x^2$: $t^2-10t+9=0\Rightarrow t=1,9\Rightarrow x=\pm1,\pm3$.`},
+{n:25,t:6,d:2,q:R`Find the set of real solutions to $\dfrac{4}{x+5}+\dfrac{2}{x-5}=\dfrac{32}{x^2-25}$.`,o:[R`$\{7\}$`,R`$\{5\}$`,R`$\{-5\}$`,R`$\{-7\}$`],h:R`$(x^2-25)$ ga ko'paytiring: $4(x-5)+2(x+5)=32\Rightarrow 6x=42$, $x=7$. $\pm5$ man etilgan.`},
+{n:26,t:7,d:2,q:R`Find $AB$ for $A=${pm([[3,-2],[1,5]])}$, $B=${pm([[0,0],[5,-6]])}$.`,o:[`$${pm([[-10,12],[25,-30]])}$`,`$${pm([[10,-12],[-25,30]])}$`,`$${pm([[-10,25],[12,-30]])}$`,`$${pm([[-9,12],[25,-29]])}$`],h:R`Qator × ustun: $(3,-2)\cdot(0,5)=-10$, $(3,-2)\cdot(0,-6)=12$, $(1,5)\cdot(0,5)=25$, $(1,5)\cdot(0,-6)=-30$.`},
+{n:27,t:8,d:2,q:R`Evaluate $\det A$, where $A=${pm([[3,-2,4],[2,-1,3],[1,-3,2]])}$.`,o:[R`$3$`,R`$-3$`,R`$5$`,R`$1$`],h:R`1-qator bo'yicha: $3(-2+9)-(-2)(4-3)+4(-6+1)=21+2-20=3$.`},
+{n:28,t:9,d:2,q:R`Use the inverse formula to find $A^{-1}$ for $A=${pm([[5,7],[2,3]])}$.`,o:[`$${pm([[3,-7],[-2,5]])}$`,`$${pm([[-3,7],[2,-5]])}$`,`$${pm([[3,-2],[-7,5]])}$`,`$${pm([[4,-7],[-2,6]])}$`],h:R`$A^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$, $\det=15-14=1$. $a,d$ o'rin almashadi, $b,c$ ishorasi o'zgaradi.`},
+{n:29,t:10,d:2,q:R`Use Gaussian elimination. Solve the system and find $x+y+z$: $\begin{cases}2x+y-3z=-12\\3x-2y-z=3\\-x+5y+2z=-3\end{cases}$`,o:[R`$3$`,R`$4$`,R`$-3$`,R`$1$`],h:R`Yechim: $x=1,\ y=-2,\ z=4$, yig'indi $3$. Tekshirish: 1-tenglama $2-2-12=-12$ ✓.`},
+{n:30,t:10,d:2,q:R`Use the inverse matrix method. Solve the system and find $x+y+z$: $\begin{cases}x+2y+3z=-2\\x+3y+4z=-3\\x+4y+3z=-6\end{cases}$`,o:[R`$-2$`,R`$-1$`,R`$2$`,R`$-4$`],h:R`Yechim: $x=-1,\ y=-2,\ z=1$. Tez yo'l: 2-dan 1-ni ayirsangiz $y+z=-1$.`},
+{n:31,t:11,d:2,q:R`Let $f(x)=3x+7$. Find and simplify $f(x+1)$.`,o:[R`$3x+10$`,R`$3x+8$`,R`$3x+7$`,R`$3x+3$`],h:R`$3(x+1)+7=3x+10$.`},
+{n:32,t:11,d:2,q:R`Let $h(x)=x^3-x+1$. Find and simplify $h(3a)$.`,o:[R`$27a^3-3a+1$`,R`$9a^3-3a+1$`,R`$27a^3-a+1$`,R`$3a^3-3a+1$`],h:R`$(3a)^3=27a^3$, keyin $-3a+1$.`},
+{n:33,t:12,d:2,q:R`Let $f(x)=x^2+1$ and $g(x)=x^2-3$. Find and simplify $(f\circ g)(x)$.`,o:[R`$x^4-6x^2+10$`,R`$x^4-6x^2+8$`,R`$x^4+6x^2+10$`,R`$x^4-2$`],h:R`$f(g(x))=(x^2-3)^2+1=x^4-6x^2+9+1$.`},
+{n:34,t:13,d:2,q:R`Find the inverse of $f(x)=(x+2)^3$.`,o:[R`$f^{-1}(x)=\sqrt[3]{x}-2$`,R`$f^{-1}(x)=\sqrt[3]{x+2}$`,R`$f^{-1}(x)=\sqrt[3]{x}+2$`,R`$f^{-1}(x)=(x-2)^3$`],h:R`$y=(x+2)^3\Rightarrow \sqrt[3]{y}=x+2\Rightarrow x=\sqrt[3]{y}-2$.`},
+{n:35,t:14,d:2,q:R`Find the range of $h(x)=e^{2x}+1$ on $\mathbb R$.`,o:[R`$(1,\infty)$`,R`$[1,\infty)$`,R`$(0,\infty)$`,R`$(-\infty,1)$`],h:R`$e^{2x}>0$ (hech qachon 0 bo'lmaydi), demak $e^{2x}+1>1$.`},
+{n:36,t:14,d:2,q:R`Find the exact real solution of $19^x=143$.`,o:[R`$\dfrac{\ln143}{\ln19}$`,R`$\dfrac{\ln19}{\ln143}$`,R`$\ln(143-19)$`,R`$\dfrac{143}{19}$`],h:R`Ikkala tomonni ln qiling: $x\ln19=\ln143$.`},
+{n:37,t:14,d:2,q:R`Solve $3^{2x-1}=27^{x+1}$ over the real numbers.`,o:[R`$x=-4$`,R`$x=4$`,R`$x=-2$`,R`$x=2$`],h:R`$27=3^3$: $2x-1=3x+3\Rightarrow x=-4$.`},
+{n:38,t:15,d:2,q:R`Let $A=\log_{10}3$ and $B=\log_{10}7$. Express $\log_7 9$ in terms of $A$ and $B$.`,o:[R`$\dfrac{2A}{B}$`,R`$\dfrac{A}{2B}$`,R`$\dfrac{2B}{A}$`,R`$2A-B$`],h:R`Asosni almashtirish: $\log_7 9=\frac{\lg 9}{\lg 7}=\frac{2\lg3}{\lg7}$.`},
+{n:39,t:15,d:2,q:R`Find the real domain and the vertical asymptote of $g(x)=\log_{10}(7-x)$, in that order.`,o:[R`$(-\infty,7);\ x=7$`,R`$(7,\infty);\ x=7$`,R`$(-\infty,7];\ x=7$`,R`$(-\infty,7);\ x=-7$`],h:R`Log ichi musbat: $7-x>0\Rightarrow x<7$. Asimptota chegara nuqtada: $x=7$.`},
+{n:40,t:16,d:2,q:R`In which quadrant does the terminal side of $\dfrac{3\pi}{4}$ lie in standard position?`,o:[R`Quadrant II`,R`Quadrant I`,R`Quadrant III`,R`Quadrant IV`],h:R`$\frac{3\pi}{4}=135^\circ$, bu $90^\circ$ va $180^\circ$ orasida, II chorak.`},
+{n:41,t:16,d:2,q:R`Find the coterminal angle of $-765^\circ$ in $[0^\circ,360^\circ)$ and its quadrant, in that order.`,o:[R`$315^\circ$; Quadrant IV`,R`$45^\circ$; Quadrant I`,R`$225^\circ$; Quadrant III`,R`$315^\circ$; Quadrant III`],h:R`$360^\circ$ qo'shib boring: $-765+3\cdot360=315^\circ$, IV chorak.`},
+{n:42,t:17,d:2,q:R`Find the principal value of $\arccos\left(-\dfrac{\sqrt2}{2}\right)$.`,o:[R`$\dfrac{3\pi}{4}$`,R`$-\dfrac{3\pi}{4}$`,R`$\dfrac{\pi}{4}$`,R`$\dfrac{5\pi}{4}$`],h:R`arccos qiymati $[0,\pi]$ da. $\arccos(-a)=\pi-\arccos a=\pi-\frac{\pi}{4}$.`},
+{n:43,t:17,d:2,q:R`Find the principal value of $\arctan\left(-\dfrac{\sqrt3}{3}\right)$.`,o:[R`$-\dfrac{\pi}{6}$`,R`$\dfrac{5\pi}{6}$`,R`$-\dfrac{\pi}{3}$`,R`$\dfrac{\pi}{6}$`],h:R`arctan qiymati $(-\frac{\pi}{2},\frac{\pi}{2})$ da. $\tan\frac{\pi}{6}=\frac{\sqrt3}{3}$, minus bilan: $-\frac{\pi}{6}$.`},
+{n:44,t:18,d:2,q:R`Evaluate $\displaystyle\lim_{n\to\infty}\dfrac{7n^3-4n+9}{2n^3+5n^2-1}$.`,o:[R`$\dfrac72$`,R`$\dfrac27$`,R`$0$`,R`$7$`],h:R`Darajalar teng ($n^3$): eng katta hadlar koeffitsiyentlari nisbati $\frac72$.`},
+{n:45,t:18,d:2,q:R`Evaluate $\displaystyle\lim_{n\to\infty}\dfrac{1}{3^n}$.`,o:[R`$0$`,R`$1$`,R`$\dfrac13$`,R`$3$`],h:R`$3^n\to\infty$, demak $\frac{1}{3^n}\to0$.`},
+{n:46,t:19,d:2,q:R`Evaluate $\displaystyle\lim_{x\to1}\dfrac{x^4-1}{x^3-1}$.`,o:[R`$\dfrac43$`,R`$\dfrac34$`,R`$1$`,R`$0$`],h:R`$\frac00$: $\frac{(x-1)(x^3+x^2+x+1)}{(x-1)(x^2+x+1)}\to\frac43$. (Yoki Lopital: $\frac{4x^3}{3x^2}$.)`},
+{n:47,t:19,d:2,q:R`For $f(x)=\begin{cases}\dfrac{x^2-4}{x-2}, & x\ne2\\ 1, & x=2\end{cases}$, find $\displaystyle\lim_{x\to2}f(x)$ and $f(2)$, in that order.`,o:[R`$4;\ 1$`,R`$1;\ 1$`,R`$4;\ 4$`,R`$2;\ 1$`],h:R`Limit: $\frac{(x-2)(x+2)}{x-2}=x+2\to4$. Lekin $f(2)$ alohida berilgan: 1.`},
+{n:48,t:0,d:3,q:R`Let $A=[-3,4)$, $B=(1,7]$, and $C=(-1,5)$. Find $(A\cup B)\setminus C$.`,o:[R`$[-3,-1]\cup[5,7]$`,R`$[-3,-1)\cup(5,7]$`,R`$(-3,-1]\cup[5,7)$`,R`$(-1,5)$`],h:R`$A\cup B=[-3,7]$. $C$ ochiq oraliq, uning uchlari $-1$ va $5$ qoladi: $[-3,-1]\cup[5,7]$.`},
+{n:49,t:1,d:3,q:R`Rationalize the denominator and simplify $\dfrac{6}{\sqrt5+\sqrt3}$.`,o:[R`$3(\sqrt5-\sqrt3)$`,R`$3(\sqrt5+\sqrt3)$`,R`$6(\sqrt5-\sqrt3)$`,R`$\dfrac34(\sqrt5-\sqrt3)$`],h:R`$(\sqrt5-\sqrt3)$ ga ko'paytiring: maxraj $5-3=2$, $\frac{6}{2}=3$.`},
+{n:50,t:2,d:3,q:R`Expand and simplify $(3x+4)(3x-4)(9x^2+16)$.`,o:[R`$81x^4-256$`,R`$81x^4+256$`,R`$9x^4-256$`,R`$81x^4-16$`],h:R`$(a-b)(a+b)=a^2-b^2$ ikki marta: $(9x^2-16)(9x^2+16)=81x^4-256$.`},
+{n:51,t:3,d:3,q:R`State all excluded real values and simplify $\dfrac{x^2-4}{x^2+3x-10}\div\dfrac{x^2+5x+6}{x^2+8x+15}$.`,o:[R`$1$, with $x\notin\{-5,-3,-2,2\}$`,R`$1$, with $x\notin\{-5,-3,2\}$`,R`$\dfrac{x+2}{x+5}$, with $x\notin\{-5,-3,-2,2\}$`,R`$-1$, with $x\notin\{-5,-3,-2,2\}$`],h:R`Ko'paytuvchilarga ajrating: $\frac{(x-2)(x+2)}{(x+5)(x-2)}\cdot\frac{(x+5)(x+3)}{(x+2)(x+3)}=1$. Bo'luvchining suratidagi nollar ham ($-2,-3$) man etiladi.`},
+{n:52,t:3,d:3,q:R`For real $a,b,x$, simplify and give complete restrictions: $\dfrac{a^3x^2+b^3x^2+3abx^2(a+b)+(a+b)^3}{a^2x^2+2abx^2+b^2x^2+(a+b)^2}$.`,o:[R`$a+b$, with $a+b\ne0$`,R`$a+b$, with no restrictions`,R`$a^2+b^2$, with $a+b\ne0$`,R`$(a+b)^2$, with $a+b\ne0$`],h:R`Surat $=(a+b)^3(x^2+1)$, maxraj $=(a+b)^2(x^2+1)$. Natija $a+b$, maxraj 0 bo'lmasligi uchun $a+b\ne0$.`},
+{n:53,t:4,d:3,q:R`Find the term independent of $x$ in the expansion of $\left(x^2-\dfrac1x\right)^6$, where $x\ne0$.`,o:[R`$C_6^4$`,R`$-C_6^4$`,R`$C_6^3$`,R`$C_6^1$`],h:R`Umumiy had $C_6^k(x^2)^{6-k}(-\frac1x)^k$, daraja $12-3k=0\Rightarrow k=4$, ishora $(-1)^4=+$.`},
+{n:54,t:4,d:3,q:R`Using all the letters of ASSASSINATION, how many distinct arrangements have all four letters S in one consecutive block?`,o:[R`$\dfrac{10!}{3!\,2!\,2!}$`,R`$\dfrac{10!}{3!\,2!}$`,R`$\dfrac{13!}{4!\,3!\,2!\,2!}$`,R`$\dfrac{9!}{3!\,2!\,2!}$`],h:R`4 ta S = 1 blok. Qolgan 9 harf + blok = 10 ta obyekt. Takrorlar: A(3), I(2), N(2).`},
+{n:55,t:5,d:3,q:R`Find the set of real solutions to $2x^2-6x+1=0$.`,o:[R`$\left\{\dfrac{3-\sqrt7}{2},\dfrac{3+\sqrt7}{2}\right\}$`,R`$\{3-\sqrt7,\ 3+\sqrt7\}$`,R`$\left\{\dfrac{-3-\sqrt7}{2},\dfrac{-3+\sqrt7}{2}\right\}$`,R`$\left\{\dfrac{3-\sqrt5}{2},\dfrac{3+\sqrt5}{2}\right\}$`],h:R`$D=36-8=28$, $x=\frac{6\pm2\sqrt7}{4}=\frac{3\pm\sqrt7}{2}$.`},
+{n:56,t:6,d:3,q:R`Find the set of real solutions to $6x^4-35x^3+62x^2-35x+6=0$. Use $t=x+\dfrac1x$.`,o:[R`$\left\{\dfrac13,\dfrac12,2,3\right\}$`,R`$\left\{-3,-2,-\dfrac12,-\dfrac13\right\}$`,R`$\{2,3\}$`,R`$\left\{\dfrac52,\dfrac{10}{3}\right\}$`],h:R`$x^2$ ga bo'ling: $6t^2-35t+50=0\Rightarrow t=\frac52,\frac{10}{3}$. $x+\frac1x=\frac52\Rightarrow 2,\frac12$; $=\frac{10}{3}\Rightarrow 3,\frac13$.`},
+{n:57,t:6,d:3,q:R`Find the set of real solutions to $\sqrt{x+10}+\sqrt{x-2}=6$.`,o:[R`$\{6\}$`,R`$\{2,6\}$`,R`$\{-6,6\}$`,R`$\{14\}$`],h:R`Tekshirib ko'ring: $x=6$: $4+2=6$ ✓. $x=2$: $\sqrt{12}\ne6$. Ildizli tenglamada doim tekshiring!`},
+{n:58,t:7,d:3,q:R`Find $AB$ for $A=${pm([[1,-1,1],[5,0,-2],[3,-2,2]])}$, $B=${pm([[1,1,0],[1,-4,5],[3,-1,2]])}$.`,o:[`$${pm([[3,4,-3],[-1,7,-4],[7,9,-6]])}$`,`$${pm([[-3,-4,3],[1,-7,4],[-7,-9,6]])}$`,`$${pm([[3,-1,7],[4,7,9],[-3,-4,-6]])}$`,`$${pm([[4,4,-3],[-1,8,-4],[7,9,-5]])}$`],h:R`Faqat 1-elementni hisoblang: $1\cdot1+(-1)\cdot1+1\cdot3=3$. Keyin $c_{12}=1+4-1=4$. Variantlarni shu bilan ajrating.`},
+{n:59,t:7,d:3,q:R`Find $AB$ for $A=${pm([[2,4],[3,1],[4,2]])}$, $B=${pm([[3,2,0],[-1,-3,5]])}$.`,o:[`$${pm([[2,-8,20],[8,3,5],[10,2,10]])}$`,`$${pm([[-2,8,-20],[-8,-3,-5],[-10,-2,-10]])}$`,`$${pm([[2,8,10],[-8,3,2],[20,5,10]])}$`,`$${pm([[3,-8,20],[8,4,5],[10,2,11]])}$`],h:R`$3\times2$ · $2\times3$ = $3\times3$. $c_{11}=6-4=2$, $c_{12}=4-12=-8$, $c_{13}=0+20=20$.`},
+{n:60,t:8,d:3,q:R`Find $(C_{22},C_{33})$ for $A=${pm([[0,-2,3],[5,3,2],[-2,0,1]])}$.`,o:[R`$(6,10)$`,R`$(-6,10)$`,R`$(6,-10)$`,R`$(10,6)$`],h:R`$C_{ij}=(-1)^{i+j}M_{ij}$. $C_{22}=0\cdot1-3\cdot(-2)=6$, $C_{33}=0\cdot3-(-2)\cdot5=10$. Ikkalasida ishora $+$.`},
+{n:61,t:8,d:3,q:R`Use cofactor expansion to evaluate $\det A$, where $A=${pm([[3,-1,1,2],[-2,0,0,0],[2,-1,-2,3],[1,4,2,3]])}$.`,o:[R`$78$`,R`$-78$`,R`$84$`,R`$72$`],h:R`2-qatorda faqat bitta nol emas element: $-2$ (o'rni $(2,1)$, ishora $-$). $\det=-(-2)\cdot M_{21}=2\cdot39=78$.`},
+{n:62,t:9,d:3,q:R`Use the cofactor method to find $A^{-1}$ for $A=${pm([[1,2,-1],[3,5,-1],[-2,-1,-2]])}$.`,o:[`$${pm([[R`\frac{11}{2}`,R`-\frac52`,R`-\frac32`],[-4,2,1],[R`-\frac72`,R`\frac32`,R`\frac12`]])}$`,`$${pm([[R`-\frac{11}{2}`,R`\frac52`,R`\frac32`],[4,-2,-1],[R`\frac72`,R`-\frac32`,R`-\frac12`]])}$`,`$${pm([[R`\frac{11}{2}`,-4,R`-\frac72`],[R`-\frac52`,2,R`\frac32`],[R`-\frac32`,1,R`\frac12`]])}$`,`$${pm([[R`\frac{13}{2}`,R`-\frac52`,R`-\frac32`],[-4,3,1],[R`-\frac72`,R`\frac32`,R`\frac32`]])}$`],h:R`$\det A=2$. Tez tekshiruv: $A\cdot A^{-1}$ ning 1-qator·1-ustun $=1$ bo'lishi kerak: $\frac{11}{2}-8+\frac72=1$ ✓. Transponirlangan (C) variantga aldanmang.`},
+{n:63,t:9,d:3,q:R`Use row operations on $[A\,|\,I_3]$ to find $A^{-1}$ for $A=${pm([[1,1,0],[-1,2,3],[1,-1,0]])}$.`,o:[`$${pm([[R`\frac12`,0,R`\frac12`],[R`\frac12`,0,R`-\frac12`],[R`-\frac16`,R`\frac13`,R`\frac12`]])}$`,`$${pm([[R`-\frac12`,0,R`-\frac12`],[R`-\frac12`,0,R`\frac12`],[R`\frac16`,R`-\frac13`,R`-\frac12`]])}$`,`$${pm([[R`\frac12`,R`\frac12`,R`-\frac16`],[0,0,R`\frac13`],[R`\frac12`,R`-\frac12`,R`\frac12`]])}$`,`$${pm([[R`\frac32`,0,R`\frac12`],[R`\frac12`,1,R`-\frac12`],[R`-\frac16`,R`\frac13`,R`\frac32`]])}$`],h:R`Tekshiruv: $A$ ning 1-qatori $(1,1,0)$ · javobning 1-ustuni $(\frac12,\frac12,-\frac16)$ $=1$ ✓; 2-ustuni bilan $=0$ ✓.`},
+{n:64,t:10,d:3,q:R`Find all solutions in the order $(x,y,z)$, where $t\in\mathbb R$: $\begin{cases}x+2y-z=5\\2x+3y+z=11\end{cases}$`,o:[R`$(7-5t,\ 3t-1,\ t)$`,R`$(8-5t,\ 3t-1,\ t)$`,R`$(7-5t,\ 3t,\ t)$`,R`$(7-5t,\ 3t-1,\ -t)$`],h:R`$z=t$ deb oling. Eng tez: $t=0$ qo'yib tekshiring: $(7,-1,0)$: $7-2=5$ ✓, $14-3=11$ ✓.`},
+{n:65,t:10,d:3,q:R`Find all solutions in the order $(w,x,y,z)$, where $t\in\mathbb R$: $\begin{cases}2w-3x+4y+z=7\\w-x+3y-5z=10\\3w+x-2y-2z=6\end{cases}$`,o:[R`$(t+3,\ 5t+5,\ 3t+4,\ t)$`,R`$(t+4,\ 5t+5,\ 3t+4,\ t)$`,R`$(t+3,\ 5t+6,\ 3t+4,\ t)$`,R`$(t+3,\ 5t+5,\ 3t+5,\ t)$`],h:R`$t=0$ qo'yib tekshiring: $(3,5,4,0)$: $6-15+16=7$ ✓, $3-5+12=10$ ✓, $9+5-8=6$ ✓.`},
+{n:66,t:10,d:3,q:R`Find the complete real solution set in the order $(x,y)$: $\begin{cases}3x-y=4\\2x+5y=-3\\4x+y=5\end{cases}$`,o:[R`$\varnothing$`,R`$\{(1,-1)\}$`,R`$\{(1,1)\}$`,R`$\{(-1,1)\}$`],h:R`Birinchi ikkitasidan $(1,-1)$ chiqadi, lekin 3-tenglama: $4-1=3\ne5$. Demak yechim yo'q.`},
+{n:67,t:11,d:3,q:R`Find the real domain of $f(x)=\dfrac{\sqrt{x+4}}{x-4}$.`,o:[R`$[-4,4)\cup(4,\infty)$`,R`$[-4,\infty)$`,R`$(-4,4)\cup(4,\infty)$`,R`$(4,\infty)$`],h:R`Ildiz ichi $\ge0$: $x\ge-4$ (yopiq qavs!). Maxraj $\ne0$: $x\ne4$.`},
+{n:68,t:11,d:3,q:R`Find the range of $f(x)=x^2-4x-12$ on $\mathbb R$.`,o:[R`$[-16,\infty)$`,R`$[-12,\infty)$`,R`$(-\infty,-16]$`,R`$(-16,\infty)$`],h:R`Uchi: $x=2$, $f(2)=4-8-12=-16$. Parabola yuqoriga ochiladi: $[-16,\infty)$.`},
+{n:69,t:12,d:3,q:R`Let $f(x)=\dfrac{5}{x+4}$ and $g(x)=\dfrac1x$. Find $(f\circ g)(x)$ and its complete real domain.`,o:[R`$\dfrac{5x}{4x+1}$, with $x\notin\{0,-\frac14\}$`,R`$\dfrac{5x}{4x+1}$, with $x\ne-\frac14$ only`,R`$\dfrac{5}{x+4}$, with $x\ne-4$`,R`$\dfrac{x+4}{5}$, with $x\ne0$`],h:R`$f(\frac1x)=\frac{5}{\frac1x+4}=\frac{5x}{1+4x}$. $g$ aniqlanishi uchun $x\ne0$ ham qoladi!`},
+{n:70,t:13,d:3,q:R`Let $f(x)=x^2-1$ for $x\le0$. Find $f^{-1}(x)$ and its domain.`,o:[R`$-\sqrt{x+1}$, with domain $[-1,\infty)$`,R`$\sqrt{x+1}$, with domain $[-1,\infty)$`,R`$-\sqrt{x+1}$, with domain $[0,\infty)$`,R`$-\sqrt{x-1}$, with domain $[1,\infty)$`],h:R`$x\le0$ bo'lgani uchun teskarisi manfiy ildiz. $f^{-1}$ sohasi = $f$ qiymatlar sohasi $[-1,\infty)$.`},
+{n:71,t:13,d:3,q:R`Let $f(x)=\dfrac{2x+1}{x-3}$ on its natural real domain. Find $f^{-1}(x)$ and its complete real domain.`,o:[R`$\dfrac{3x+1}{x-2}$, with $x\ne2$`,R`$\dfrac{3x-1}{x-2}$, with $x\ne2$`,R`$\dfrac{3x+1}{x-2}$, with $x\ne3$`,R`$\dfrac{x-3}{2x+1}$, with $x\ne-\frac12$`],h:R`$y(x-3)=2x+1\Rightarrow x(y-2)=3y+1\Rightarrow x=\frac{3y+1}{y-2}$.`},
+{n:72,t:14,d:3,q:R`Find the complete real solution set of $4^x-5\cdot2^x+4=0$.`,o:[R`$\{0,2\}$`,R`$\{1,4\}$`,R`$\{0\}$`,R`$\{2\}$`],h:R`$t=2^x$: $t^2-5t+4=0\Rightarrow t=1,4\Rightarrow x=0,2$. ($t$ ni javob deb yozib qo'ymang!)`},
+{n:73,t:15,d:3,q:R`Solve $\log_{1/2}(4-x)\ge0$ over the real numbers.`,o:[R`$[3,4)$`,R`$(-\infty,3]$`,R`$(3,4)$`,R`$[3,4]$`],h:R`Asos $<1$, belgi almashadi: $0<4-x\le1\Rightarrow 3\le x<4$.`},
+{n:74,t:15,d:3,q:R`Find the real domain of $f(x)=\ln(x^2-5x+6)$.`,o:[R`$(-\infty,2)\cup(3,\infty)$`,R`$(2,3)$`,R`$(-\infty,2]\cup[3,\infty)$`,R`$\mathbb R\setminus\{2,3\}$`],h:R`$(x-2)(x-3)>0$ (qat'iy!): ildizlardan tashqarida.`},
+{n:75,t:15,d:3,q:R`Find the complete real solution set of $\log_5(x+4)-\log_5(x-2)=1$.`,o:[R`$\left\{\dfrac72\right\}$`,R`$\{2\}$`,R`$\left\{-\dfrac72\right\}$`,R`$\varnothing$`],h:R`$\frac{x+4}{x-2}=5\Rightarrow x+4=5x-10\Rightarrow x=\frac72$. $x>2$ shartini qanoatlantiradi.`},
+{n:76,t:16,d:3,q:R`Simplify $\dfrac{1+\tan^2x}{1+\cot^2x}$ and give every excluded real input from the original expression ($k\in\mathbb Z$).`,o:[R`$\tan^2x$, with $x\ne\frac{k\pi}{2}$`,R`$\tan^2x$, with $x\ne\frac{\pi}{2}+k\pi$ only`,R`$\cot^2x$, with $x\ne\frac{k\pi}{2}$`,R`$1$, with $x\ne\frac{k\pi}{2}$`],h:R`$\frac{1/\cos^2x}{1/\sin^2x}=\tan^2x$. $\tan$ uchun $x\ne\frac\pi2+k\pi$, $\cot$ uchun $x\ne k\pi$; birga: $\frac{k\pi}{2}$.`},
+{n:77,t:16,d:3,q:R`Find the exact value of $\sin75^\circ$.`,o:[R`$\dfrac{\sqrt6+\sqrt2}{4}$`,R`$\dfrac{\sqrt6-\sqrt2}{4}$`,R`$\dfrac{\sqrt3+1}{2}$`,R`$\dfrac{\sqrt2}{2}$`],h:R`$\sin(45^\circ+30^\circ)=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12$.`},
+{n:78,t:16,d:3,q:R`Given $\sin x=\dfrac35$ and $0<x<\dfrac\pi2$, find $(\cos2x,\ \sin2x)$.`,o:[R`$\left(\dfrac{7}{25},\dfrac{24}{25}\right)$`,R`$\left(-\dfrac{7}{25},\dfrac{24}{25}\right)$`,R`$\left(\dfrac{7}{25},-\dfrac{24}{25}\right)$`,R`$\left(\dfrac{24}{25},\dfrac{7}{25}\right)$`],h:R`$\cos x=\frac45$. $\cos2x=1-2\sin^2x=\frac{7}{25}$, $\sin2x=2\cdot\frac35\cdot\frac45=\frac{24}{25}$.`},
+{n:79,t:17,d:3,q:R`Evaluate $\arcsin\left(\sin\dfrac{5\pi}{6}\right)$ and $\arccos\left(\cos\dfrac{4\pi}{3}\right)$, in that order.`,o:[R`$\dfrac\pi6;\ \dfrac{2\pi}{3}$`,R`$\dfrac{5\pi}{6};\ \dfrac{4\pi}{3}$`,R`$\dfrac\pi6;\ \dfrac{4\pi}{3}$`,R`$-\dfrac\pi6;\ \dfrac{2\pi}{3}$`],h:R`arcsin $[-\frac\pi2,\frac\pi2]$ da: $\sin\frac{5\pi}6=\frac12\to\frac\pi6$. arccos $[0,\pi]$ da: $\cos\frac{4\pi}{3}=-\frac12\to\frac{2\pi}{3}$.`},
+{n:80,t:17,d:3,q:R`Find the exact value of $\cos\left(\arcsin\dfrac35+\arccos\dfrac45\right)$.`,o:[R`$\dfrac{7}{25}$`,R`$1$`,R`$\dfrac{24}{25}$`,R`$-\dfrac{7}{25}$`],h:R`Ikkala burchak bir xil ($\sin=\frac35,\cos=\frac45$). $\cos2\alpha=1-2\cdot\frac{9}{25}=\frac{7}{25}$.`},
+{n:81,t:18,d:3,q:R`Use rationalization to evaluate $\displaystyle\lim_{n\to\infty}\left(\sqrt{9n^2+4n+7}-3n\right)$.`,o:[R`$\dfrac23$`,R`$\dfrac43$`,R`$0$`,R`$\dfrac76$`],h:R`Qo'shmaga ko'paytiring: $\frac{4n+7}{\sqrt{9n^2+\dots}+3n}\to\frac{4}{3+3}=\frac23$.`},
+{n:82,t:19,d:3,q:R`Evaluate $\displaystyle\lim_{x\to2}\dfrac{\frac{x}{x-1}-2}{x-2}$.`,o:[R`$-1$`,R`$1$`,R`$-2$`,R`$0$`],h:R`$\frac{x}{x-1}-2=\frac{2-x}{x-1}$. Bo'lsak: $\frac{-1}{x-1}\to-1$.`},
+{n:83,t:19,d:3,q:R`Use rationalization to evaluate $\displaystyle\lim_{x\to0}\dfrac{\sqrt{4+x}-2}{\sqrt{9+2x}-3}$.`,o:[R`$\dfrac34$`,R`$\dfrac43$`,R`$\dfrac32$`,R`$\dfrac12$`],h:R`Surat $\approx\frac{x}{4}$, maxraj $\approx\frac{2x}{6}=\frac x3$. Nisbat $\frac34$.`},
+{n:84,t:0,d:4,q:R`A radio station surveyed 190 students. 114 liked rock, 50 liked folk, 41 liked classical. 14 liked rock and folk, 15 rock and classical, 11 folk and classical. Exactly 5 liked all three. How many students liked none of the three types?`,o:[R`$20$`,R`$15$`,R`$25$`,R`$30$`],h:R`$|A\cup B\cup C|=114+50+41-14-15-11+5=170$. Hech biri: $190-170=20$.`},
+{n:85,t:1,d:4,q:R`Find the set of real solutions to $|x+4|+|x-2|+|x-3|=7$.`,o:[R`$\{2\}$`,R`$\{-2,2\}$`,R`$[-4,3]$`,R`$\varnothing$`],h:R`Minimum $x=2$ da: $6+0+1=7$. Boshqa joyda yig'indi kattaroq. Javob $\{2\}$.`},
+{n:86,t:2,d:4,q:R`Factor $x^8+x^4+1$ completely over the integers.`,o:[R`$(x^4-x^2+1)(x^2-x+1)(x^2+x+1)$`,R`$(x^4+x^2+1)(x^2-x+1)(x^2+x+1)$`,R`$(x^4-x^2+1)(x^2-x-1)(x^2+x-1)$`,R`$(x^4-x^2+1)(x^2-x+1)^2$`],h:R`$a^4+a^2+1=(a^2+a+1)(a^2-a+1)$ ni $a=x^2$, keyin $a=x$ uchun ishlating.`},
+{n:87,t:4,d:4,q:R`Without expanding completely, find the largest coefficient in the expansion of $(3x+5)^{10}$.`,o:[R`$C_{10}^4\,3^4\,5^6$`,R`$C_{10}^3\,3^3\,5^7$`,R`$C_{10}^5\,3^5\,5^5$`,R`$C_{10}^6\,3^6\,5^4$`],h:R`Ketma-ket koeffitsiyentlar nisbati $\frac{10-k}{k+1}\cdot\frac35>1\Rightarrow k<3.125$. Eng kattasi $k=4$.`},
+{n:88,t:10,d:4,q:R`A ball's height is $h(u)=au^2+bu+c$. Measured heights at $u=1,3,4$ are $224,176,104$. Determine $h(u)$.`,o:[R`$h(u)=-16u^2+40u+200$`,R`$h(u)=-16u^2-40u+200$`,R`$h(u)=16u^2+40u+200$`,R`$h(u)=-16u^2+40u+224$`],h:R`Variantni tekshiring: $u=1$: $-16+40+200=224$ ✓, $u=3$: $-144+120+200=176$ ✓.`},
+{n:89,t:11,d:4,q:R`Find the domain and range, in that order, of $f(x)=\dfrac{x^2+12x+36}{x^2-36}$.`,o:[R`$\mathbb R\setminus\{-6,6\}$ and $\mathbb R\setminus\{0,1\}$`,R`$\mathbb R\setminus\{6\}$ and $\mathbb R\setminus\{1\}$`,R`$\mathbb R\setminus\{-6,6\}$ and $\mathbb R\setminus\{1\}$`,R`$\mathbb R\setminus\{-6,6\}$ and $\mathbb R\setminus\{0\}$`],h:R`$f=\frac{x+6}{x-6}$, $x\ne\pm6$. Qiymat 1 ga hech qachon teng emas, va $x=-6$ da bo'lishi kerak bo'lgan 0 ham yo'q.`},
+{n:90,t:14,d:4,q:R`Find the minimum value of $F(x)=\dfrac{e^x+e^{-x}}{2}$ on $\mathbb R$ and the input at which it occurs, in that order.`,o:[R`$1$, at $x=0$`,R`$2$, at $x=0$`,R`$0$, at $x=0$`,R`$1$, at $x=1$`],h:R`$e^x+e^{-x}\ge2$ (AM-GM), tenglik $x=0$ da. $F\ge1$.`},
+{n:91,t:15,d:4,q:R`Find the domain of the left-hand side and the complete real solution set of $\log_8(\log_4(\log_2x))=0$, in that order.`,o:[R`$(2,\infty);\ \{16\}$`,R`$(1,\infty);\ \{16\}$`,R`$(2,\infty);\ \{256\}$`,R`$(0,\infty);\ \{8\}$`],h:R`$\log_4(\log_2x)=1\Rightarrow\log_2x=4\Rightarrow x=16$. Soha: $\log_2x>1\Rightarrow x>2$.`},
+{n:92,t:15,d:4,q:R`Find the product of all real roots of $\log_x2+\log_{4x}4=1$.`,o:[R`$2$`,R`$1$`,R`$4$`,R`$\dfrac12$`],h:R`$t=\log_2x$: $\frac1t+\frac{2}{2+t}=1\Rightarrow t^2-t-2=0\Rightarrow t=2,-1\Rightarrow x=4,\frac12$. Ko'paytma 2.`},
+{n:93,t:16,d:4,q:R`Solve $2\sin^2x+\sin x-1=0$ on $[0,2\pi)$.`,o:[R`$\left\{\dfrac\pi6,\dfrac{5\pi}6,\dfrac{3\pi}2\right\}$`,R`$\left\{\dfrac\pi6,\dfrac{5\pi}6\right\}$`,R`$\left\{\dfrac{7\pi}6,\dfrac{11\pi}6,\dfrac\pi2\right\}$`,R`$\left\{\dfrac\pi6,\dfrac{5\pi}6,\dfrac\pi2\right\}$`],h:R`$(2\sin x-1)(\sin x+1)=0$: $\sin x=\frac12$ yoki $-1$.`},
+{n:94,t:16,d:4,q:R`Find the exact range of $g(x)=\sqrt{\sin x+\cos x}$ on its natural real domain.`,o:[R`$[0,\sqrt[4]2]$`,R`$[-\sqrt2,\sqrt2]$`,R`$[0,\sqrt2]$`,R`$[0,1]$`],h:R`$\sin x+\cos x\in[-\sqrt2,\sqrt2]$, ildiz uchun $[0,\sqrt2]$, ildizdan keyin $[0,\sqrt[4]{2}]$.`},
+{n:95,t:17,d:4,q:R`Find the complete real solution set of $\arctan x+\arctan(x+1)=\dfrac\pi4$.`,o:[R`$\{0\}$`,R`$\{-3\}$`,R`$\{-3,0\}$`,R`$\{1\}$`],h:R`tan oling: $\frac{2x+1}{1-x(x+1)}=1\Rightarrow x=0,-3$. Lekin $x=-3$ da chap tomon manfiy, chiqarib tashlanadi.`},
+{n:96,t:17,d:4,q:R`Find the real domain and range of $F(x)=\arcsin\left(\dfrac1x\right)$, in that order.`,o:[R`$(-\infty,-1]\cup[1,\infty);\ [-\frac\pi2,0)\cup(0,\frac\pi2]$`,R`$(-\infty,-1]\cup[1,\infty);\ [-\frac\pi2,\frac\pi2]$`,R`$\mathbb R\setminus\{0\};\ [-\frac\pi2,\frac\pi2]$`,R`$[1,\infty);\ (0,\frac\pi2]$`],h:R`$|\frac1x|\le1\Rightarrow|x|\ge1$. $\frac1x$ hech qachon 0 emas, shuning uchun qiymat 0 bo'lmaydi.`},
+{n:97,t:18,d:4,q:R`Evaluate $\displaystyle\lim_{n\to\infty}\left(\dfrac{2n+5}{2n-1}\right)^{3n}$.`,o:[R`$e^9$`,R`$e^3$`,R`$e^{9/2}$`,R`$1$`],h:R`$1^\infty$: $e^{\lim 3n\cdot\frac{6}{2n-1}}=e^{9}$.`},
+{n:98,t:19,d:4,q:R`Evaluate $\displaystyle\lim_{x\to0}\dfrac{\sin(2x)\tan(5x)}{1-\cos(3x)}$ (radians).`,o:[R`$\dfrac{20}{9}$`,R`$\dfrac{10}{9}$`,R`$\dfrac{9}{20}$`,R`$10$`],h:R`$\sin2x\approx2x$, $\tan5x\approx5x$, $1-\cos3x\approx\frac{9x^2}{2}$. $\frac{10x^2}{4.5x^2}=\frac{20}{9}$.`},
+{n:99,t:19,d:4,q:R`Evaluate $\displaystyle\lim_{x\to0}\dfrac{\ln\left(\frac{1+2x}{1-3x}\right)}{e^{4x}-1}$.`,o:[R`$\dfrac54$`,R`$\dfrac45$`,R`$-\dfrac14$`,R`$5$`],h:R`$\ln(1+2x)-\ln(1-3x)\approx2x+3x=5x$, $e^{4x}-1\approx4x$.`},
+{n:100,t:19,d:4,q:R`Use logarithms and standard limits to evaluate $\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}$.`,o:[R`$e^{-1/2}$`,R`$e^{-2}$`,R`$1$`,R`$0$`],h:R`$\ln\cos x\approx-\frac{x^2}{2}$, bo'lsak $-\frac12$. Javob $e^{-1/2}$.`}
+];
+const TOPICS=["To'plamlar va amallar","Modul va ildizlar","Birhadlar va ko'phadlar","Algebraik kasrlar","Kombinatorika","Chiziqli va kvadrat tenglamalar","Yuqori darajali, ratsional, ildizli tenglamalar","Matritsalar","Determinant va kofaktorlar","Teskari matritsalar","Chiziqli sistemalar","Funksiya qiymati va sohalari","Funksiyalar kompozitsiyasi","Teskari funksiyalar","Ko'rsatkichli funksiyalar","Logarifmik funksiyalar","Trigonometrik funksiyalar","Teskari trigonometrik funksiyalar","Ketma-ketliklar va limitlar","Funksiya limitlari"];
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const NONE='There is no correct answer';
+const L='ABCDE';
+const DIFF=['','Oson',"O'rta-oson","O'rta-qiyin",'Qiyin'];
+const GROUPS=[["Algebra asoslari",[0,1,2,3,4,5,6]],["Matritsalar va sistemalar",[7,8,9,10]],["Funksiyalar",[11,12,13,14,15]],["Trigonometriya va limitlar",[16,17,18,19]]];
+const KEY='ttpu-math1-v1';
+let st={r:{},best:null,w:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r)st=Object.assign(st,s);if(!st.w)st.w={}}catch(e){}
+// bring over older data: wrong answers go into the notebook
+Object.keys(st.r).forEach(n=>{if(st.r[n]===0&&!st.w[n])st.w[n]={c:1,k:0}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const math=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const byN={};Q.forEach(q=>byN[q.n]=q);
+const bookList=()=>Q.filter(q=>st.w[q.n]).map(q=>q.n);
+let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+
+function record(n,ok){
+  st.r[n]=ok?1:0;
+  if(ok){if(st.w[n]){st.w[n].k=(st.w[n].k||0)+1;if(st.w[n].k>=2){delete st.w[n];return 'out'}}}
+  else{const w=st.w[n]||{c:0,k:0};w.c++;w.k=0;st.w[n]=w;return 'in'}
+}
+function build(q){
+  const drop=Math.random()<0.15;
+  let list=q.o.map((t,i)=>({t,c:i===0}));
+  if(drop)list=list.slice(1);
+  list=shuf(list);
+  list.splice(Math.random()*(list.length+1)|0,0,{t:NONE,c:drop,none:1});
+  return {n:q.n,opts:list,pick:null,drop};
+}
+let S=null,tick=null;
+function view(id){['home','quiz','result','book'].forEach(s=>$(s).hidden=s!==id);$('hero').hidden=id!=='home';scrollTo(0,0)}
+function start(nums,exam,title){
+  if(!nums.length)return;
+  S={items:shuf(nums).map(n=>build(byN[n])),i:0,exam,title,end:exam?Date.now()+50*60000:0,done:false};
+  view('quiz');
+  $('qTitle').textContent=title;
+  $('dots').hidden=!exam;$('timer').hidden=!exam;
+  clearInterval(tick);if(exam){tick=setInterval(clock,1000);clock()}
+  show();
+}
+function clock(){
+  const ms=S.end-Date.now();
+  if(ms<=0){finish();return}
+  $('timer').textContent=Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+}
+function show(){
+  const it=S.items[S.i],q=byN[it.n];
+  $('qPos').textContent=(S.i+1)+' / '+S.items.length;
+  $('qProg').style.width=((S.i+(it.pick!=null?1:0))/S.items.length*100)+'%';
+  $('qMeta').innerHTML=`<span class="chip">${TOPICS[q.t]}</span><span class="chip d${q.d}">${DIFF[q.d]}</span><span class="chip">№${q.n}</span>`;
+  $('qText').innerHTML=q.q;math($('qText'));
+  $('opts').innerHTML=it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${o.none?NONE:o.t}</span><span class="mk"></span></button>`).join('');
+  math($('opts'));
+  paint();
+  $('prev').style.visibility=S.exam&&S.i>0?'visible':'hidden';
+  $('next').textContent=S.i===S.items.length-1?(S.exam?'Yakunlash':'Natija'):'Keyingi →';
+  if(S.exam)$('dots').innerHTML=S.items.map((x,k)=>`<button class="dot${x.pick!=null?' a':''}${k===S.i?' cur':''}" data-d="${k}">${k+1}</button>`).join('');
+}
+function paint(){
+  const it=S.items[S.i],q=byN[it.n];
+  const btns=[...$('opts').children];
+  const answered=it.pick!=null&&!S.exam;
+  btns.forEach((b,k)=>{
+    b.className='opt';b.lastChild.textContent='';
+    if(S.exam){if(it.pick===k)b.classList.add('sel');return}
+    if(answered){b.disabled=true;if(it.opts[k].c){b.classList.add('ok');b.lastChild.textContent='✓'}else if(it.pick===k){b.classList.add('bad');b.lastChild.textContent='✗'}}
+  });
+  const h=$('hint');
+  if(!answered){h.innerHTML='';return}
+  const good=it.opts[it.pick].c;
+  const real=it.drop?`<p style="margin:0 0 6px">Bu safar variantlarda to'g'ri javob yo'q edi. To'g'risi: ${q.o[0]}</p>`:'';
+  const note=it.note==='in'?"Xato daftarga yozildi.":it.note==='out'?"Zo'r! Bu savol xato daftardan o'chirildi.":'';
+  h.innerHTML=`<div class="hint ${good?'ok':'bad'}"><b class="t">${good?"To'g'ri!":"Xato"}</b>${real}<div>${q.h}</div>${note?`<div class="nb">${note}</div>`:''}</div>`;
+  math(h);
+}
+function choose(k){
+  const it=S.items[S.i];
+  if(!S.exam&&it.pick!=null)return;
+  it.pick=k;
+  if(!S.exam){it.note=record(it.n,it.opts[k].c);save()}
+  paint();
+  $('qProg').style.width=((S.i+1)/S.items.length*100)+'%';
+  if(S.exam)$('dots').children[S.i].classList.add('a');
+}
+function next(){if(S.i<S.items.length-1){S.i++;show();scrollTo(0,0)}else finish()}
+function finish(){
+  if(S.done)return;S.done=true;clearInterval(tick);
+  let ok=0;
+  S.items.forEach(it=>{const c=it.pick!=null&&it.opts[it.pick].c;if(c)ok++;if(S.exam)record(it.n,c)});
+  const tot=S.items.length,pct=Math.round(ok/tot*100);
+  if(S.exam&&(st.best==null||pct>st.best))st.best=pct;
+  save();
+  const rows=S.items.map((it,k)=>{
+    const q=byN[it.n],c=it.pick!=null&&it.opts[it.pick].c;
+    const yours=it.pick==null?"javob berilmagan":(it.opts[it.pick].none?NONE:it.opts[it.pick].t);
+    return `<div class="rv ${c?'ok':'bad'}"><small>${k+1}. ${TOPICS[q.t]} · №${q.n}</small><div>${q.q}</div><div class="a"><b>Sizning javob:</b> ${yours}</div>${c?'':`<div class="a"><b>To'g'ri:</b> ${it.drop?NONE+' ('+q.o[0]+')':q.o[0]}</div><div class="a">${q.h}</div>`}</div>`}).join('');
+  const msg=pct>=80?"Ajoyib natija! Shu tempda davom eting.":pct>=60?"Yaxshi, o'tish chegarasidasiz. Xato daftarni ko'rib chiqing.":"Xato daftarni oching va o'sha savollarni qayta ishlang.";
+  const r=$('result');
+  r.innerHTML=`<div class="qwrap"><div class="res"><div class="big">${ok}<span>/${tot}</span></div><p>${pct}%${S.exam?' · '+ok*2+' / '+tot*2+' ball':''}<br>${msg}</p><div class="cta"><button class="b1" id="again">Yana ishlash</button>${bookList().length?'<button class="b2" id="toBook">Xato daftar</button>':''}<button class="b2" id="home2">Bosh sahifa</button></div></div><h2>Tahlil</h2>${rows}</div>`;
+  math(r);
+  const nums=S.items.map(x=>x.n),ex=S.exam,tt=S.title;
+  $('again').onclick=()=>ex?examStart():start(nums,false,tt);
+  $('home2').onclick=home;
+  if($('toBook'))$('toBook').onclick=book;
+  view('result');
+}
+function examStart(){
+  const tops=shuf([...Array(20).keys()]).slice(0,12);
+  start(tops.map(t=>{const p=Q.filter(q=>q.t===t);return p[Math.random()*p.length|0].n}),true,'Imtihon');
+}
+function book(){
+  clearInterval(tick);S=null;
+  const list=bookList().sort((a,b)=>st.w[b].c-st.w[a].c);
+  $('bRedo').hidden=!list.length;
+  $('paper').innerHTML=list.length?list.map(n=>{const q=byN[n];return `<div class="entry"><div class="hd"><span>№${n}</span><span>·</span><span>${TOPICS[q.t]}</span><span class="x">${st.w[n].c} marta xato</span>${st.w[n].k?`<span class="chip d1">${st.w[n].k}/2 to'g'ri</span>`:''}</div><div>${q.q}</div><div class="ans"><b>Javob:</b> ${q.o[0]}</div><div class="hw">${q.h}</div><div class="acts"><button class="sm" data-one="${n}">Qayta ishlash</button><button class="sm" data-rm="${n}">Tushundim, o'chirish</button></div></div>`}).join(''):`<div class="empty">Daftar hozircha toza ✓<br>Xato qilgan savollaringiz shu yerga yoziladi.</div>`;
+  math($('paper'));
+  view('book');
+}
+function home(){
+  clearInterval(tick);S=null;
+  const r=st.r,ok=Q.filter(q=>r[q.n]===1).length,nb=bookList().length,nw=Q.filter(q=>r[q.n]==null).length;
+  $('rPct').textContent=ok+'%';$('rArc').style.strokeDashoffset=326.7*(1-ok/100);
+  $('sDone').textContent=ok+'/100';$('sBad').textContent=nb;$('sBest').textContent=st.best==null?'–':st.best+'%';
+  $('nBook').textContent=nb;$('nNew').textContent=nw;$('mNew').disabled=!nw;
+  const days=Math.ceil((new Date(2026,11,19)-new Date(new Date().toDateString()))/864e5);
+  $('cd').hidden=days<0;$('cd').textContent=days>0?`Qayta topshirishgacha ${days} kun qoldi · 19-dekabr`:days===0?"Bugun imtihon kuni. Omad!":'';
+  $('groups').innerHTML=GROUPS.map(([g,ts])=>{
+    const all=Q.filter(q=>ts.includes(q.t)),gk=all.filter(q=>r[q.n]===1).length;
+    return `<div class="grp"><h3>${g}<small>${gk}/${all.length}</small></h3>${ts.map(i=>{const qs=Q.filter(q=>q.t===i),k=qs.filter(q=>r[q.n]===1).length,b=qs.filter(q=>st.w[q.n]).length;
+    return `<button class="tp" data-t="${i}"><b>${i+1}. ${TOPICS[i]}</b><small>${k}/${qs.length}${b?' · '+b+' ✗':''}</small><span class="tb"><i style="width:${k/qs.length*100}%"></i></span></button>`}).join('')}</div>`}).join('');
+  view('home');
+}
+$('groups').onclick=e=>{const b=e.target.closest('[data-t]');if(b)start(Q.filter(q=>q.t==b.dataset.t).map(q=>q.n),false,TOPICS[b.dataset.t])};
+$('mAll').onclick=$('hAll').onclick=()=>start(Q.map(q=>q.n),false,'Hamma savollar');
+$('mNew').onclick=()=>start(Q.filter(q=>st.r[q.n]==null).map(q=>q.n),false,'Yechilmaganlar');
+$('mHard').onclick=()=>start(Q.filter(q=>q.d===4).map(q=>q.n),false,'Qiyin savollar');
+$('mExam').onclick=$('hExam').onclick=examStart;
+$('mBook').onclick=book;$('bBack').onclick=home;
+$('bRedo').onclick=()=>start(bookList(),false,'Xato daftar');
+$('paper').onclick=e=>{const a=e.target.closest('[data-one]'),b=e.target.closest('[data-rm]');
+  if(a)start([+a.dataset.one],false,'Xato daftar');
+  if(b){delete st.w[b.dataset.rm];save();toast("Daftardan o'chirildi");book()}};
+$('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)choose(+b.dataset.k)};
+$('dots').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.i=+b.dataset.d;show()}};
+$('next').onclick=next;
+$('prev').onclick=()=>{if(S.i>0){S.i--;show()}};
+$('back').onclick=()=>{const b=$('back');if(S&&S.exam&&!S.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Yana bosing';setTimeout(()=>{delete b.dataset.sure;b.textContent='← Chiqish'},3000);return}delete b.dataset.sure;b.textContent='← Chiqish';home()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Ishonchingiz komilmi?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Qaytadan boshlash'},3000);return}st={r:{},best:null,w:{}};save();delete b.dataset.sure;b.textContent='Qaytadan boshlash';toast('Natijalar tozalandi');home()};
+addEventListener('keydown',e=>{if(!S||$('quiz').hidden)return;const k='12345'.indexOf(e.key);if(k>=0&&k<S.items[S.i].opts.length)choose(k);else if(e.key==='Enter'){e.preventDefault();next()}});
+home();
+}
+</script>
+</body>
+</html>
