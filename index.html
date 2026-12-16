@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matematika 1 — Final tayyorgarlik</title>
-<meta name="claude:search" content="Interactive exam trainer for a first-semester university Mathematics 1 final, with 100 multiple-choice questions in 20 topics. Practice by topic, take a timed 12-question mock exam, drill hard questions, and review a mistake notebook styled like lined paper. Uzbek interface with short solution hints, like a quiz app or flashcard trainer.">
-<meta name="description" content="Matematika 1 finaliga tayyorgarlik: 100 ta savol, 20 mavzu, imtihon rejimi va xato daftar.">
+<title>TTPU 1-semestr — Final tayyorgarlik</title>
+<meta name="claude:search" content="Interactive exam trainer for first-semester university finals in Mathematics 1, Physics 1 and English 1. A subject picker opens to topic practice, a 20-question timed exam, endless practice, step-by-step solutions and a mistake notebook. Practice by topic, take a timed 12-question mock exam, drill hard questions, and review a mistake notebook styled like lined paper. Uzbek interface with short solution hints, like a quiz app or flashcard trainer.">
+<meta name="description" content="TTPU 1-semestr finallariga tayyorgarlik: Matematika, Fizika, Ingliz tili. 20 talik imtihon, cheksiz mashq, to'liq yechimlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -156,27 +156,79 @@ footer b{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
 .opt.ok{animation:pop .3s}
+/* landing + subjects */
+body[data-s=phys]{--navy:#06343a;--acc:#5ff0c6}
+body[data-s=eng]{--navy:#2a0f57;--acc:#ff9ec7}
+body[data-s=phys] .b1,body[data-s=eng] .b1{color:var(--navy)}
+.land{background:#0b1a5c;color:#fff;position:relative;overflow:hidden;min-height:100vh;padding:28px 0 40px}
+.land .wrap{position:relative}
+.land svg.bgm{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+.thanks{margin:min(9vh,70px) 0 10px;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(30px,6.4vw,68px);line-height:1.05;max-width:16ch}
+.thanks span{color:#ffd84a;display:inline-block}
+.thanks .heart{display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+.land p.lead{color:#cdd5ff;font-size:18px;max-width:56ch;margin:0 0 30px}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sub3{position:relative;text-align:left;border-radius:24px;padding:22px;color:#fff;min-height:220px;display:flex;flex-direction:column;gap:8px;overflow:hidden;border:1px solid rgba(255,255,255,.18);transition:transform .18s,box-shadow .18s}
+.sub3:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.sub3 .big{font-family:Unbounded;font-size:64px;line-height:1;position:absolute;right:16px;top:10px;opacity:.22}
+.sub3 h3{font-size:24px;margin:auto 0 0;font-weight:800}
+.sub3 .d{color:rgba(255,255,255,.8);font-size:14px}
+.sub3 .bar{height:8px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;margin-top:6px}
+.sub3 .bar i{display:block;height:100%;background:#fff;border-radius:6px}
+.sub3 .go{position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:20px}
+.s-math{background:linear-gradient(135deg,#2f55ff,#0b1a5c)}
+.s-phys{background:linear-gradient(135deg,#0fa58a,#06343a)}
+.s-eng{background:linear-gradient(135deg,#a43bd6,#2a0f57)}
+.tag{display:inline-block;font-size:12px;font-weight:800;background:rgba(255,255,255,.16);border-radius:20px;padding:3px 10px;align-self:flex-start}
+.lfoot{margin-top:34px;color:#9fb0ff;font-size:14px}
+.subbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.subbar .b2{min-height:40px;padding:8px 14px;font-size:14px;border-radius:12px}
+details.full{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+details.full summary{cursor:pointer;padding:11px 14px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary:after{content:"+";font-family:Unbounded;font-size:18px;color:var(--blue)}
+details.full[open] summary:after{content:"–"}
+details.full .sol{padding:2px 16px 14px;line-height:1.75;overflow-x:auto;overflow-y:hidden}
+.why{margin:6px 0;font-size:15px}
+.why b{font-weight:800}
+.note-eng{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--mut);font-size:14px;margin-bottom:14px}
+.streak{background:var(--okbg);color:var(--ok);border-color:transparent}
 </style>
 </head>
-<body>
-<header class="hero" id="hero">
+<body data-s="">
+<section class="land" id="landing">
+<svg class="bgm" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.2">
+<g opacity=".6"><path d="M0 70H1200M0 140H1200M0 210H1200M0 280H1200M0 350H1200M0 420H1200M0 490H1200M0 560H1200M0 630H1200"/><path d="M100 0V700M250 0V700M400 0V700M550 0V700M700 0V700M850 0V700M1000 0V700M1150 0V700"/></g>
+<path d="M600 600 C 700 250, 840 250, 920 420 S 1100 640, 1190 160" stroke="#ffd84a" stroke-width="3"/>
+<g fill="#fff" stroke="none" font-family="serif" font-style="italic" font-size="34" opacity=".9"><text x="760" y="120">∫ f(x)dx</text><text x="1040" y="300">F = ma</text><text x="700" y="520">det A</text><text x="980" y="600">Aa Bb</text><text x="880" y="210">π</text><text x="1100" y="460">v = s/t</text></g>
+</svg>
+<div class="wrap">
+<span class="brand"><i>Z</i>Zafar tayyorladi · TTPU, 1-semestr</span>
+<h1 class="thanks">Zafarga rahmat deyishni <span>unutmang <span class="heart">♥</span></span></h1>
+<p class="lead">Final imtihonlarga tayyorgarlik sayti. Fanni tanlang: mavzu bo'yicha, aralash, 20 talik imtihon yoki cheksiz mashq. Har bir savolga qisqa izoh va to'liq yechim bor.</p>
+<div class="subs" id="subs"></div>
+<p class="lfoot">Natijalaringiz faqat shu brauzerda saqlanadi. Do'stlaringizga ham ulashing.</p>
+</div>
+</section>
+<header class="hero" id="hero" hidden>
 <svg class="bgm" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.2">
 <g opacity=".7"><path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200"/><path d="M80 0V420M200 0V420M320 0V420M440 0V420M560 0V420M680 0V420M800 0V420M920 0V420M1040 0V420M1160 0V420"/></g>
-<path d="M640 360 C 720 100, 820 100, 900 240 S 1080 380, 1180 60" stroke="#ffd84a" stroke-width="3"/>
+<path d="M640 360 C 720 100, 820 100, 900 240 S 1080 380, 1180 60" stroke="currentColor" stroke-width="3" style="color:var(--acc)"/>
 <circle cx="1000" cy="150" r="70"/><path d="M930 150H1070M1000 80V220"/>
-<g fill="#fff" stroke="none" font-family="serif" font-style="italic" font-size="30" opacity=".9"><text x="700" y="80">∫</text><text x="1080" y="300">lim</text><text x="760" y="380">det A</text><text x="1090" y="120">eˣ</text><text x="860" y="60">π</text><text x="40" y="400">Σ</text></g>
+<g fill="#fff" stroke="none" font-family="serif" font-style="italic" font-size="30" opacity=".9" id="glyphs"></g>
 </svg>
 <div class="wrap">
 <div>
-<span class="brand"><i>Z</i>Zafar tayyorladi · TTPU</span>
-<h1>Matematika 1 finaliga <span>tayyormisiz?</span></h1>
-<p class="lead">Kurs bo'yicha 100 ta namunaviy savol, 20 mavzu. Imtihondagidek variantlar aralashadi, har bir xatoga qisqa yechim va o'z xato daftaringiz bor.</p>
-<div class="cta"><button class="b1" id="hExam">Imtihonni boshlash</button><button class="b2" id="hAll">Mashq qilish</button></div>
+<div class="subbar"><button class="b2" id="toSubs">← Fanlar</button><span class="brand"><i>Z</i>Zafar tayyorladi · TTPU</span></div>
+<h1 id="hTitle"></h1>
+<p class="lead" id="hLead"></p>
+<div class="cta"><button class="b1" id="hExam">20 talik imtihon</button><button class="b2" id="hEndless">Cheksiz mashq</button></div>
 </div>
 <div class="panel">
-<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="rArc" cx="60" cy="60" r="52" stroke="#ffd84a" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c"><div><b id="rPct">0%</b><small>o'zlashtirildi</small></div></div></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="12" fill="none"/><circle id="rArc" cx="60" cy="60" r="52" stroke="currentColor" style="color:var(--acc)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><div class="c"><div><b id="rPct">0%</b><small>o'zlashtirildi</small></div></div></div>
 <div class="kv">
-<div><span>To'g'ri yechilgan</span><b id="sDone">0/100</b></div>
+<div><span>To'g'ri yechilgan</span><b id="sDone">0</b></div>
 <div><span>Xato daftarda</span><b id="sBad">0</b></div>
 <div><span>Eng yaxshi imtihon</span><b id="sBest">–</b></div>
 </div>
@@ -185,22 +237,25 @@ footer b{color:var(--ink)}
 </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" hidden>
 <section id="home">
 <div class="sec">
 <h2>Qanday mashq qilasiz?</h2>
-<p class="sub">Imtihon 12 savoldan iborat, har biri 2 ball, 50 daqiqa.</p>
+<p class="sub" id="modeSub"></p>
 <div class="modes">
-<button class="mode" id="mExam"><span class="ic i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><b>Imtihon rejimi</b><span class="d">12 savol, 50 daqiqa, oxirida ball</span></button>
+<button class="mode" id="mExam"><span class="ic i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><b>20 talik imtihon</b><span class="d" id="exD">20 savol, vaqt bilan, oxirida ball</span></button>
+<button class="mode" id="mEndless"><span class="ic i4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.2 8.5a5 5 0 1 1 0 7c-2-2-4.4-7-6.4-7a3.5 3.5 0 1 0 0 7c2 0 4.4-5 6.4-7z"/></svg></span><b>Cheksiz mashq</b><span class="d">Tugamaydi: xato va yechilmaganlar ko'proq chiqadi</span></button>
+<button class="mode" id="mReal" hidden><span class="ic i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4zM8 9h8M8 13h5"/></svg></span><b>Haqiqiy format</b><span class="d">12 savol, 50 daqiqa, xuddi LMS demo kabi</span></button>
 <button class="mode" id="mBook"><span class="ic i3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/></svg></span><b>Xato daftar <span class="n" id="nBook">0</span></b><span class="d">Xato qilganlaringiz va yechimlari</span></button>
-<button class="mode" id="mHard"><span class="ic i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><b>Qiyin savollar <span class="n" id="nHard">17</span></b><span class="d">Eng qiyin daraja, alohida</span></button>
-<button class="mode" id="mAll"><span class="ic i4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Hamma 100 ta</b><span class="d">Aralash tartibda, darhol javob</span></button>
-<button class="mode" id="mNew"><span class="ic i5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>Yechilmaganlar <span class="n" id="nNew">100</span></b><span class="d">Hali ishlamagan savollaringiz</span></button>
+<button class="mode" id="mHard"><span class="ic i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></span><b>Qiyin savollar <span class="n" id="nHard">0</span></b><span class="d">Eng qiyinlari alohida</span></button>
+<button class="mode" id="mAll"><span class="ic i5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><b>Aralash: hammasi <span class="n" id="nAll">0</span></b><span class="d">Barcha savollar aralash tartibda</span></button>
+<button class="mode" id="mNew"><span class="ic i5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>Yechilmaganlar <span class="n" id="nNew">0</span></b><span class="d">Hali ishlamagan savollaringiz</span></button>
 </div>
 </div>
 <div class="sec">
 <h2>Mavzular</h2>
-<p class="sub">LMS'dagi tartibda, 4 bo'limga ajratilgan.</p>
+<p class="sub" id="topSub"></p>
+<div id="engNote"></div>
 <div class="groups" id="groups"></div>
 </div>
 </section>
@@ -208,7 +263,7 @@ footer b{color:var(--ink)}
 <section id="quiz" hidden>
 <div class="qwrap">
 <div class="qtop">
-<div class="qbar"><button class="ghost" id="back">← Chiqish</button><span class="grow"></span><span class="pill" id="qTitle"></span><span class="pill" id="qPos"></span><span class="pill timer" id="timer" hidden></span></div>
+<div class="qbar"><button class="ghost" id="back">← Chiqish</button><span class="grow"></span><span class="pill" id="qTitle"></span><span class="pill" id="qPos"></span><span class="pill streak" id="streak" hidden></span><span class="pill timer" id="timer" hidden></span></div>
 <div class="prog"><i id="qProg"></i></div>
 <div class="dots" id="dots" hidden></div>
 </div>
@@ -223,12 +278,12 @@ footer b{color:var(--ink)}
 <section id="result" hidden></section>
 
 <section id="book" hidden>
-<div class="nbhead"><div><button class="ghost" id="bBack">← Bosh sahifa</button><h2 style="margin-top:14px">Xato daftar</h2><p class="sub" style="margin:4px 0 0;color:var(--mut)">Xato qilgan savol shu yerga yoziladi. Uni ketma-ket 2 marta to'g'ri ishlasangiz, daftardan o'chadi.</p></div><button class="btn" id="bRedo">Hammasini qayta ishlash</button></div>
+<div class="nbhead"><div><button class="ghost" id="bBack">← Orqaga</button><h2 style="margin-top:14px">Xato daftar</h2><p class="sub" style="margin:4px 0 0;color:var(--mut)">Xato qilgan savol shu yerga yoziladi. Uni ketma-ket 2 marta to'g'ri ishlasangiz, daftardan o'chadi.</p></div><button class="btn" id="bRedo">Hammasini qayta ishlash</button></div>
 <div class="paper" id="paper"></div>
 </section>
 </main>
 
-<footer><div class="wrap"><span><b>Zafar</b> tayyorladi · Matematika 1 · TTPU, 1-semestr</span><span>Natijalar faqat sizning brauzeringizda saqlanadi. <button class="sm" id="reset">Qaytadan boshlash</button></span></div></footer>
+<footer id="foot" hidden><div class="wrap"><span><b>Zafar</b> tayyorladi · <span id="fName"></span> · TTPU, 1-semestr</span><span>Natijalar faqat sizning brauzeringizda saqlanadi. <button class="sm" id="reset">Bu fanni qaytadan boshlash</button></span></div></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -297,7 +352,7 @@ const Q=[
 {n:59,t:7,d:3,q:R`Find $AB$ for $A=${pm([[2,4],[3,1],[4,2]])}$, $B=${pm([[3,2,0],[-1,-3,5]])}$.`,o:[`$${pm([[2,-8,20],[8,3,5],[10,2,10]])}$`,`$${pm([[-2,8,-20],[-8,-3,-5],[-10,-2,-10]])}$`,`$${pm([[2,8,10],[-8,3,2],[20,5,10]])}$`,`$${pm([[3,-8,20],[8,4,5],[10,2,11]])}$`],h:R`$3\times2$ · $2\times3$ = $3\times3$. $c_{11}=6-4=2$, $c_{12}=4-12=-8$, $c_{13}=0+20=20$.`},
 {n:60,t:8,d:3,q:R`Find $(C_{22},C_{33})$ for $A=${pm([[0,-2,3],[5,3,2],[-2,0,1]])}$.`,o:[R`$(6,10)$`,R`$(-6,10)$`,R`$(6,-10)$`,R`$(10,6)$`],h:R`$C_{ij}=(-1)^{i+j}M_{ij}$. $C_{22}=0\cdot1-3\cdot(-2)=6$, $C_{33}=0\cdot3-(-2)\cdot5=10$. Ikkalasida ishora $+$.`},
 {n:61,t:8,d:3,q:R`Use cofactor expansion to evaluate $\det A$, where $A=${pm([[3,-1,1,2],[-2,0,0,0],[2,-1,-2,3],[1,4,2,3]])}$.`,o:[R`$78$`,R`$-78$`,R`$84$`,R`$72$`],h:R`2-qatorda faqat bitta nol emas element: $-2$ (o'rni $(2,1)$, ishora $-$). $\det=-(-2)\cdot M_{21}=2\cdot39=78$.`},
-{n:62,t:9,d:3,q:R`Use the cofactor method to find $A^{-1}$ for $A=${pm([[1,2,-1],[3,5,-1],[-2,-1,-2]])}$.`,o:[`$${pm([[R`\frac{11}{2}`,R`-\frac52`,R`-\frac32`],[-4,2,1],[R`-\frac72`,R`\frac32`,R`\frac12`]])}$`,`$${pm([[R`-\frac{11}{2}`,R`\frac52`,R`\frac32`],[4,-2,-1],[R`\frac72`,R`-\frac32`,R`-\frac12`]])}$`,`$${pm([[R`\frac{11}{2}`,-4,R`-\frac72`],[R`-\frac52`,2,R`\frac32`],[R`-\frac32`,1,R`\frac12`]])}$`,`$${pm([[R`\frac{13}{2}`,R`-\frac52`,R`-\frac32`],[-4,3,1],[R`-\frac72`,R`\frac32`,R`\frac32`]])}$`],h:R`$\det A=2$. Tez tekshiruv: $A\cdot A^{-1}$ ning 1-qator·1-ustun $=1$ bo'lishi kerak: $\frac{11}{2}-8+\frac72=1$ ✓. Transponirlangan (C) variantga aldanmang.`},
+{n:62,t:9,d:3,q:R`Use the cofactor method to find $A^{-1}$ for $A=${pm([[1,2,-1],[3,5,-1],[-2,-1,-2]])}$.`,o:[`$${pm([[R`\frac{11}{2}`,R`-\frac52`,R`-\frac32`],[-4,2,1],[R`-\frac72`,R`\frac32`,R`\frac12`]])}$`,`$${pm([[R`-\frac{11}{2}`,R`\frac52`,R`\frac32`],[4,-2,-1],[R`\frac72`,R`-\frac32`,R`-\frac12`]])}$`,`$${pm([[R`\frac{11}{2}`,-4,R`-\frac72`],[R`-\frac52`,2,R`\frac32`],[R`-\frac32`,1,R`\frac12`]])}$`,`$${pm([[R`\frac{13}{2}`,R`-\frac52`,R`-\frac32`],[-4,3,1],[R`-\frac72`,R`\frac32`,R`\frac32`]])}$`],h:R`$\det A=-2$. Tez tekshiruv: $A\cdot A^{-1}$ ning 1-qator·1-ustun $=1$ bo'lishi kerak: $\frac{11}{2}-8+\frac72=1$ ✓. Transponirlangan (C) variantga aldanmang.`},
 {n:63,t:9,d:3,q:R`Use row operations on $[A\,|\,I_3]$ to find $A^{-1}$ for $A=${pm([[1,1,0],[-1,2,3],[1,-1,0]])}$.`,o:[`$${pm([[R`\frac12`,0,R`\frac12`],[R`\frac12`,0,R`-\frac12`],[R`-\frac16`,R`\frac13`,R`\frac12`]])}$`,`$${pm([[R`-\frac12`,0,R`-\frac12`],[R`-\frac12`,0,R`\frac12`],[R`\frac16`,R`-\frac13`,R`-\frac12`]])}$`,`$${pm([[R`\frac12`,R`\frac12`,R`-\frac16`],[0,0,R`\frac13`],[R`\frac12`,R`-\frac12`,R`\frac12`]])}$`,`$${pm([[R`\frac32`,0,R`\frac12`],[R`\frac12`,1,R`-\frac12`],[R`-\frac16`,R`\frac13`,R`\frac32`]])}$`],h:R`Tekshiruv: $A$ ning 1-qatori $(1,1,0)$ · javobning 1-ustuni $(\frac12,\frac12,-\frac16)$ $=1$ ✓; 2-ustuni bilan $=0$ ✓.`},
 {n:64,t:10,d:3,q:R`Find all solutions in the order $(x,y,z)$, where $t\in\mathbb R$: $\begin{cases}x+2y-z=5\\2x+3y+z=11\end{cases}$`,o:[R`$(7-5t,\ 3t-1,\ t)$`,R`$(8-5t,\ 3t-1,\ t)$`,R`$(7-5t,\ 3t,\ t)$`,R`$(7-5t,\ 3t-1,\ -t)$`],h:R`$z=t$ deb oling. Eng tez: $t=0$ qo'yib tekshiring: $(7,-1,0)$: $7-2=5$ ✓, $14-3=11$ ✓.`},
 {n:65,t:10,d:3,q:R`Find all solutions in the order $(w,x,y,z)$, where $t\in\mathbb R$: $\begin{cases}2w-3x+4y+z=7\\w-x+3y-5z=10\\3w+x-2y-2z=6\end{cases}$`,o:[R`$(t+3,\ 5t+5,\ 3t+4,\ t)$`,R`$(t+4,\ 5t+5,\ 3t+4,\ t)$`,R`$(t+3,\ 5t+6,\ 3t+4,\ t)$`,R`$(t+3,\ 5t+5,\ 3t+5,\ t)$`],h:R`$t=0$ qo'yib tekshiring: $(3,5,4,0)$: $6-15+16=7$ ✓, $3-5+12=10$ ✓, $9+5-8=6$ ✓.`},
@@ -339,6 +394,359 @@ const Q=[
 ];
 const TOPICS=["To'plamlar va amallar","Modul va ildizlar","Birhadlar va ko'phadlar","Algebraik kasrlar","Kombinatorika","Chiziqli va kvadrat tenglamalar","Yuqori darajali, ratsional, ildizli tenglamalar","Matritsalar","Determinant va kofaktorlar","Teskari matritsalar","Chiziqli sistemalar","Funksiya qiymati va sohalari","Funksiyalar kompozitsiyasi","Teskari funksiyalar","Ko'rsatkichli funksiyalar","Logarifmik funksiyalar","Trigonometrik funksiyalar","Teskari trigonometrik funksiyalar","Ketma-ketliklar va limitlar","Funksiya limitlari"];
 
+const MS={
+1:R`1) Kesishma $A\cap B$ = ikkala to'plamda ham bor elementlar.<br>2) $A$ ni element-element tekshiramiz: 1 ($B$ da yo'q), 2 (yo'q), 3 (bor), 6 (bor).<br>3) Javob: $A\cap B=\{3,6\}$.<br><b>Tuzoq:</b> $\cup$ (birlashma) bilan adashtirmang: $A\cup B=\{1,2,3,4,5,6\}$ bo'lardi.`,
+2:R`1) Avval ichini hisoblaymiz: $(-13)^2=169$.<br>2) $\sqrt{169}=13$.<br>3) Umumiy qoida: $\sqrt{a^2}=|a|$.<br><b>Tuzoq:</b> $-13$ deb yozish xato. Arifmetik ildiz hech qachon manfiy bo'lmaydi.`,
+3:R`1) $5x^7$ va $3x^7$ o'xshash hadlar: o'zgaruvchi va daraja bir xil.<br>2) Faqat koeffitsiyentlar qo'shiladi: $5+3=8$.<br>3) Javob: $8x^7$.<br><b>Tuzoq:</b> qo'shishda darajalar qo'shilmaydi ($x^{14}$ emas). Darajalar faqat ko'paytirishda qo'shiladi.`,
+4:R`1) $14!=14\cdot13\cdot12!$ deb yozamiz.<br>2) $\dfrac{14\cdot13\cdot12!}{2!\cdot12!}=\dfrac{14\cdot13}{2}$.<br>3) $=\dfrac{182}{2}=91$.<br>Bu aslida $C_{14}^2$, ya'ni 14 tadan 2 tasini tanlash.`,
+5:R`1) $-3$ ni o'ngga o'tkazamiz: $6x=63+3=66$.<br>2) Ikkala tomonni 6 ga bo'lamiz: $x=11$.<br>3) Tekshiruv: $6\cdot11-3=63$ ✓.<br><b>Tuzoq:</b> o'tkazganda ishora almashadi: $63-3$ emas, $63+3$.`,
+6:R`1) Matritsalar qo'shilishi uchun o'lchamlari bir xil bo'lishi kerak ($2\times2$ ✓).<br>2) Mos o'rindagi elementlar qo'shiladi:<br>$4+5=9,\ 1+9=10,\ 3+0=3,\ 2+7=9$.<br>3) Javob: $\begin{pmatrix}9&10\\3&9\end{pmatrix}$.<br><b>Tuzoq:</b> qo'shish ko'paytirish emas, qator×ustun qilinmaydi.`,
+7:R`1) $2\times2$ determinant: $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$.<br>2) $a=3,\ b=2,\ c=-1,\ d=4$.<br>3) $3\cdot4-2\cdot(-1)=12+2=14$.<br><b>Tuzoq:</b> $-2\cdot(-1)=+2$. Ishorani yo'qotsangiz 10 chiqadi.`,
+8:R`1) 1-tenglamani 2 ga ko'paytiramiz: $2x-6y=14$.<br>2) 2-tenglamaga qo'shamiz: $(2x-6y)+(-2x-4y)=14+6\Rightarrow -10y=20\Rightarrow y=-2$.<br>3) 1-tenglamaga qo'yamiz: $x-3(-2)=7\Rightarrow x=1$.<br>4) $x+y=1+(-2)=-1$.<br>Tekshiruv: $-2(1)-4(-2)=-2+8=6$ ✓.`,
+9:R`1) $f(4)$ degani: formulada $x$ o'rniga 4.<br>2) $f(4)=3\cdot4+7=12+7=19$.`,
+10:R`1) $(f\circ g)(2)=f(g(2))$: avval ichki funksiya $g$.<br>2) $g(2)=5\cdot2^2-2=20-2=18$.<br>3) $f(18)=4\cdot18-3=72-3=69$.<br><b>Tuzoq:</b> tartibni almashtirmang. $g(f(2))=g(5)=123$ boshqa javob.`,
+11:R`1) $32=2^5$, $243=3^5$, demak $\dfrac{32}{243}=\left(\dfrac23\right)^5$.<br>2) $\left(\left(\dfrac23\right)^5\right)^{3/5}=\left(\dfrac23\right)^{3}$.<br>3) $=\dfrac{8}{27}$.<br>Qoida: $a^{m/n}=(\sqrt[n]{a})^m$: avval ildiz, keyin daraja.`,
+12:R`1) Manfiy daraja: $5^{-3/2}=\dfrac{1}{5^{3/2}}$.<br>2) $5^{3/2}=5\cdot5^{1/2}=5\sqrt5$.<br>3) $\dfrac{1}{5\sqrt5}\cdot\dfrac{\sqrt5}{\sqrt5}=\dfrac{\sqrt5}{25}$.<br><b>Tuzoq:</b> manfiy daraja natijani manfiy qilmaydi, teskari son beradi.`,
+13:R`1) $\log_3\frac19$: 3 ni qaysi darajaga ko'tarsak $\frac19$ chiqadi?<br>2) $\frac19=\frac{1}{3^2}=3^{-2}$.<br>3) Javob: $-2$.`,
+14:R`1) $64^y=8$ ni yechamiz. $64=2^6$, $8=2^3$.<br>2) $2^{6y}=2^3\Rightarrow 6y=3\Rightarrow y=\frac12$.<br>3) Tekshiruv: $\sqrt{64}=8$ ✓.<br><b>Tuzoq:</b> 2 emas: $8^2=64$, lekin bu $\log_8 64$ bo'lardi.`,
+15:R`1) Gradus → radian: $\times\dfrac{\pi}{180}$. $18\cdot\dfrac{\pi}{180}=\dfrac{\pi}{10}$.<br>2) Radian → gradus: $\times\dfrac{180}{\pi}$. $-3\pi\cdot\dfrac{180}{\pi}=-540^\circ$.<br>3) Javob: $\frac{\pi}{10};\ -540^\circ$ (tartib muhim).`,
+16:R`1) $n=4$ ni qo'yamiz: $a_4=\dfrac{(-1)^4}{3^4-1}$.<br>2) $(-1)^4=1$ (juft daraja), $3^4=81$, $81-1=80$.<br>3) $a_4=\dfrac{1}{80}$.<br><b>Tuzoq:</b> $(-1)^4$ ni $-1$ deb olmang.`,
+17:R`1) Ko'phad uzluksiz, shuning uchun limit = qiymat: $x=2$ qo'yamiz.<br>2) Ichi: $2\cdot4+3\cdot2-1=8+6-1=13$.<br>3) $13^2=169$.`,
+18:R`1) $\mathcal P(A)$ = $A$ ning barcha qism to'plamlari (bo'sh to'plam va $A$ ning o'zi ham).<br>2) Har element uchun 2 imkon: kiradi yoki kirmaydi. $2^3=8$.<br>3) Ro'yxat: $\varnothing$, 3 ta bir elementli, 3 ta ikki elementli, $A$ = 8.<br><b>Tuzoq:</b> 6 yoki 7 emas: $\varnothing$ va $A$ ni ham sanang.`,
+19:R`1) Modulni ajratamiz: $|3x-4|=5$.<br>2) Ikki holat: $3x-4=5\Rightarrow x=3$; $3x-4=-5\Rightarrow 3x=-1\Rightarrow x=-\frac13$.<br>3) Javob: $\left\{-\frac13,3\right\}$.<br><b>Tuzoq:</b> manfiy holatni unutib faqat $\{3\}$ yozish.`,
+20:R`1) Ishora: $(-)\cdot(-)=+$.<br>2) Koeffitsiyentlar: $9\cdot2=18$.<br>3) Darajalar qo'shiladi: $x^{3+6}=x^9$, $y^{1+4}=y^5$.<br>4) Javob: $18x^9y^5$.<br><b>Tuzoq:</b> darajalarni ko'paytirmang ($x^{18}$ emas).`,
+21:R`1) Man etilgan qiymatlar: maxrajlar 0 bo'lmasin: $x\ne-4,\ x\ne-5$.<br>2) Umumiy maxraj $(x+4)(x+5)$.<br>3) Surat: $3(x+5)+6(x+4)=3x+15+6x+24=9x+39$.<br>4) Javob: $\dfrac{9x+39}{(x+4)(x+5)}$, $x\notin\{-5,-4\}$.<br><b>Tuzoq:</b> suratlarni to'g'ridan qo'shib $\frac{9}{2x+9}$ yozish xato.`,
+22:R`1) Rais va o'rinbosar har xil lavozim, tartib muhim → o'rinlashtirish.<br>2) Raisni 8 usulda, keyin o'rinbosarni qolgan 7 kishidan tanlaymiz.<br>3) $8\cdot7=56$.<br><b>Tuzoq:</b> $C_8^2=28$ tartib muhim bo'lmaganda bo'lardi.`,
+23:R`1) Ko'paytuvchilarga ajratamiz: ko'paytmasi $-10$, yig'indisi $-3$ bo'lgan sonlar: $-5$ va $2$.<br>2) $(x-5)(x+2)=0$.<br>3) $x=5$ yoki $x=-2$.<br>Tekshiruv: $25-15-10=0$ ✓.`,
+24:R`1) Bikvadrat tenglama: $t=x^2\ (t\ge0)$.<br>2) $t^2-10t+9=0\Rightarrow (t-1)(t-9)=0\Rightarrow t=1$ yoki $t=9$.<br>3) $x^2=1\Rightarrow x=\pm1$; $x^2=9\Rightarrow x=\pm3$.<br>4) Javob: $\{-3,-1,1,3\}$.<br><b>Tuzoq:</b> faqat $\{1,9\}$ yozish ($t$ ni javob deb olish).`,
+25:R`1) Soha: $x\ne\pm5$ (chunki $x^2-25=(x-5)(x+5)$).<br>2) Ikkala tomonni $(x-5)(x+5)$ ga ko'paytiramiz: $4(x-5)+2(x+5)=32$.<br>3) $4x-20+2x+10=32\Rightarrow 6x=42\Rightarrow x=7$.<br>4) $7\ne\pm5$, shuning uchun javob $\{7\}$.`,
+26:R`1) Ko'paytirish: $c_{ij}$ = $A$ ning $i$-qatori · $B$ ning $j$-ustuni.<br>2) $c_{11}=3\cdot0+(-2)\cdot5=-10$, $c_{12}=3\cdot0+(-2)(-6)=12$.<br>3) $c_{21}=1\cdot0+5\cdot5=25$, $c_{22}=1\cdot0+5\cdot(-6)=-30$.<br>4) Javob: $\begin{pmatrix}-10&12\\25&-30\end{pmatrix}$.<br><b>Tuzoq:</b> elementma-element ko'paytirish noto'g'ri.`,
+27:R`1) 1-qator bo'yicha yoyamiz: $\det=a_{11}M_{11}-a_{12}M_{12}+a_{13}M_{13}$.<br>2) $M_{11}=(-1)(2)-(3)(-3)=-2+9=7$.<br>3) $M_{12}=(2)(2)-(3)(1)=1$.<br>4) $M_{13}=(2)(-3)-(-1)(1)=-6+1=-5$.<br>5) $\det=3\cdot7-(-2)\cdot1+4\cdot(-5)=21+2-20=3$.<br><b>Tuzoq:</b> o'rtadagi hadning ishorasi minus ($+,-,+$).`,
+28:R`1) $\det A=5\cdot3-7\cdot2=15-14=1$.<br>2) Formula: $A^{-1}=\dfrac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.<br>3) $a=5,d=3$ o'rin almashadi; $b=7,c=2$ ishorasi o'zgaradi.<br>4) $A^{-1}=\begin{pmatrix}3&-7\\-2&5\end{pmatrix}$.<br>Tekshiruv: $5\cdot3+7\cdot(-2)=1$ ✓.`,
+29:R`1) Tenglamalarni almashtiramiz, 3-sini birinchi qo'yamiz: $-x+5y+2z=-3$.<br>2) $x$ ni yo'qotamiz: $(2x+y-3z)+2(-x+5y+2z)\Rightarrow 11y+z=-18$.<br>3) $(3x-2y-z)+3(-x+5y+2z)\Rightarrow 13y+5z=-6$.<br>4) Ikkinchidan $z=-18-11y$, uchinchiga: $13y-90-55y=-6\Rightarrow -42y=84\Rightarrow y=-2$.<br>5) $z=-18+22=4$; $-x-10+8=-3\Rightarrow x=1$.<br>6) $x+y+z=1-2+4=3$.`,
+30:R`1) 2-tenglamadan 1-ni ayiramiz: $y+z=-1$.<br>2) 3-dan 1-ni ayiramiz: $2y=-4\Rightarrow y=-2$.<br>3) $z=-1-y=1$.<br>4) 1-tenglama: $x-4+3=-2\Rightarrow x=-1$.<br>5) $x+y+z=-1-2+1=-2$.<br>Teskari matritsa usuli ham aynan shu javobni beradi: $X=A^{-1}B$. Imtihonda tezroq yo'l bilan tekshiring.`,
+31:R`1) $x$ o'rniga butun $(x+1)$ ni qo'yamiz: $f(x+1)=3(x+1)+7$.<br>2) $=3x+3+7=3x+10$.<br><b>Tuzoq:</b> $f(x)+1=3x+8$ boshqa narsa.`,
+32:R`1) $x$ o'rniga $3a$: $h(3a)=(3a)^3-3a+1$.<br>2) $(3a)^3=27a^3$.<br>3) Javob: $27a^3-3a+1$.<br><b>Tuzoq:</b> $(3a)^3=3a^3$ emas, 3 ham kubga ko'tariladi.`,
+33:R`1) $(f\circ g)(x)=f(g(x))=(g(x))^2+1$.<br>2) $(x^2-3)^2=x^4-6x^2+9$.<br>3) $+1$: $x^4-6x^2+10$.<br><b>Tuzoq:</b> $(x^2-3)^2\ne x^4+9$, o'rta had $-6x^2$ ni unutmang.`,
+34:R`1) $y=(x+2)^3$ deb yozamiz.<br>2) Kub ildiz: $\sqrt[3]{y}=x+2$.<br>3) $x=\sqrt[3]{y}-2$.<br>4) Harflarni almashtiramiz: $f^{-1}(x)=\sqrt[3]{x}-2$.<br><b>Tuzoq:</b> $\sqrt[3]{x-2}$ (ayirish ildiz ichida) xato.`,
+35:R`1) $e^{2x}$ barcha qiymatlarni $(0,\infty)$ dan oladi, lekin 0 ga hech qachon teng emas.<br>2) 1 qo'shsak: $e^{2x}+1\in(1,\infty)$.<br>3) Javob: $(1,\infty)$ — ochiq qavs, 1 erishilmaydi.`,
+36:R`1) Ikkala tomonni natural logarifmlaymiz: $\ln19^x=\ln143$.<br>2) $x\ln19=\ln143$.<br>3) $x=\dfrac{\ln143}{\ln19}$ (yoki $\log_{19}143$).<br><b>Tuzoq:</b> $\ln\frac{143}{19}$ yoki $\frac{143}{19}$ xato.`,
+37:R`1) Bir xil asosga keltiramiz: $27=3^3$, $27^{x+1}=3^{3x+3}$.<br>2) $3^{2x-1}=3^{3x+3}\Rightarrow 2x-1=3x+3$.<br>3) $x=-4$.<br>Tekshiruv: $3^{-9}=27^{-3}=3^{-9}$ ✓.`,
+38:R`1) Asosni almashtirish: $\log_7 9=\dfrac{\log_{10}9}{\log_{10}7}$.<br>2) $\log_{10}9=\log_{10}3^2=2\log_{10}3=2A$.<br>3) Javob: $\dfrac{2A}{B}$.<br><b>Tuzoq:</b> $\frac{B}{2A}$ (teskarisi) yoki $2A-B$ xato.`,
+39:R`1) Logarifm ichi qat'iy musbat: $7-x>0\Rightarrow x<7$.<br>2) Soha: $(-\infty,7)$.<br>3) $x\to7^-$ da $7-x\to0^+$, $\log\to-\infty$: vertikal asimptota $x=7$.`,
+40:R`1) $\frac{3\pi}{4}=\frac34\cdot180^\circ=135^\circ$.<br>2) $90^\circ<135^\circ<180^\circ$ → II chorak.<br>Choraklar: I $(0,90)$, II $(90,180)$, III $(180,270)$, IV $(270,360)$.`,
+41:R`1) Burchakka $360^\circ$ qo'shib $[0,360)$ ga keltiramiz.<br>2) $-765+360=-405$, $-405+360=-45$, $-45+360=315^\circ$.<br>3) $270^\circ<315^\circ<360^\circ$ → IV chorak.`,
+42:R`1) $\arccos$ qiymatlari $[0,\pi]$ oralig'ida.<br>2) $\arccos\frac{\sqrt2}{2}=\frac{\pi}{4}$.<br>3) Manfiy argument: $\arccos(-a)=\pi-\arccos a=\pi-\frac\pi4=\frac{3\pi}{4}$.<br><b>Tuzoq:</b> $-\frac{\pi}{4}$ deyish xato, arccos manfiy bo'lmaydi.`,
+43:R`1) $\arctan$ qiymatlari $\left(-\frac\pi2,\frac\pi2\right)$.<br>2) $\tan\frac{\pi}{6}=\frac{1}{\sqrt3}=\frac{\sqrt3}{3}$.<br>3) arctan toq funksiya: $\arctan(-a)=-\arctan a=-\frac\pi6$.<br><b>Tuzoq:</b> $\frac{5\pi}{6}$ oraliqdan tashqarida.`,
+44:R`1) Surat va maxrajni eng yuqori darajaga $n^3$ ga bo'lamiz.<br>2) $\dfrac{7-\frac{4}{n^2}+\frac{9}{n^3}}{2+\frac5n-\frac{1}{n^3}}$.<br>3) $n\to\infty$ da kichik kasrlar 0 ga intiladi: $\dfrac72$.<br>Qoida: darajalar teng bo'lsa, javob bosh koeffitsiyentlar nisbati.`,
+45:R`1) $3^n$ cheksiz o'sadi: $3,9,27,81,\dots$<br>2) $\frac{1}{3^n}$: $\frac13,\frac19,\frac1{27},\dots\to0$.<br>3) Javob: $0$.`,
+46:R`1) $x=1$ qo'ysak $\frac00$ — soddalashtirish kerak.<br>2) $x^4-1=(x-1)(x+1)(x^2+1)=(x-1)(x^3+x^2+x+1)$.<br>3) $x^3-1=(x-1)(x^2+x+1)$.<br>4) Qisqartiramiz: $\dfrac{x^3+x^2+x+1}{x^2+x+1}\to\dfrac{4}{3}$.<br>Lopital bilan: $\frac{4x^3}{3x^2}\to\frac43$.`,
+47:R`1) Limit $x\ne2$ dagi qiymatlarga qaraydi: $\dfrac{(x-2)(x+2)}{x-2}=x+2$.<br>2) $\lim_{x\to2}(x+2)=4$.<br>3) $f(2)$ alohida berilgan: $f(2)=1$.<br>4) Javob: $4;\ 1$ — funksiya $x=2$ da uzilishga ega.<br><b>Tuzoq:</b> limit = $f(2)$ deb o'ylash.`,
+48:R`1) $A\cup B=[-3,4)\cup(1,7]=[-3,7]$.<br>2) $C=(-1,5)$ ochiq, uni olib tashlaymiz.<br>3) Qoladi: $[-3,-1]$ va $[5,7]$. $-1$ va $5$ $C$ ga kirmaydi, shuning uchun qoladi (yopiq qavs).<br>4) Javob: $[-3,-1]\cup[5,7]$.<br><b>Tuzoq:</b> $[-3,-1)$ deb yozish: qavs turiga e'tibor bering.`,
+49:R`1) Maxrajning qo'shmasi $\sqrt5-\sqrt3$ ga surat va maxrajni ko'paytiramiz.<br>2) Maxraj: $(\sqrt5+\sqrt3)(\sqrt5-\sqrt3)=5-3=2$.<br>3) $\dfrac{6(\sqrt5-\sqrt3)}{2}=3(\sqrt5-\sqrt3)$.`,
+50:R`1) $(3x+4)(3x-4)=9x^2-16$ (kvadratlar ayirmasi).<br>2) $(9x^2-16)(9x^2+16)=(9x^2)^2-16^2$.<br>3) $=81x^4-256$.<br><b>Tuzoq:</b> $16^2=256$, $9^2=81$.`,
+51:R`1) Hammasini ko'paytuvchilarga ajratamiz:<br>$x^2-4=(x-2)(x+2)$, $x^2+3x-10=(x+5)(x-2)$, $x^2+5x+6=(x+2)(x+3)$, $x^2+8x+15=(x+3)(x+5)$.<br>2) Bo'lish = teskarisiga ko'paytirish: $\dfrac{(x-2)(x+2)}{(x+5)(x-2)}\cdot\dfrac{(x+3)(x+5)}{(x+2)(x+3)}=1$.<br>3) Man etilganlar: barcha maxrajlar va bo'luvchi kasrning surati: $x\ne-5,2$ va $x\ne-2,-3$.<br><b>Tuzoq:</b> bo'luvchining suratidagi $-2,-3$ ni unutish.`,
+52:R`1) Surat: $a^3+b^3+3ab(a+b)=(a+b)^3$, demak surat $=(a+b)^3x^2+(a+b)^3=(a+b)^3(x^2+1)$.<br>2) Maxraj: $(a^2+2ab+b^2)x^2+(a+b)^2=(a+b)^2(x^2+1)$.<br>3) Qisqartiramiz: $a+b$.<br>4) Shart: maxraj $\ne0$. $x^2+1>0$ har doim, demak faqat $a+b\ne0$.`,
+53:R`1) Umumiy had: $T_{k+1}=C_6^k(x^2)^{6-k}\left(-\frac1x\right)^k=C_6^k(-1)^kx^{12-3k}$.<br>2) Ozod had: $12-3k=0\Rightarrow k=4$.<br>3) $(-1)^4=1$, demak had $C_6^4=15$.<br><b>Tuzoq:</b> $k=2$ yoki ishorani manfiy olish.`,
+54:R`1) ASSASSINATION: 13 harf. S — 4 ta, A — 3, I — 2, N — 2, T — 1, O — 1.<br>2) 4 ta S ni bitta blok deb olamiz: $13-4+1=10$ obyekt.<br>3) Takrorlanuvchilar: A(3), I(2), N(2). Blok ichida S lar bir xil, ichki tartib 1.<br>4) $\dfrac{10!}{3!\,2!\,2!}$.<br><b>Tuzoq:</b> $4!$ ga ko'paytirish kerak emas (S lar bir xil).`,
+55:R`1) $a=2,b=-6,c=1$. $D=b^2-4ac=36-8=28$.<br>2) $\sqrt{28}=2\sqrt7$.<br>3) $x=\dfrac{6\pm2\sqrt7}{4}=\dfrac{3\pm\sqrt7}{2}$.<br><b>Tuzoq:</b> maxrajda $2a=4$, $2$ emas.`,
+56:R`1) Simmetrik (qaytma) tenglama, $x\ne0$. $x^2$ ga bo'lamiz: $6\left(x^2+\frac1{x^2}\right)-35\left(x+\frac1x\right)+62=0$.<br>2) $t=x+\frac1x$, $x^2+\frac1{x^2}=t^2-2$: $6t^2-12-35t+62=0\Rightarrow 6t^2-35t+50=0$.<br>3) $D=1225-1200=25$, $t=\frac{35\pm5}{12}$: $t=\frac{10}{3}$ yoki $\frac52$.<br>4) $x+\frac1x=\frac52\Rightarrow x=2,\frac12$; $x+\frac1x=\frac{10}3\Rightarrow x=3,\frac13$.`,
+57:R`1) Soha: $x\ge2$.<br>2) $\sqrt{x+10}=6-\sqrt{x-2}$, kvadratga: $x+10=36-12\sqrt{x-2}+x-2$.<br>3) $12\sqrt{x-2}=24\Rightarrow\sqrt{x-2}=2\Rightarrow x=6$.<br>4) Tekshiruv: $\sqrt{16}+\sqrt4=4+2=6$ ✓.`,
+58:R`1) $3\times3$ ko'paytma, $c_{ij}$ = qator·ustun.<br>2) 1-qator $(1,-1,1)$: $c_{11}=1-1+3=3$, $c_{12}=1+4-1=4$, $c_{13}=0-5+2=-3$.<br>3) 2-qator $(5,0,-2)$: $5-6=-1$, $5+2=7$, $0-4=-4$.<br>4) 3-qator $(3,-2,2)$: $3-2+6=7$, $3+8-2=9$, $0-10+4=-6$.<br>Imtihonda: 1–2 elementni hisoblab, variantni ajrating.`,
+59:R`1) O'lcham: $(3\times2)(2\times3)=3\times3$.<br>2) 1-qator $(2,4)$: $6-4=2$, $4-12=-8$, $0+20=20$.<br>3) 2-qator $(3,1)$: $9-1=8$, $6-3=3$, $0+5=5$.<br>4) 3-qator $(4,2)$: $12-2=10$, $8-6=2$, $0+10=10$.`,
+60:R`1) $C_{ij}=(-1)^{i+j}M_{ij}$; $M_{ij}$ — $i$-qator va $j$-ustunni o'chirgandagi determinant.<br>2) $C_{22}$: qoladi $\begin{pmatrix}0&3\\-2&1\end{pmatrix}$, $M=0\cdot1-3\cdot(-2)=6$, ishora $(-1)^4=+$ → $6$.<br>3) $C_{33}$: qoladi $\begin{pmatrix}0&-2\\5&3\end{pmatrix}$, $M=0+10=10$, ishora $+$ → $10$.`,
+61:R`1) 2-qator $(-2,0,0,0)$ — faqat bitta nol bo'lmagan element. Shu qator bo'yicha yoyamiz.<br>2) $\det=a_{21}C_{21}=(-2)\cdot(-1)^{3}M_{21}=2M_{21}$.<br>3) $M_{21}=\det\begin{pmatrix}-1&1&2\\-1&-2&3\\4&2&3\end{pmatrix}=-1(-6-6)-1(-3-12)+2(-2+8)=12+15+12=39$.<br>4) $\det=2\cdot39=78$.<br><b>Tuzoq:</b> $(-1)^{2+1}$ ishorasini unutsangiz $-78$ chiqadi.`,
+62:R`1) $\det A=1(-10-1)-2(-6-2)+(-1)(-3+10)=-11+16-7=-2$.<br>2) Kofaktorlar matritsasini topib, transponirlaymiz (adjugat): $\operatorname{adj}A=\begin{pmatrix}-11&5&3\\8&-4&-2\\7&-3&-1\end{pmatrix}$.<br>3) $A^{-1}=\frac{1}{-2}\operatorname{adj}A$ → javobdagi matritsa.<br>4) Tekshiruv: $A$ 1-qatori · $A^{-1}$ 1-ustuni: $\frac{11}{2}-8+\frac72=1$ ✓.<br><b>Tuzoq:</b> transponirlashni unutish (kofaktorlar o'z joyida qolgan variant).`,
+63:R`1) $[A|I]$ yozamiz va qator amallari bilan chapni $I$ ga keltiramiz.<br>2) $R_3-R_1$: $(0,-2,0\,|\,-1,0,1)\Rightarrow y$ qatori: $(0,1,0\,|\,\frac12,0,-\frac12)$.<br>3) $R_1-R_2'$: $(1,0,0\,|\,\frac12,0,\frac12)$.<br>4) Asl 2-qator: $-x+2y+3z$ dan $z$ qatori: $(0,0,1\,|\,-\frac16,\frac13,\frac12)$.<br>5) Tekshiruv: $\det A=6$, $A\cdot A^{-1}=I$ ✓.`,
+64:R`1) 2 tenglama, 3 noma'lum → bitta erkin o'zgaruvchi: $z=t$.<br>2) $x+2y=5+t$, $2x+3y=11-t$.<br>3) 1-ni 2 ga ko'paytirib ayiramiz: $y=2(5+t)-(11-t)=3t-1$.<br>4) $x=5+t-2(3t-1)=7-5t$.<br>5) Javob: $(7-5t,\ 3t-1,\ t)$. Tekshiruv $t=0$: $(7,-1,0)$ ✓.`,
+65:R`1) 3 tenglama, 4 noma'lum → $z=t$ erkin.<br>2) Gauss usuli bilan $w,x,y$ ni $t$ orqali ifodalaymiz.<br>3) Natija: $w=t+3,\ x=5t+5,\ y=3t+4$.<br>4) Tekshiruv $t=0$: $(3,5,4,0)$: $6-15+16=7$ ✓, $3-5+12=10$ ✓, $9+5-8=6$ ✓.<br>$t=1$: $(4,10,7,1)$: $8-30+28+1=7$ ✓.<br>Imtihon maslahati: variantlarga $t=0$ va $t=1$ qo'yib tekshiring.`,
+66:R`1) Birinchi ikkitasini yechamiz: $y=3x-4$, $2x+15x-20=-3\Rightarrow x=1,\ y=-1$.<br>2) 3-tenglamada tekshiramiz: $4\cdot1+(-1)=3\ne5$.<br>3) Uchala tenglamaning umumiy yechimi yo'q: $\varnothing$.<br><b>Tuzoq:</b> faqat ikki tenglamani yechib $(1,-1)$ deb javob berish.`,
+67:R`1) Ildiz ichi: $x+4\ge0\Rightarrow x\ge-4$ (0 mumkin → yopiq qavs).<br>2) Maxraj: $x-4\ne0\Rightarrow x\ne4$.<br>3) Javob: $[-4,4)\cup(4,\infty)$.`,
+68:R`1) Parabola uchi: $x_0=-\frac{b}{2a}=\frac{4}{2}=2$.<br>2) $f(2)=4-8-12=-16$.<br>3) $a=1>0$, parabola yuqoriga ochiladi, eng kichik qiymat $-16$.<br>4) Qiymatlar sohasi: $[-16,\infty)$.`,
+69:R`1) $f(g(x))=\dfrac{5}{\frac1x+4}$.<br>2) Maxrajni soddalashtiramiz: $\frac1x+4=\frac{1+4x}{x}$, demak $\dfrac{5x}{4x+1}$.<br>3) Soha: $g$ aniqlangan bo'lishi uchun $x\ne0$; $g(x)\ne-4$ ya'ni $\frac1x\ne-4\Rightarrow x\ne-\frac14$.<br><b>Tuzoq:</b> soddalashtirilgan formuladan faqat $x\ne-\frac14$ ni olib, $x\ne0$ ni unutish.`,
+70:R`1) $y=x^2-1$, $x\le0$. $x^2=y+1\Rightarrow x=\pm\sqrt{y+1}$.<br>2) $x\le0$ bo'lgani uchun manfiy ishora: $x=-\sqrt{y+1}$.<br>3) $f^{-1}(x)=-\sqrt{x+1}$, soha = $f$ ning qiymatlari: $x\le0$ da $x^2-1\ge-1$ → $[-1,\infty)$.`,
+71:R`1) $y=\dfrac{2x+1}{x-3}\Rightarrow y(x-3)=2x+1$.<br>2) $xy-3y=2x+1\Rightarrow x(y-2)=3y+1$.<br>3) $x=\dfrac{3y+1}{y-2}$, harflarni almashtiramiz: $f^{-1}(x)=\dfrac{3x+1}{x-2}$, $x\ne2$.<br>Eslatma: $f$ ning qiymatlar sohasidan 2 chiqib ketadi (gorizontal asimptota $y=2$).`,
+72:R`1) $4^x=(2^x)^2$. $t=2^x>0$.<br>2) $t^2-5t+4=0\Rightarrow t=1$ yoki $t=4$.<br>3) $2^x=1\Rightarrow x=0$; $2^x=4\Rightarrow x=2$.<br>4) Javob: $\{0,2\}$.`,
+73:R`1) Soha: $4-x>0\Rightarrow x<4$.<br>2) $0=\log_{1/2}1$, demak $\log_{1/2}(4-x)\ge\log_{1/2}1$.<br>3) Asos $\frac12<1$ — funksiya kamayuvchi, belgi almashadi: $4-x\le1\Rightarrow x\ge3$.<br>4) Birlashtiramiz: $3\le x<4$ → $[3,4)$.<br><b>Tuzoq:</b> belgini almashtirmasdan $x\le3$ deyish.`,
+74:R`1) $\ln$ ichi qat'iy musbat: $x^2-5x+6>0$.<br>2) $(x-2)(x-3)>0$ → ildizlardan tashqarida.<br>3) Javob: $(-\infty,2)\cup(3,\infty)$.<br><b>Tuzoq:</b> $[2,3]$ (ichki qism) yoki yopiq qavs.`,
+75:R`1) Soha: $x+4>0$ va $x-2>0\Rightarrow x>2$.<br>2) $\log_5\dfrac{x+4}{x-2}=1\Rightarrow\dfrac{x+4}{x-2}=5$.<br>3) $x+4=5x-10\Rightarrow 4x=14\Rightarrow x=\frac72$.<br>4) $\frac72>2$ ✓. Javob: $\left\{\frac72\right\}$.`,
+76:R`1) $1+\tan^2x=\dfrac{1}{\cos^2x}$, $1+\cot^2x=\dfrac{1}{\sin^2x}$.<br>2) Nisbat: $\dfrac{\sin^2x}{\cos^2x}=\tan^2x$.<br>3) Cheklovlar: $\tan$ uchun $\cos x\ne0$ ($x\ne\frac\pi2+k\pi$), $\cot$ uchun $\sin x\ne0$ ($x\ne k\pi$).<br>4) Birgalikda: $x\ne\dfrac{k\pi}{2}$.`,
+77:R`1) $75^\circ=45^\circ+30^\circ$.<br>2) $\sin(a+b)=\sin a\cos b+\cos a\sin b$.<br>3) $=\frac{\sqrt2}{2}\cdot\frac{\sqrt3}{2}+\frac{\sqrt2}{2}\cdot\frac12=\frac{\sqrt6+\sqrt2}{4}$.<br><b>Tuzoq:</b> $\frac{\sqrt6-\sqrt2}{4}$ bu $\sin15^\circ$.`,
+78:R`1) I chorak: $\cos x=\sqrt{1-\frac{9}{25}}=\frac45$ (musbat).<br>2) $\cos2x=1-2\sin^2x=1-\frac{18}{25}=\frac{7}{25}$.<br>3) $\sin2x=2\sin x\cos x=2\cdot\frac35\cdot\frac45=\frac{24}{25}$.<br>4) Javob: $\left(\frac{7}{25},\frac{24}{25}\right)$ — tartibga e'tibor.`,
+79:R`1) $\sin\frac{5\pi}{6}=\frac12$. $\arcsin$ qiymati $[-\frac\pi2,\frac\pi2]$ da: $\arcsin\frac12=\frac\pi6$.<br>2) $\cos\frac{4\pi}{3}=-\frac12$. $\arccos$ qiymati $[0,\pi]$ da: $\arccos(-\frac12)=\frac{2\pi}{3}$.<br><b>Tuzoq:</b> $\arcsin(\sin a)=a$ faqat $a$ oraliq ichida bo'lsa to'g'ri.`,
+80:R`1) $\alpha=\arcsin\frac35$: $\sin\alpha=\frac35,\cos\alpha=\frac45$.<br>2) $\beta=\arccos\frac45$: $\cos\beta=\frac45,\sin\beta=\frac35$ → $\beta=\alpha$.<br>3) $\cos(\alpha+\beta)=\cos2\alpha=1-2\sin^2\alpha=1-\frac{18}{25}=\frac{7}{25}$.`,
+81:R`1) $\infty-\infty$ ko'rinish. Qo'shmaga ko'paytiramiz: $\dfrac{(9n^2+4n+7)-9n^2}{\sqrt{9n^2+4n+7}+3n}$.<br>2) Surat: $4n+7$.<br>3) $n$ ga bo'lamiz: $\dfrac{4+\frac7n}{\sqrt{9+\frac4n+\frac7{n^2}}+3}\to\dfrac{4}{6}=\dfrac23$.`,
+82:R`1) Suratni soddalashtiramiz: $\frac{x}{x-1}-2=\frac{x-2x+2}{x-1}=\frac{2-x}{x-1}$.<br>2) $\dfrac{2-x}{(x-1)(x-2)}=\dfrac{-(x-2)}{(x-1)(x-2)}=\dfrac{-1}{x-1}$.<br>3) $x\to2$: $-1$.`,
+83:R`1) Surat: $\sqrt{4+x}-2=\dfrac{x}{\sqrt{4+x}+2}$.<br>2) Maxraj: $\sqrt{9+2x}-3=\dfrac{2x}{\sqrt{9+2x}+3}$.<br>3) Nisbat: $\dfrac{x}{\sqrt{4+x}+2}\cdot\dfrac{\sqrt{9+2x}+3}{2x}\to\dfrac{1}{4}\cdot\dfrac{6}{2}=\dfrac34$.`,
+84:R`1) Uch to'plam uchun formula: $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$.<br>2) $114+50+41-14-15-11+5=170$.<br>3) Hech birini yoqtirmaganlar: $190-170=20$.<br><b>Tuzoq:</b> $+5$ ni unutsangiz 25 chiqadi.`,
+85:R`1) $g(x)=|x+4|+|x-2|+|x-3|$ — modullar yig'indisi, minimum o'rta nuqtada ($x=2$).<br>2) $g(2)=6+0+1=7$ — minimal qiymat aynan 7.<br>3) $x<2$ da ham, $x>2$ da ham $g(x)>7$ (masalan $[2,3]$ da $g=x+5$).<br>4) Javob: $\{2\}$.`,
+86:R`1) $x^8+x^4+1=(x^4+1)^2-x^4=(x^4-x^2+1)(x^4+x^2+1)$.<br>2) $x^4+x^2+1=(x^2+1)^2-x^2=(x^2-x+1)(x^2+x+1)$.<br>3) $x^4-x^2+1$ butun koeffitsiyentlarda ajralmaydi.<br>4) Javob: $(x^4-x^2+1)(x^2-x+1)(x^2+x+1)$.`,
+87:R`1) $x^k$ koeffitsiyenti: $a_k=C_{10}^k3^k5^{10-k}$.<br>2) $\dfrac{a_{k+1}}{a_k}=\dfrac{10-k}{k+1}\cdot\dfrac35>1\Rightarrow 30-3k>5k+5\Rightarrow k<3.125$.<br>3) Demak $a_0<a_1<\dots<a_4$, keyin kamayadi. Eng kattasi $k=4$.<br>4) $C_{10}^4\,3^4\,5^6$.`,
+88:R`1) Uchta tenglama: $a+b+c=224$, $9a+3b+c=176$, $16a+4b+c=104$.<br>2) Ayiramiz: $8a+2b=-48$, $7a+b=-72$.<br>3) $8a+2b-2(7a+b)=-48+144\Rightarrow -6a=96\Rightarrow a=-16$; $b=-72+112=40$; $c=224+16-40=200$.<br>4) $h(u)=-16u^2+40u+200$.`,
+89:R`1) $f=\dfrac{(x+6)^2}{(x-6)(x+6)}=\dfrac{x+6}{x-6}$, $x\ne\pm6$.<br>2) $\frac{x+6}{x-6}=1+\frac{12}{x-6}$ hech qachon 1 ga teng emas.<br>3) 0 qiymat faqat $x=-6$ da bo'lardi, lekin u sohadan chiqarilgan.<br>4) Qiymatlar sohasi: $\mathbb R\setminus\{0,1\}$.`,
+90:R`1) AM-GM: $e^x+e^{-x}\ge2\sqrt{e^x\cdot e^{-x}}=2$.<br>2) Demak $F(x)\ge1$.<br>3) Tenglik $e^x=e^{-x}$, ya'ni $x=0$ da: $F(0)=\frac{1+1}{2}=1$.`,
+91:R`1) $\log_8(\dots)=0\Rightarrow\log_4(\log_2x)=1\Rightarrow\log_2x=4\Rightarrow x=16$.<br>2) Soha: $x>0$, $\log_2x>0$ ($x>1$), $\log_4(\log_2x)>0$ ($\log_2x>1$, $x>2$).<br>3) Soha $(2,\infty)$, yechim $\{16\}$.`,
+92:R`1) $t=\log_2x$. $\log_x2=\frac1t$, $\log_{4x}4=\frac{2}{2+t}$.<br>2) $\frac1t+\frac{2}{2+t}=1\Rightarrow 2+t+2t=t(2+t)\Rightarrow t^2-t-2=0$.<br>3) $t=2\Rightarrow x=4$; $t=-1\Rightarrow x=\frac12$.<br>4) Ko'paytma: $4\cdot\frac12=2$.`,
+93:R`1) $s=\sin x$: $2s^2+s-1=0\Rightarrow(2s-1)(s+1)=0$.<br>2) $\sin x=\frac12\Rightarrow x=\frac\pi6,\frac{5\pi}{6}$.<br>3) $\sin x=-1\Rightarrow x=\frac{3\pi}{2}$.<br>4) Javob: $\left\{\frac\pi6,\frac{5\pi}6,\frac{3\pi}2\right\}$.`,
+94:R`1) $\sin x+\cos x=\sqrt2\sin\left(x+\frac\pi4\right)\in[-\sqrt2,\sqrt2]$.<br>2) Ildiz uchun $\ge0$: $[0,\sqrt2]$.<br>3) Ildiz olamiz: $[0,\sqrt{\sqrt2}]=[0,\sqrt[4]2]$.<br><b>Tuzoq:</b> $[0,\sqrt2]$ — ildizni oxirida olishni unutish.`,
+95:R`1) Ikkala tomondan tan: $\dfrac{x+(x+1)}{1-x(x+1)}=1$.<br>2) $2x+1=1-x^2-x\Rightarrow x^2+3x=0\Rightarrow x=0$ yoki $x=-3$.<br>3) $x=-3$: $\arctan(-3)+\arctan(-2)<0\ne\frac\pi4$ — chet ildiz.<br>4) Javob: $\{0\}$.`,
+96:R`1) $\arcsin$ uchun $-1\le\frac1x\le1\Rightarrow|x|\ge1$.<br>2) Soha: $(-\infty,-1]\cup[1,\infty)$.<br>3) $\frac1x$ qiymatlari $[-1,0)\cup(0,1]$ — 0 ga teng emas.<br>4) Qiymatlar: $[-\frac\pi2,0)\cup(0,\frac\pi2]$.`,
+97:R`1) $1^\infty$ ko'rinish. $\frac{2n+5}{2n-1}=1+\frac{6}{2n-1}$.<br>2) Formula: $\lim(1+\alpha_n)^{\beta_n}=e^{\lim\alpha_n\beta_n}$.<br>3) $\lim 3n\cdot\frac{6}{2n-1}=\frac{18}{2}=9$.<br>4) Javob: $e^9$.`,
+98:R`1) Ekvivalentlar ($x\to0$): $\sin2x\sim2x$, $\tan5x\sim5x$, $1-\cos3x\sim\frac{(3x)^2}{2}$.<br>2) $\dfrac{2x\cdot5x}{\frac92x^2}=\dfrac{10}{4.5}=\dfrac{20}{9}$.`,
+99:R`1) $\ln\frac{1+2x}{1-3x}=\ln(1+2x)-\ln(1-3x)\sim2x-(-3x)=5x$.<br>2) $e^{4x}-1\sim4x$.<br>3) $\dfrac{5x}{4x}=\dfrac54$.`,
+100:R`1) $L=\lim(\cos x)^{1/x^2}$, $\ln L=\lim\dfrac{\ln\cos x}{x^2}$.<br>2) $\cos x=1-(1-\cos x)$, $\ln\cos x\sim-(1-\cos x)\sim-\frac{x^2}{2}$.<br>3) $\ln L=-\frac12\Rightarrow L=e^{-1/2}$.`
+};
+Q.forEach(x=>{x.s=MS[x.n]});
+
+// Physics 1 — LMS "Exam samples" Variant 1..10. o[0] = correct. s = full solution (Uzbek)
+const PT=["Harakat (1D va 2D)","Erkin tushish","Gorizontga burchak ostida otilish","Moment (torque)","Nisbiy tezlik","Kuch (Nyuton qonunlari)","Vektorlar","Bog'langan jismlar harakati"];
+const PQ=[
+// V1
+{v:1,t:0,d:2,q:R`A car travels 120 km at 60 km/h and then 180 km at 90 km/h. What is its average speed for the whole trip?`,o:[`75 km/h`,`90 km/h`,`120 km/h`,`60 km/h`],h:R`O'rtacha tezlik = umumiy yo'l / umumiy vaqt (tezliklarning o'rtachasi emas!).`,s:R`1) Vaqtlar: $t_1=\frac{120}{60}=2$ soat, $t_2=\frac{180}{90}=2$ soat.<br>2) Umumiy yo'l: $120+180=300$ km, umumiy vaqt: $4$ soat.<br>3) $v_{o'rt}=\frac{300}{4}=75$ km/h.<br>Tuzoq: $\frac{60+90}{2}=75$ bu yerda tasodifan teng chiqdi, lekin doim yo'l/vaqt formulasidan foydalaning.`},
+{v:1,t:1,d:1,q:R`A ball is thrown vertically upward at 25 m/s from ground level. How long does it take to return to its launch point? Take $g=10\ \text{m/s}^2$.`,o:[`5.0 s`,`6.0 s`,`2.5 s`,`4.0 s`],h:R`Ko'tarilish vaqti $v_0/g$, umumiy vaqt ikki baravar.`,s:R`1) Eng yuqori nuqtaga chiqish vaqti: $t_1=\frac{v_0}{g}=\frac{25}{10}=2.5$ s.<br>2) Tushish ham shuncha vaqt oladi.<br>3) Umumiy: $t=\frac{2v_0}{g}=5.0$ s.<br>Tuzoq: 2.5 s faqat ko'tarilish vaqti.`},
+{v:1,t:2,d:2,q:R`Water leaves a horizontal nozzle 1.8 m above the ground at 5.0 m/s. How far horizontally does it travel before hitting the ground? Take $g=10\ \text{m/s}^2$.`,o:[`3.0 m`,`4.5 m`,`6.0 m`,`1.5 m`],h:R`Avval tushish vaqtini $h=\frac12gt^2$ dan toping, keyin $x=v t$.`,s:R`1) Gorizontal otilishda vertikal boshlang'ich tezlik 0.<br>2) $h=\frac12gt^2\Rightarrow 1.8=5t^2\Rightarrow t^2=0.36,\ t=0.6$ s.<br>3) $x=v_xt=5.0\cdot0.6=3.0$ m.`},
+{v:1,t:3,d:2,q:R`A 4.00 m uniform seesaw is pivoted at its midpoint. A 55.0 kg woman sits at the left end. Where should a 75.0 kg man sit on the right side to balance the seesaw?`,o:[`1.47 m from the pivot`,`1.83 m from the pivot`,`2.20 m from the pivot`,`1.10 m from the pivot`],h:R`Muvozanat: chap moment = o'ng moment. Ayol tayanchdan 2.00 m uzoqda.`,s:R`1) Taxta bir jinsli va o'rtasidan tayangan, uning og'irligi moment bermaydi.<br>2) Ayol: yelka $2.00$ m (taxtaning yarmi).<br>3) $55.0\cdot g\cdot2.00=75.0\cdot g\cdot x$ ($g$ qisqaradi).<br>4) $x=\frac{110}{75}=1.47$ m.`},
+{v:1,t:4,d:2,q:R`An airplane flies west at 260 km/h relative to the air. A wind blows from the west at 70 km/h. What is its ground velocity?`,o:[`190 km/h west`,`260 km/h west`,`190 km/h east`,`330 km/h west`],h:R`"Wind from the west" = shamol g'arbdan sharqqa esadi, ya'ni samolyotga qarshi.`,s:R`1) Shamol g'arbdan esadi, demak uning yo'nalishi sharqqa: $+70$ (sharq).<br>2) Samolyot g'arbga: $-260$.<br>3) Yer nisbatan: $-260+70=-190$, ya'ni 190 km/h g'arbga.<br>Tuzoq: "from the west" ni "to the west" deb o'qisangiz 330 chiqadi.`},
+{v:1,t:5,d:1,q:R`A 6.00-kg crate is pulled horizontally by a 42.0-N force. The kinetic friction force is 12.0 N. What is the crate's acceleration?`,o:[`5.00 m/s²`,`3.00 m/s²`,`7.00 m/s²`,`9.00 m/s²`],h:R`$a=\frac{F-f}{m}$.`,s:R`1) Natijaviy kuch: $F_{net}=42.0-12.0=30.0$ N.<br>2) Nyutonning 2-qonuni: $a=\frac{F_{net}}{m}=\frac{30.0}{6.00}=5.00$ m/s².`},
+{v:1,t:6,d:2,q:R`A vector has components $A_x=-6.0$ m and $A_y=8.0$ m. What are its magnitude and direction measured counterclockwise from $+x$?`,o:[`10.0 m, 126.9°`,`14.0 m, 53.1°`,`10.0 m, 53.1°`,`2.0 m, 126.9°`],h:R`$|A|=\sqrt{A_x^2+A_y^2}$. $x<0,\ y>0$ — II chorak, burchak $180^\circ-\alpha$.`,s:R`1) $|A|=\sqrt{36+64}=10.0$ m.<br>2) $\tan\alpha=\frac{8}{6}\Rightarrow\alpha=53.1^\circ$ (bu o'tkir burchak).<br>3) Vektor II chorakda ($x$ manfiy, $y$ musbat), shuning uchun $\theta=180^\circ-53.1^\circ=126.9^\circ$.<br>Tuzoq: kalkulyator bergan 53.1° ni to'g'ridan yozish.`},
+{v:1,t:7,d:3,q:R`A 6.00-kg block on a frictionless horizontal table is connected to a hanging 2.00-kg mass. Find the system's acceleration and string tension. Use $g=9.80\ \text{m/s}^2$.`,o:[`2.45 m/s²; 14.7 N`,`3.27 m/s²; 19.6 N`,`1.96 m/s²; 11.8 N`,`4.90 m/s²; 29.4 N`],h:R`$a=\frac{m_2g}{m_1+m_2}$, $T=m_1a$.`,s:R`1) Tizimni harakatga keltiruvchi kuch — osilgan jism og'irligi: $2.00\cdot9.80=19.6$ N.<br>2) Butun massa: $6+2=8$ kg. $a=\frac{19.6}{8}=2.45$ m/s².<br>3) Stoldagi jism uchun: $T=m_1a=6.00\cdot2.45=14.7$ N.<br>Tekshiruv: osilgan jism: $m_2g-T=m_2a\Rightarrow19.6-14.7=4.9=2\cdot2.45$ ✓.`},
+// V2
+{v:2,t:4,d:1,q:R`A train moves at 24 m/s relative to the ground. A passenger throws a ball forward at 12 m/s relative to the train. What is the ball's speed relative to the ground?`,o:[`36 m/s`,`288 m/s`,`12 m/s`,`24 m/s`],h:R`Bir yo'nalishdagi tezliklar qo'shiladi.`,s:R`$v_{to'p/yer}=v_{to'p/poyezd}+v_{poyezd/yer}=12+24=36$ m/s.`},
+{v:2,t:5,d:2,q:R`A 4.00-kg block is pulled upward by a rope while its acceleration is 1.50 m/s² upward. What is the rope tension? Use $g=9.80\ \text{m/s}^2$.`,o:[`45.2 N`,`39.2 N`,`33.2 N`,`51.2 N`],h:R`Yuqoriga tezlanish: $T=m(g+a)$.`,s:R`1) Kuchlar: yuqoriga $T$, pastga $mg$.<br>2) $T-mg=ma\Rightarrow T=m(g+a)=4.00(9.80+1.50)=45.2$ N.<br>Tuzoq: 39.2 N bu faqat $mg$ (tezlanish yo'q holat).`},
+{v:2,t:6,d:1,q:R`Vectors $A=(4.0,-3.0)$ and $B=(-2.0,7.0)$ are added. What is the magnitude of $A+B$?`,o:[`4.47`,`6.32`,`8.49`,`10.0`],h:R`Komponentlarni qo'shing, keyin Pifagor.`,s:R`1) $A+B=(4-2,\ -3+7)=(2,\ 4)$.<br>2) $|A+B|=\sqrt{4+16}=\sqrt{20}=4.47$.`},
+{v:2,t:7,d:4,q:R`Two blocks $m_1=10.00$ kg and $m_2=6.00$ kg are connected by a light string over a massless pulley. They move on inclines with angles $\theta=40.0^\circ$ and $\varphi=20.0^\circ$. Kinetic friction coefficients are $\mu_{k1}=0.10$ and $\mu_{k2}=0.15$. Block $m_1$ moves down its incline, $g=9.8$. Find $a$ and $T$.`,o:[`a = 1.69 m/s²; T = 38.6 N`,`a = 2.24 m/s²; T = 43.6 N`,`a = 1.27 m/s²; T = 31.6 N`,`a = 2.64 m/s²; T = 35.1 N`],h:R`Harakatlantiruvchi: $m_1g\sin\theta$. Qarshilik: $m_2g\sin\varphi$ va ikkala ishqalanish.`,s:R`1) $m_1$ pastga: $m_1g\sin40^\circ=10\cdot9.8\cdot0.643=63.0$ N.<br>2) Ishqalanish 1: $\mu_1m_1g\cos40^\circ=0.1\cdot98\cdot0.766=7.5$ N.<br>3) $m_2$ yuqoriga tortiladi: $m_2g\sin20^\circ=58.8\cdot0.342=20.1$ N, ishqalanish 2: $0.15\cdot58.8\cdot0.940=8.3$ N.<br>4) $a=\frac{63.0-7.5-20.1-8.3}{16}=\frac{27.1}{16}=1.69$ m/s².<br>5) $m_2$ uchun: $T=m_2a+20.1+8.3=10.2+28.4=38.6$ N.`},
+{v:2,t:0,d:2,q:R`Car A passes a marker at 18 m/s. At that instant, car B starts from rest at the same marker and accelerates uniformly at 1.5 m/s². How long after starting does B catch A?`,o:[`24 s`,`36 s`,`12 s`,`18 s`],h:R`Yo'llar teng: $18t=\frac12\cdot1.5t^2$.`,s:R`1) A: $x_A=18t$. B: $x_B=\frac12\cdot1.5\,t^2=0.75t^2$.<br>2) Yetib olganda $x_A=x_B$: $18t=0.75t^2\Rightarrow t=\frac{18}{0.75}=24$ s.<br>Tuzoq: 12 s — bu B ning tezligi A ga tenglashgan payt (18/1.5), yetib olish emas.`},
+{v:2,t:1,d:2,q:R`A ball is thrown upward at 30 m/s from ground level. What is its velocity 4 s after launch? Take upward as positive and $g=10\ \text{m/s}^2$.`,o:[`10 m/s downward`,`10 m/s upward`,`30 m/s downward`,`40 m/s downward`],h:R`$v=v_0-gt$; manfiy natija — pastga.`,s:R`1) $v=v_0-gt=30-10\cdot4=-10$ m/s.<br>2) Minus ishora — yo'nalish pastga. Javob: 10 m/s pastga.<br>(3 s da to'p eng yuqoriga chiqib, keyin 1 s tushgan.)`},
+{v:2,t:2,d:1,q:R`A ball is launched horizontally from a 30 m-high ledge. How far has it traveled horizontally after 1.0 s if its horizontal speed is 4.0 m/s? Take $g=10\ \text{m/s}^2$.`,o:[`4.0 m`,`2.0 m`,`5.0 m`,`10 m`],h:R`Gorizontal harakat tekis: $x=v_xt$. Balandlik bu yerda kerak emas.`,s:R`1) Gorizontal yo'nalishda tezlanish yo'q.<br>2) $x=v_xt=4.0\cdot1.0=4.0$ m.<br>(1 s da to'p hali yerga tushmagan: 1 s da $5$ m tushadi, balandlik 30 m.)`},
+{v:2,t:3,d:1,q:R`Two tangential forces act on opposite sides of a pulley of radius 0.250 m. The 50.0 N force produces a counterclockwise torque, and the 30.0 N force produces a clockwise torque. What is the net torque on the pulley?`,o:[`5.00 N·m counterclockwise`,`12.5 N·m counterclockwise`,`5.00 N·m clockwise`,`20.0 N·m clockwise`],h:R`$\tau=Fr$, qarama-qarshi yo'nalishdagilar ayiriladi.`,s:R`1) CCW: $50.0\cdot0.250=12.5$ N·m. CW: $30.0\cdot0.250=7.5$ N·m.<br>2) Net: $12.5-7.5=5.00$ N·m, kattasi CCW bo'lgani uchun CCW.`},
+// V3
+{v:3,t:0,d:2,q:R`A car moving at 8 m/s accelerates uniformly to 20 m/s over a distance of 84 m. What is its acceleration?`,o:[`2 m/s²`,`1 m/s²`,`3 m/s²`,`4 m/s²`],h:R`Vaqt berilmagan: $v^2=v_0^2+2as$.`,s:R`1) $v^2-v_0^2=2as\Rightarrow 400-64=2a\cdot84$.<br>2) $336=168a\Rightarrow a=2$ m/s².`},
+{v:3,t:1,d:3,q:R`A balloon rises at a constant 6 m/s. A stone is released when the balloon is 80 m above the ground. How long does the stone take to reach the ground? Take $g=10\ \text{m/s}^2$.`,o:[`About 4.6 s`,`About 2.8 s`,`About 4.0 s`,`About 6.0 s`],h:R`Tosh shar tezligini oladi: boshlang'ich tezlik 6 m/s YUQORIGA.`,s:R`1) Qo'yib yuborilganda tosh shar bilan birga yuqoriga 6 m/s tezlikda harakatlanadi.<br>2) Yuqori musbat: $-80=6t-5t^2\Rightarrow5t^2-6t-80=0$.<br>3) $t=\frac{6+\sqrt{36+1600}}{10}=\frac{6+40.4}{10}\approx4.6$ s.<br>Tuzoq: 4.0 s — tosh tinch turgandan tushganda bo'lardi.`},
+{v:3,t:2,d:1,q:R`A ball is launched from level ground at 20 m/s at 30° above the horizontal. What is its initial vertical velocity component?`,o:[`10.0 m/s`,`17.3 m/s`,`20.0 m/s`,`5.0 m/s`],h:R`$v_y=v_0\sin\theta$.`,s:R`$v_{0y}=v_0\sin30^\circ=20\cdot0.5=10.0$ m/s. (17.3 m/s — bu gorizontal tashkil etuvchi $v_0\cos30^\circ$.)`},
+{v:3,t:3,d:3,q:R`A 2.50 m uniform workbench has a mass of 50.0 kg. A 165 kg transmission is placed 1.00 m from the left end. The bench is supported at both ends. What upward reaction acts at the right support? Use $g=9.80\ \text{m/s}^2$.`,o:[`8.92 × 10² N`,`7.35 × 10² N`,`1.22 × 10³ N`,`1.05 × 10³ N`],h:R`Chap tayanchga nisbatan moment oling, shunda chap reaksiya yo'qoladi.`,s:R`1) Chap uchga nisbatan momentlar: $R_{o'ng}\cdot2.50=m_{st}g\cdot1.25+m_{tr}g\cdot1.00$.<br>2) $R=\frac{(50\cdot1.25+165\cdot1.00)\cdot9.8}{2.50}=\frac{227.5\cdot9.8}{2.5}=892$ N.<br>3) Tekshiruv: chap $=215\cdot9.8-892=1215$ N.`},
+{v:3,t:4,d:1,q:R`A boat can move at 6.0 m/s in still water while a river flows at 2.0 m/s. What is its speed relative to the shore if it heads directly against the current?`,o:[`4.0 m/s`,`2.0 m/s`,`6.0 m/s`,`8.0 m/s`],h:R`Oqimga qarshi: tezliklar ayiriladi.`,s:R`$v=6.0-2.0=4.0$ m/s.`},
+{v:3,t:5,d:2,q:R`A 10.0-kg block rests on a horizontal surface. A 35.0-N horizontal force is applied; $\mu_k=0.200$. What is its acceleration? Use $g=9.80\ \text{m/s}^2$.`,o:[`1.54 m/s²`,`2.50 m/s²`,`3.50 m/s²`,`0.70 m/s²`],h:R`$f=\mu mg$, keyin $a=\frac{F-f}{m}$.`,s:R`1) $N=mg=98.0$ N, $f=0.200\cdot98.0=19.6$ N.<br>2) $a=\frac{35.0-19.6}{10.0}=1.54$ m/s².`},
+{v:3,t:6,d:3,q:R`A 12.0-N force acts at 30.0° above $+x$, and an 8.00-N force acts along $-x$. What is the magnitude of the resultant?`,o:[`6.46 N`,`17.4 N`,`4.00 N`,`10.6 N`],h:R`Har birini $x,y$ ga ajrating va qo'shing.`,s:R`1) $F_1$: $x=12\cos30^\circ=10.39$, $y=12\sin30^\circ=6.00$.<br>2) $F_2$: $x=-8.00$, $y=0$.<br>3) $R_x=2.39$, $R_y=6.00$. $|R|=\sqrt{2.39^2+6^2}=6.46$ N.`},
+{v:3,t:7,d:3,q:R`A 4.00-kg block on a frictionless 30.0° incline is connected over a pulley to a hanging 3.00-kg mass. Determine the acceleration magnitude and string tension. Use $g=9.80\ \text{m/s}^2$.`,o:[`1.40 m/s²; 25.2 N`,`0.70 m/s²; 29.4 N`,`2.80 m/s²; 19.6 N`,`3.50 m/s²; 28.0 N`],h:R`Osilgan: $m_2g=29.4$ N; qiyalikdagi: $m_1g\sin30^\circ=19.6$ N.`,s:R`1) Osilgan jism pastga tortadi: $3\cdot9.8=29.4$ N. Qiyalikdagi jism qarshilik: $4\cdot9.8\cdot0.5=19.6$ N.<br>2) $a=\frac{29.4-19.6}{7}=1.40$ m/s² (osilgan jism tushadi).<br>3) Osilgan jism: $T=m_2(g-a)=3(9.8-1.4)=25.2$ N.`},
+// V4
+{v:4,t:4,d:2,q:R`A boat moves downstream at 12 km/h relative to the shore and upstream at 6 km/h relative to the shore. What is the river current speed?`,o:[`3 km/h`,`6 km/h`,`9 km/h`,`2 km/h`],h:R`$v+u=12$, $v-u=6$.`,s:R`1) Oqim bo'ylab: $v+u=12$, oqimga qarshi: $v-u=6$.<br>2) Ayirsak: $2u=6\Rightarrow u=3$ km/h (qayiq tezligi $v=9$).`},
+{v:4,t:5,d:2,q:R`Two blocks of 3.00 kg and 5.00 kg are in contact on a frictionless table. A 32.0-N force pushes the 3.00-kg block. What is the contact force on the 5.00-kg block?`,o:[`20.0 N`,`32.0 N`,`8.00 N`,`12.0 N`],h:R`Avval umumiy $a$, keyin ikkinchi jism uchun $F=m_2a$.`,s:R`1) $a=\frac{32.0}{3+5}=4.00$ m/s².<br>2) 5 kg li jismni faqat kontakt kuchi itaradi: $F=5.00\cdot4.00=20.0$ N.`},
+{v:4,t:6,d:1,q:R`A displacement is 15.0 m east followed by 8.00 m north. What is the direction of the resultant displacement north of east?`,o:[`28.1°`,`45.0°`,`61.9°`,`36.9°`],h:R`$\tan\theta=\frac{shimol}{sharq}$.`,s:R`$\tan\theta=\frac{8.00}{15.0}=0.533\Rightarrow\theta=28.1^\circ$. (Kattaligi $\sqrt{225+64}=17.0$ m.)`},
+{v:4,t:7,d:2,q:R`A 5.00-kg block is on a horizontal surface with $\mu_k=0.25$ and is pulled by a 40.0-N horizontal force. What is its acceleration? Use $g=9.80\ \text{m/s}^2$.`,o:[`5.55 m/s²`,`6.55 m/s²`,`7.00 m/s²`,`3.05 m/s²`],h:R`$a=\frac{F-\mu mg}{m}$.`,s:R`1) $f=0.25\cdot5\cdot9.8=12.25$ N.<br>2) $a=\frac{40.0-12.25}{5}=5.55$ m/s².`},
+{v:4,t:0,d:2,q:R`Two cars are 500 m apart and drive toward each other at 18 m/s and 7 m/s. How far does the faster car travel before they meet?`,o:[`360 m`,`140 m`,`250 m`,`420 m`],h:R`Yaqinlashish tezligi $18+7$.`,s:R`1) Yaqinlashish tezligi: $25$ m/s. Uchrashish vaqti: $t=\frac{500}{25}=20$ s.<br>2) Tezroq mashina: $18\cdot20=360$ m.`},
+{v:4,t:1,d:1,q:R`A freely falling object starts from rest. How long does it take to reach a speed of 40 m/s? Take $g=10\ \text{m/s}^2$.`,o:[`4.0 s`,`3.0 s`,`5.0 s`,`2.0 s`],h:R`$v=gt$.`,s:R`$t=\frac{v}{g}=\frac{40}{10}=4.0$ s.`},
+{v:4,t:2,d:2,q:R`A projectile is launched from level ground at 20 m/s at 45° above the horizontal. What is its horizontal range? Take $g=10\ \text{m/s}^2$.`,o:[`40 m`,`80 m`,`20 m`,`28.3 m`],h:R`$R=\frac{v_0^2\sin2\theta}{g}$.`,s:R`$R=\frac{20^2\cdot\sin90^\circ}{10}=\frac{400}{10}=40$ m.`},
+{v:4,t:3,d:4,q:R`Three forces act on a wheel of radius 0.350 m. An 18.0 N tangential force produces a counterclockwise torque. A 25.0 N force acts along a radius. A 30.0 N force makes an angle of 40.0° with the radius and produces a clockwise torque. What is the net torque about the wheel's center?`,o:[`0.45 N·m clockwise`,`13.1 N·m counterclockwise`,`0.45 N·m counterclockwise`,`6.75 N·m clockwise`],h:R`$\tau=rF\sin\alpha$; radius bo'ylab kuch moment bermaydi.`,s:R`1) 18 N (urinma, $\sin90^\circ=1$): $0.350\cdot18.0=6.30$ N·m CCW.<br>2) 25 N radius bo'ylab: $\sin0^\circ=0$, moment yo'q.<br>3) 30 N: $0.350\cdot30.0\cdot\sin40^\circ=6.75$ N·m CW.<br>4) Net: $6.30-6.75=-0.45$, ya'ni 0.45 N·m CW.`},
+// V5
+{v:5,t:0,d:1,q:R`A car has an initial velocity of 8.0 m/s and accelerates uniformly at 3.0 m/s² for 4.0 s. What is its final velocity?`,o:[`20.0 m/s`,`12.0 m/s`,`16.0 m/s`,`24.0 m/s`],h:R`$v=v_0+at$.`,s:R`$v=8.0+3.0\cdot4.0=20.0$ m/s.`},
+{v:5,t:1,d:3,q:R`A ball is thrown vertically upward at 20 m/s from a 30 m high platform. How long after launch does it hit the ground? Take $g=10\ \text{m/s}^2$.`,o:[`About 5.2 s`,`About 6.0 s`,`About 2.0 s`,`About 3.5 s`],h:R`$-30=20t-5t^2$ kvadrat tenglamasini yeching.`,s:R`1) Yuqori musbat, yerga tushganda siljish $-30$ m.<br>2) $-30=20t-5t^2\Rightarrow t^2-4t-6=0$.<br>3) $t=\frac{4+\sqrt{16+24}}{2}=\frac{4+6.32}{2}\approx5.2$ s.`},
+{v:5,t:2,d:2,q:R`A ball is launched at 20 m/s at 60° above the horizontal. How high is it above the launch point after 1.0 s? Take $g=10\ \text{m/s}^2$.`,o:[`12.3 m`,`17.3 m`,`22.3 m`,`7.3 m`],h:R`$y=v_0\sin\theta\,t-\frac12gt^2$.`,s:R`1) $v_{0y}=20\sin60^\circ=17.3$ m/s.<br>2) $y=17.3\cdot1-5\cdot1^2=12.3$ m.<br>Tuzoq: 17.3 — $gt^2/2$ ni ayirishni unutish.`},
+{v:5,t:3,d:3,q:R`A 4.00 m uniform sign weighs 1550 N. An additional 245 N load hangs 1.00 m from the left end. The sign is held horizontally by vertical cables at both ends. What is the tension in the left cable?`,o:[`959 N`,`775 N`,`1.02 × 10³ N`,`836 N`],h:R`O'ng uchga nisbatan moment oling.`,s:R`1) O'ng uchga nisbatan: $T_{chap}\cdot4.00=1550\cdot2.00+245\cdot3.00$.<br>2) $T_{chap}=\frac{3100+735}{4}=959$ N.<br>(Yuk chap uchdan 1 m, ya'ni o'ng uchdan 3 m.)`},
+{v:5,t:4,d:3,q:R`A plane flies north at 240 km/h relative to the air. A wind blows northeast at 60 km/h. Find the ground speed (nearest km/h).`,o:[`286 km/h`,`300 km/h`,`320 km/h`,`260 km/h`],h:R`Shamolni $x,y$ ga ajrating: $60\cos45^\circ=42.4$.`,s:R`1) Shamol: $x=42.4$, $y=42.4$.<br>2) Yerga nisbatan: $x=42.4$, $y=240+42.4=282.4$.<br>3) $v=\sqrt{42.4^2+282.4^2}\approx286$ km/h.`},
+{v:5,t:5,d:2,q:R`A 70.0-kg passenger stands on a scale in an elevator accelerating downward at 1.20 m/s². What is the scale reading? Use $g=9.80\ \text{m/s}^2$.`,o:[`602 N`,`84.0 N`,`686 N`,`770 N`],h:R`Pastga tezlanish: $N=m(g-a)$.`,s:R`1) $mg-N=ma$ (pastga musbat).<br>2) $N=70.0(9.80-1.20)=602$ N. Odam "yengilroq" his qiladi.`},
+{v:5,t:6,d:1,q:R`Vector A has magnitude 10.0 units at 120° from $+x$. What is its y-component?`,o:[`8.66`,`−8.66`,`5.00`,`−5.00`],h:R`$A_y=A\sin\theta$.`,s:R`$A_y=10.0\sin120^\circ=10.0\cdot0.866=8.66$. ($A_x=10\cos120^\circ=-5.00$.)`},
+{v:5,t:7,d:4,q:R`Block $m_A=7.00$ kg hangs over a frictionless pulley. Blocks $m_B=3.00$ kg and $m_C=2.00$ kg are on a horizontal table, connected in a line; $\mu_B=0.250$, $\mu_C=0.350$. Find $a$, $T_A=T_B$ and $T_C$. A moves down, $g=9.80$.`,o:[`a = 4.53 m/s²; T_A = T_B = 36.87 N; T_C = 15.93 N`,`a = 5.28 m/s²; T_A = T_B = 31.62 N; T_C = 17.43 N`,`a = 4.53 m/s²; T_A = T_B = 36.87 N; T_C = 9.06 N`,`a = 3.63 m/s²; T_A = T_B = 43.22 N; T_C = 14.11 N`],h:R`$a=\frac{m_Ag-\mu_Bm_Bg-\mu_Cm_Cg}{m_A+m_B+m_C}$.`,s:R`1) Harakatlantiruvchi: $7\cdot9.8=68.6$ N. Ishqalanishlar: $0.25\cdot29.4=7.35$ va $0.35\cdot19.6=6.86$ N.<br>2) $a=\frac{68.6-7.35-6.86}{12}=4.53$ m/s².<br>3) A uchun: $T_A=m_A(g-a)=7(9.8-4.53)=36.87$ N.<br>4) C ni faqat $T_C$ tortadi: $T_C=m_Ca+\mu_Cm_Cg=9.06+6.86=15.93$ N.<br>Tuzoq: 9.06 N — ishqalanishni qo'shishni unutish.`},
+// V6
+{v:6,t:4,d:2,q:R`A river is 900 m wide. A boat's speed perpendicular to the banks relative to the water is 3.0 m/s, and the current is 1.5 m/s. How long does it take to cross?`,o:[`300 s`,`600 s`,`200 s`,`450 s`],h:R`O'tish vaqtini faqat qirg'oqqa perpendikulyar tezlik belgilaydi.`,s:R`$t=\frac{900}{3.0}=300$ s. Oqim qayiqni pastga suradi, lekin o'tish vaqtiga ta'sir qilmaydi.`},
+{v:6,t:5,d:2,q:R`A 5.00-kg block is pulled up a frictionless 30.0° incline by a 40.0-N force parallel to the incline. What is its acceleration? Use $g=9.80\ \text{m/s}^2$.`,o:[`3.10 m/s²`,`8.00 m/s²`,`4.10 m/s²`,`1.02 m/s²`],h:R`$a=\frac{F-mg\sin\theta}{m}$.`,s:R`1) Og'irlikning qiyalik bo'ylab tashkil etuvchisi: $5\cdot9.8\cdot0.5=24.5$ N.<br>2) $a=\frac{40.0-24.5}{5}=3.10$ m/s².`},
+{v:6,t:6,d:2,q:R`A 20.0-N vector has x-component of magnitude 12.0 N and points into the second quadrant. What is its y-component?`,o:[`+16.0 N`,`−16.0 N`,`+8.00 N`,`−8.00 N`],h:R`$|y|=\sqrt{20^2-12^2}$; II chorakda $y>0$.`,s:R`1) $|A_y|=\sqrt{400-144}=16.0$ N.<br>2) II chorak: $x<0$, $y>0$. Demak $A_y=+16.0$ N.`},
+{v:6,t:7,d:4,q:R`Block $m_A=8.00$ kg hangs over a frictionless pulley. Blocks $m_B=4.00$ kg ($\mu=0.200$) and $m_C=1.50$ kg ($\mu=0.400$) are on a horizontal table, connected in a line. Find $a$, $T_A=T_B$ and $T_C$. A moves down, $g=9.80$.`,o:[`a = 4.79 m/s²; T_A = T_B = 40.07 N; T_C = 13.07 N`,`a = 5.54 m/s²; T_A = T_B = 34.07 N; T_C = 14.19 N`,`a = 4.79 m/s²; T_A = T_B = 40.07 N; T_C = 7.19 N`,`a = 3.83 m/s²; T_A = T_B = 47.74 N; T_C = 11.63 N`],h:R`Xuddi V5 dagi kabi: avval $a$, keyin $T_A=m_A(g-a)$, $T_C=m_Ca+\mu_Cm_Cg$.`,s:R`1) $m_Ag=78.4$ N; ishqalanish: $0.2\cdot39.2=7.84$, $0.4\cdot14.7=5.88$ N.<br>2) $a=\frac{78.4-7.84-5.88}{13.5}=4.79$ m/s².<br>3) $T_A=8(9.8-4.79)=40.07$ N.<br>4) $T_C=1.5\cdot4.79+5.88=13.07$ N.`},
+{v:6,t:0,d:3,q:R`A car moves at 20 m/s for 10 s, then accelerates uniformly at 2 m/s² for 5 s. It then brakes at 5 m/s² until stopping. What total distance does it travel?`,o:[`415 m`,`500 m`,`250 m`,`312.5 m`],h:R`Uch bosqichni alohida hisoblang.`,s:R`1) Tekis: $20\cdot10=200$ m.<br>2) Tezlanish: $s=20\cdot5+\frac12\cdot2\cdot25=125$ m, oxirgi tezlik $30$ m/s.<br>3) Tormoz: $s=\frac{v^2}{2a}=\frac{900}{10}=90$ m.<br>4) Jami: $200+125+90=415$ m.`},
+{v:6,t:1,d:3,q:R`A ball is thrown upward at 20 m/s from ground level. At the same instant, another ball is dropped from rest from 40 m above the ground. When do they meet? Take $g=10\ \text{m/s}^2$.`,o:[`2.0 s`,`1.0 s`,`3.0 s`,`4.0 s`],h:R`Ikkalasiga ham bir xil $g$ ta'sir qiladi, nisbiy tezlik 20 m/s.`,s:R`1) $y_1=20t-5t^2$, $y_2=40-5t^2$.<br>2) Tenglashtiramiz: $20t=40\Rightarrow t=2.0$ s.<br>Tez yo'l: nisbiy harakatda $g$ qisqaradi, $t=\frac{40}{20}$.`},
+{v:6,t:2,d:4,q:R`A ball is launched from a 20 m-high bridge at 20 m/s at 30° above the horizontal. How far horizontally does it travel before hitting the ground? Take $g=10\ \text{m/s}^2$.`,o:[`56.1 m`,`40.0 m`,`69.3 m`,`34.6 m`],h:R`$-20=10t-5t^2$ dan $t$ ni toping, keyin $x=17.3t$.`,s:R`1) $v_x=20\cos30^\circ=17.3$, $v_y=10$ m/s.<br>2) $-20=10t-5t^2\Rightarrow t^2-2t-4=0\Rightarrow t=1+\sqrt5=3.24$ s.<br>3) $x=17.3\cdot3.24=56.1$ m.<br>Tuzoq: 34.6 — tekis yerdagi masofa (balandlikni hisobga olmaslik).`},
+{v:6,t:3,d:1,q:R`A uniform 2.00 m rod is pivoted at its center. A 15.0 N force acts downward at the right end (clockwise). A 10.0 N force acts downward at the left end (counterclockwise). What is the net torque about the center?`,o:[`5.00 N·m clockwise`,`5.00 N·m counterclockwise`,`25.0 N·m counterclockwise`,`25.0 N·m clockwise`],h:R`Yelka 1.00 m (sterjenning yarmi).`,s:R`1) CW: $15.0\cdot1.00=15.0$; CCW: $10.0\cdot1.00=10.0$ N·m.<br>2) Net: $5.00$ N·m CW.`},
+// V7
+{v:7,t:0,d:1,q:R`A cyclist moves at 5.0 m/s and accelerates uniformly at 2.0 m/s² for 6.0 s. How far does the cyclist travel during this interval?`,o:[`66 m`,`36 m`,`72 m`,`96 m`],h:R`$s=v_0t+\frac12at^2$.`,s:R`$s=5\cdot6+\frac12\cdot2\cdot36=30+36=66$ m.`},
+{v:7,t:1,d:1,q:R`A stone is released from rest from a height of 80.0 m. How long does it take to reach the ground? Take $g=10.0\ \text{m/s}^2$.`,o:[`4.0 s`,`2.0 s`,`3.0 s`,`8.0 s`],h:R`$h=\frac12gt^2$.`,s:R`$80=5t^2\Rightarrow t^2=16\Rightarrow t=4.0$ s.`},
+{v:7,t:2,d:2,q:R`A projectile is launched from level ground at 25.0 m/s at 37.0° above the horizontal ($\sin37^\circ=0.60$, $\cos37^\circ=0.80$). What is its horizontal range? Take $g=10.0$.`,o:[`60.0 m`,`45.0 m`,`75.0 m`,`90.0 m`],h:R`$R=\frac{2v_0^2\sin\theta\cos\theta}{g}$.`,s:R`1) $v_x=20$, $v_y=15$ m/s.<br>2) Uchish vaqti: $t=\frac{2\cdot15}{10}=3$ s.<br>3) $R=20\cdot3=60.0$ m.`},
+{v:7,t:3,d:2,q:R`A 40.0-N force acts perpendicular to a horizontal rod 0.300 m to the left of its pivot and produces counterclockwise rotation. A 25.0-N perpendicular force acts 0.200 m to the right (clockwise). What is the net torque?`,o:[`7.00 N·m counterclockwise`,`2.00 N·m clockwise`,`17.0 N·m counterclockwise`,`7.00 N·m clockwise`],h:R`$12.0$ CCW va $5.0$ CW.`,s:R`1) CCW: $40.0\cdot0.300=12.0$ N·m. CW: $25.0\cdot0.200=5.00$ N·m.<br>2) Net: $7.00$ N·m CCW.`},
+{v:7,t:4,d:1,q:R`A train moves west at 20.0 m/s relative to the ground. A passenger walks east at 1.50 m/s relative to the train. What is the passenger's velocity relative to the ground?`,o:[`18.5 m/s west`,`21.5 m/s west`,`18.5 m/s east`,`20.0 m/s west`],h:R`Qarama-qarshi yo'nalish: ayiring.`,s:R`$-20.0+1.50=-18.5$ m/s, ya'ni 18.5 m/s g'arbga.`},
+{v:7,t:5,d:3,q:R`An 8.00-kg block is pulled across a horizontal surface by a 60.0-N force directed 30.0° above the horizontal. $\mu_k=0.200$. Find the acceleration. Use $g=9.80$.`,o:[`5.29 m/s²`,`6.50 m/s²`,`7.50 m/s²`,`4.50 m/s²`],h:R`Burchak normal kuchni kamaytiradi: $N=mg-F\sin\theta$.`,s:R`1) $N=8\cdot9.8-60\sin30^\circ=78.4-30=48.4$ N.<br>2) $f=0.2\cdot48.4=9.68$ N.<br>3) $F_x=60\cos30^\circ=51.96$ N.<br>4) $a=\frac{51.96-9.68}{8}=5.29$ m/s².<br>Tuzoq: $N=mg$ deb olish.`},
+{v:7,t:6,d:2,q:R`Vector $A=(-5.0,\ 12.0)$ and vector $B=(9.0,\ -4.0)$. What are the magnitude and direction of $A+B$, measured counterclockwise from $+x$?`,o:[`8.94 units, 63.4°`,`12.0 units, 26.6°`,`8.94 units, 296.6°`,`4.00 units, 63.4°`],h:R`$A+B=(4,8)$.`,s:R`1) $A+B=(4.0,\ 8.0)$, I chorak.<br>2) $|A+B|=\sqrt{16+64}=8.94$.<br>3) $\theta=\arctan\frac{8}{4}=63.4^\circ$.`},
+{v:7,t:7,d:4,q:R`A 5.00-kg crate is on an incline at $\alpha=25.0^\circ$. $\mu_s=0.200$. What minimum force must be exerted perpendicular to and into the incline so that the crate does not slide down? $g=9.80$.`,o:[`59.1 N`,`43.7 N`,`72.4 N`,`31.8 N`],h:R`$\mu_s(mg\cos\alpha+F)=mg\sin\alpha$.`,s:R`1) Pastga sirpantiruvchi: $mg\sin25^\circ=49\cdot0.423=20.7$ N.<br>2) Normal kuch: $N=mg\cos25^\circ+F=44.4+F$.<br>3) Tinch turish sharti: $0.2(44.4+F)=20.7\Rightarrow44.4+F=103.5\Rightarrow F=59.1$ N.`},
+// V8
+{v:8,t:4,d:1,q:R`A plane flies east at 200 km/h relative to the air. The wind blows north at 50.0 km/h. What is the plane's ground speed?`,o:[`206 km/h`,`150 km/h`,`200 km/h`,`250 km/h`],h:R`Perpendikulyar tezliklar: Pifagor.`,s:R`$v=\sqrt{200^2+50^2}=\sqrt{42500}=206$ km/h.`},
+{v:8,t:0,d:1,q:R`A car moving at 12.0 m/s accelerates uniformly at 3.00 m/s² for 4.00 s. What is its displacement during this time?`,o:[`72.0 m`,`48.0 m`,`60.0 m`,`96.0 m`],h:R`$s=v_0t+\frac12at^2$.`,s:R`$s=12\cdot4+\frac12\cdot3\cdot16=48+24=72.0$ m.`},
+{v:8,t:6,d:1,q:R`Two perpendicular forces of 10.0 N act on an object, one along $+x$ and the other along $+y$. What is the magnitude and direction of their resultant?`,o:[`14.1 N at 45.0°`,`10.0 N at 45.0°`,`20.0 N at 90.0°`,`14.1 N at 60.0°`],h:R`$\sqrt{10^2+10^2}$, teng tashkil etuvchilar — 45°.`,s:R`$R=\sqrt{100+100}=14.1$ N, $\theta=\arctan1=45.0^\circ$.`},
+{v:8,t:1,d:1,q:R`A ball is dropped from rest from a 45.0-m-high building. How long does it take to hit the ground? Take $g=10.0$.`,o:[`3.0 s`,`2.0 s`,`4.5 s`,`9.0 s`],h:R`$45=5t^2$.`,s:R`$t=\sqrt{\frac{2h}{g}}=\sqrt9=3.0$ s.`},
+{v:8,t:7,d:3,q:R`Blocks A (7 kg) and B (8 kg) are connected by a light string over a massless pulley. B is on a horizontal frictionless table, and block C (5 kg) rests on top of B. All contact surfaces are frictionless. $g=9.8$. What is the acceleration of block A?`,o:[`4.57 m/s²`,`3.27 m/s²`,`2.80 m/s²`,`5.72 m/s²`],h:R`Ishqalanish yo'q — C gorizontal kuch olmaydi va harakatga qo'shilmaydi.`,s:R`1) B va C orasida ishqalanish yo'q, shuning uchun C gorizontal harakatlanmaydi, u tizim massasiga kirmaydi.<br>2) $a=\frac{m_Ag}{m_A+m_B}=\frac{7\cdot9.8}{15}=4.57$ m/s².<br>Tuzoq: C ni qo'shib $\frac{68.6}{20}=3.43$ yoki boshqacha hisoblash.`},
+{v:8,t:2,d:2,q:R`A ball rolls horizontally from a platform 45.0 m above the ground at 12.0 m/s. How far from the platform's base does it land? Take $g=10.0$.`,o:[`36.0 m`,`24.0 m`,`45.0 m`,`54.0 m`],h:R`$t=3$ s, $x=12\cdot3$.`,s:R`1) $45=5t^2\Rightarrow t=3.0$ s.<br>2) $x=12.0\cdot3.0=36.0$ m.`},
+{v:8,t:5,d:3,q:R`A 10.0-kg block is pulled up a 30.0° incline by an 80.0-N force parallel to the incline. $\mu_k=0.100$. Find its acceleration up the incline. $g=9.80$.`,o:[`2.25 m/s²`,`1.25 m/s²`,`3.50 m/s²`,`4.90 m/s²`],h:R`Qarshilik: $mg\sin\theta+\mu mg\cos\theta$.`,s:R`1) $mg\sin30^\circ=49.0$ N.<br>2) $f=0.1\cdot98\cdot\cos30^\circ=8.49$ N.<br>3) $a=\frac{80-49-8.49}{10}=2.25$ m/s².`},
+{v:8,t:3,d:2,q:R`A 60.0-N force is applied to a 0.500-m lever arm at 30.0° to the lever. What is the torque magnitude?`,o:[`15.0 N·m`,`7.50 N·m`,`26.0 N·m`,`30.0 N·m`],h:R`$\tau=rF\sin\theta$, $\theta$ — kuch va richag orasidagi burchak.`,s:R`$\tau=0.500\cdot60.0\cdot\sin30^\circ=30\cdot0.5=15.0$ N·m.<br>Tuzoq: $\cos30^\circ$ bilan 26.0 chiqadi.`},
+// V9
+{v:9,t:2,d:1,q:R`A projectile is launched from level ground at 20.0 m/s at 30.0° above the horizontal. What is its total time of flight? Take $g=10.0$.`,o:[`2.0 s`,`1.0 s`,`3.0 s`,`4.0 s`],h:R`$T=\frac{2v_0\sin\theta}{g}$.`,s:R`$T=\frac{2\cdot20\cdot0.5}{10}=2.0$ s.`},
+{v:9,t:3,d:1,q:R`A 30.0-N force acts perpendicular to a wrench 0.400 m from its pivot (clockwise). A second perpendicular force of 18.0 N acts 0.500 m from the pivot (counterclockwise). What is the net torque?`,o:[`3.00 N·m clockwise`,`3.00 N·m counterclockwise`,`21.0 N·m clockwise`,`21.0 N·m counterclockwise`],h:R`$12.0$ CW, $9.0$ CCW.`,s:R`CW: $30\cdot0.4=12.0$; CCW: $18\cdot0.5=9.0$. Net: $3.00$ N·m CW.`},
+{v:9,t:5,d:1,q:R`A 12.0-kg box is pushed horizontally with 50.0 N. The kinetic friction force is 14.0 N. What is its acceleration?`,o:[`3.00 m/s²`,`2.00 m/s²`,`4.00 m/s²`,`5.33 m/s²`],h:R`$a=\frac{F-f}{m}$.`,s:R`$a=\frac{50-14}{12}=\frac{36}{12}=3.00$ m/s².`},
+{v:9,t:0,d:1,q:R`A vehicle increases its speed uniformly from 10.0 m/s to 25.0 m/s in 5.00 s. What distance does it travel during this interval?`,o:[`87.5 m`,`62.5 m`,`80.0 m`,`125 m`],h:R`$s=\frac{v_0+v}{2}t$.`,s:R`$s=\frac{10+25}{2}\cdot5=17.5\cdot5=87.5$ m.`},
+{v:9,t:7,d:3,q:R`A 5.00-kg block rests on a frictionless 30.0° incline and is connected over a frictionless pulley to a hanging 4.00-kg block. Determine the acceleration and the string tension. $g=9.80$.`,o:[`1.63 m/s²; 32.7 N`,`2.45 m/s²; 29.4 N`,`3.27 m/s²; 24.5 N`,`1.63 m/s²; 24.5 N`],h:R`$a=\frac{m_2g-m_1g\sin30^\circ}{m_1+m_2}$.`,s:R`1) $m_2g=39.2$ N, $m_1g\sin30^\circ=24.5$ N.<br>2) $a=\frac{39.2-24.5}{9}=1.63$ m/s².<br>3) $T=m_2(g-a)=4(9.8-1.63)=32.7$ N.<br>Tuzoq: 24.5 — bu $m_1g\sin\theta$, taranglik emas.`},
+{v:9,t:4,d:1,q:R`A swimmer moves north at 1.20 m/s relative to the water. The river current flows east at 1.60 m/s. What is the swimmer's speed relative to the shore?`,o:[`2.00 m/s`,`0.40 m/s`,`1.40 m/s`,`2.80 m/s`],h:R`Perpendikulyar: Pifagor (3-4-5 uchburchak).`,s:R`$v=\sqrt{1.2^2+1.6^2}=\sqrt{4}=2.00$ m/s.`},
+{v:9,t:1,d:1,q:R`A ball is thrown vertically upward at 30.0 m/s. How long does it take to reach its maximum height? Take $g=10.0$.`,o:[`3.0 s`,`2.0 s`,`4.0 s`,`6.0 s`],h:R`Eng yuqorida $v=0$: $t=v_0/g$.`,s:R`$t=\frac{30}{10}=3.0$ s. (6.0 s — qaytib tushish vaqti.)`},
+{v:9,t:6,d:1,q:R`A vector has magnitude 15.0 units and points at 53.1° above the $+x$-axis. What is its x-component? Use $\cos53.1^\circ=0.600$.`,o:[`9.00`,`6.00`,`12.0`,`15.0`],h:R`$A_x=A\cos\theta$.`,s:R`$A_x=15.0\cdot0.600=9.00$ ($A_y=12.0$).`},
+// V10
+{v:10,t:5,d:1,q:R`A 5.00-kg object is lifted vertically upward with an acceleration of 2.00 m/s². What tension must the cable provide? $g=9.80$.`,o:[`59.0 N`,`39.0 N`,`49.0 N`,`69.0 N`],h:R`$T=m(g+a)$.`,s:R`$T=5(9.8+2.0)=59.0$ N.`},
+{v:10,t:6,d:1,q:R`A displacement vector has components 8.0 m east and 6.0 m south. What is its magnitude and direction south of east?`,o:[`10.0 m, 36.9°`,`14.0 m, 53.1°`,`10.0 m, 53.1°`,`2.0 m, 36.9°`],h:R`$\tan\theta=\frac{janub}{sharq}=\frac{6}{8}$.`,s:R`1) $|d|=\sqrt{64+36}=10.0$ m.<br>2) $\theta=\arctan\frac{6}{8}=36.9^\circ$ sharqdan janubga.`},
+{v:10,t:1,d:2,q:R`A stone is thrown downward at 5.00 m/s from a 60.0-m-high tower. How long does it take to reach the ground? Take $g=10.0$.`,o:[`3.00 s`,`2.50 s`,`4.00 s`,`5.00 s`],h:R`Pastga musbat: $60=5t+5t^2$.`,s:R`1) $60=5t+5t^2\Rightarrow t^2+t-12=0$.<br>2) $(t+4)(t-3)=0\Rightarrow t=3.00$ s.`},
+{v:10,t:4,d:1,q:R`A car travels east at 25.0 m/s relative to the road. A passenger walks west inside the car at 1.50 m/s relative to the car. What is the passenger's velocity relative to the road?`,o:[`23.5 m/s east`,`26.5 m/s east`,`23.5 m/s west`,`25.0 m/s east`],h:R`$25.0-1.50$, yo'nalish mashinaniki.`,s:R`$+25.0-1.50=+23.5$ m/s, sharqqa.`},
+{v:10,t:3,d:2,q:R`A uniform 3.00-m beam is pivoted at its center. A 20.0-N downward force acts at the right end and a 12.0-N downward force acts at the left end. What is the net torque about the pivot?`,o:[`12.0 N·m clockwise`,`12.0 N·m counterclockwise`,`48.0 N·m clockwise`,`48.0 N·m counterclockwise`],h:R`Yelka 1.50 m. O'ng uchdagi pastga kuch — soat yo'nalishida (CW).`,s:R`1) CW (o'ng uch): $20\cdot1.5=30.0$; CCW (chap uch): $12\cdot1.5=18.0$ N·m.<br>2) Net: $12.0$ N·m CW.`},
+{v:10,t:2,d:1,q:R`A projectile is launched horizontally at 15.0 m/s from a 20.0-m-high cliff. How long does it take to reach the ground? Take $g=10.0$.`,o:[`2.00 s`,`1.00 s`,`3.00 s`,`4.00 s`],h:R`Gorizontal tezlik vaqtga ta'sir qilmaydi: $20=5t^2$.`,s:R`$t=\sqrt{\frac{2\cdot20}{10}}=2.00$ s.`},
+{v:10,t:0,d:2,q:R`A runner moves 100 m east in 20 s and then 60 m west in 10 s. What is the runner's average velocity for the entire trip?`,o:[`1.33 m/s east`,`5.33 m/s east`,`3.00 m/s west`,`5.33 m/s west`],h:R`O'rtacha TEZLIK (velocity) = siljish / vaqt, yo'l emas.`,s:R`1) Siljish: $100-60=40$ m sharqqa.<br>2) Vaqt: $30$ s.<br>3) $v=\frac{40}{30}=1.33$ m/s sharqqa.<br>Tuzoq: 5.33 — o'rtacha tezlik kattaligi (speed): $160/30$.`},
+{v:10,t:7,d:3,q:R`Two blocks hang vertically inside an elevator accelerating upward at 0.80 m/s². Upper block $m_A=6.0$ kg, lower block $m_B=4.0$ kg. Find the tension in the upper rope and in the lower rope. $g=9.8$.`,o:[`T_A = 106.0 N; T_B = 42.4 N`,`T_A = 98.0 N; T_B = 39.2 N`,`T_A = 106.0 N; T_B = 39.2 N`,`T_A = 102.0 N; T_B = 42.4 N`],h:R`Har bir arqon o'zidan pastdagi massani $(g+a)$ bilan ko'taradi.`,s:R`1) $g+a=10.6$ m/s².<br>2) Yuqori arqon ikkala blokni ko'taradi: $T_A=10\cdot10.6=106.0$ N.<br>3) Pastki arqon faqat B ni: $T_B=4\cdot10.6=42.4$ N.`}
+];
+
+const PS={
+6:R`1) Berilgan: $m=6.00$ kg, tortish kuchi $F=42.0$ N, ishqalanish $f=12.0$ N (harakatga qarshi).<br>2) Natijaviy kuch: $F_{net}=F-f=42.0-12.0=30.0$ N.<br>3) Nyutonning 2-qonuni: $a=\dfrac{F_{net}}{m}=\dfrac{30.0}{6.00}=5.00$ m/s².<br><b>Tuzoq:</b> 7.00 m/s² — ishqalanishni hisobga olmay $\frac{42}{6}$; 9.00 — ishqalanishni qo'shib yuborish.`,
+9:R`1) Nisbiy tezlik qoidasi: $\vec v_{to'p/yer}=\vec v_{to'p/poyezd}+\vec v_{poyezd/yer}$.<br>2) Ikkalasi ham oldinga (bir yo'nalishda) → qo'shiladi.<br>3) $v=12+24=36$ m/s.<br><b>Tuzoq:</b> 288 — ko'paytirish (tezliklar ko'paytirilmaydi); 12 — faqat poyezdga nisbatan tezlik.`,
+11:R`1) Vektorlarni komponentlar bo'yicha qo'shamiz: $A+B=(4.0+(-2.0),\ -3.0+7.0)=(2.0,\ 4.0)$.<br>2) Kattalik: $|A+B|=\sqrt{2.0^2+4.0^2}=\sqrt{20}$.<br>3) $\sqrt{20}\approx4.47$.<br><b>Tuzoq:</b> $|A|+|B|=5+7.28$ yoki kattaliklarni qo'shish xato — avval komponentlar qo'shiladi.`,
+16:R`1) Moment: $\tau=F\cdot r$ (kuch radiusga perpendikulyar, urinma).<br>2) CCW: $\tau_1=50.0\cdot0.250=12.5$ N·m. CW: $\tau_2=30.0\cdot0.250=7.50$ N·m.<br>3) Qarama-qarshi yo'nalishlar ayiriladi: $12.5-7.50=5.00$ N·m.<br>4) Kattasi CCW → natija CCW.<br><b>Tuzoq:</b> 20.0 N·m — momentlarni qo'shib yuborish; 12.5 — faqat bitta kuch.`,
+17:R`1) Vaqt berilmagan → vaqtsiz formula: $v^2=v_0^2+2as$.<br>2) $20^2=8^2+2a\cdot84\Rightarrow 400=64+168a$.<br>3) $168a=336\Rightarrow a=2$ m/s².<br><b>Tuzoq:</b> $v_0^2$ ni ayirishni unutsangiz $a\approx2.4$ chiqadi.`,
+19:R`1) Boshlang'ich tezlikni tashkil etuvchilarga ajratamiz: $v_{0x}=v_0\cos\theta$, $v_{0y}=v_0\sin\theta$.<br>2) Vertikal: $v_{0y}=20\cdot\sin30^\circ=20\cdot0.5=10.0$ m/s.<br><b>Tuzoq:</b> 17.3 m/s — bu gorizontal tashkil etuvchi ($20\cos30^\circ$). Vertikal → sin, gorizontal → cos (burchak gorizontdan o'lchanganda).`,
+21:R`1) Qayiq oqimga qarshi suzmoqda → tezliklar qarama-qarshi yo'nalgan.<br>2) Qirg'oqqa nisbatan: $v=v_{qayiq}-v_{oqim}=6.0-2.0=4.0$ m/s.<br><b>Tuzoq:</b> 8.0 m/s — oqim bo'ylab suzganda bo'lardi.`,
+22:R`1) Normal kuch (gorizontal sirt): $N=mg=10.0\cdot9.80=98.0$ N.<br>2) Ishqalanish: $f=\mu_kN=0.200\cdot98.0=19.6$ N.<br>3) $F_{net}=35.0-19.6=15.4$ N.<br>4) $a=\dfrac{15.4}{10.0}=1.54$ m/s².<br><b>Tuzoq:</b> 3.50 — ishqalanishsiz ($\frac{35}{10}$). Ishqalanish $f=\mu N$, $N=mg$.`,
+25:R`1) Qayiqning suvga nisbatan tezligi $v$, oqim $u$.<br>2) Oqim bo'ylab: $v+u=12$; oqimga qarshi: $v-u=6$.<br>3) Birinchidan ikkinchisini ayiramiz: $2u=6\Rightarrow u=3$ km/h (va $v=9$ km/h).<br><b>Tuzoq:</b> 9 — bu qayiq tezligi, oqim emas.`,
+26:R`1) Ikkala blok birga harakatlanadi: $a=\dfrac{F}{m_1+m_2}=\dfrac{32.0}{8.00}=4.00$ m/s².<br>2) 5.00 kg li blokni faqat kontakt kuchi itaradi: $F_k=m_2a=5.00\cdot4.00=20.0$ N.<br>3) Tekshiruv: 3 kg li blokka natijaviy $32-20=12=3\cdot4$ ✓.<br><b>Tuzoq:</b> 12.0 N — bu 3 kg li blokka ta'sir etuvchi natijaviy kuch.`,
+27:R`1) Sharq — $x$, shimol — $y$: $(15.0,\ 8.00)$.<br>2) Yo'nalish: $\tan\theta=\dfrac{y}{x}=\dfrac{8.00}{15.0}=0.533$.<br>3) $\theta=\arctan0.533\approx28.1^\circ$ (sharqdan shimolga).<br>Kattaligi: $\sqrt{225+64}=17.0$ m.<br><b>Tuzoq:</b> 61.9° — $\frac{15}{8}$ (teskari nisbat), bu shimoldan sharqqa burchak.`,
+28:R`1) $N=mg=5.00\cdot9.80=49.0$ N.<br>2) $f=\mu_kN=0.25\cdot49.0=12.25$ N.<br>3) $F_{net}=40.0-12.25=27.75$ N.<br>4) $a=\dfrac{27.75}{5.00}=5.55$ m/s².<br><b>Tuzoq:</b> 8.00 — ishqalanishsiz $\frac{40}{5}$.`,
+29:R`1) Bir-biriga qarab harakat → yaqinlashish tezligi $18+7=25$ m/s.<br>2) Uchrashish vaqti: $t=\dfrac{500}{25}=20$ s.<br>3) Tezroq mashina yo'li: $s=18\cdot20=360$ m (sekini: $7\cdot20=140$ m).<br><b>Tuzoq:</b> 140 m — sekin mashinaning yo'li.`,
+30:R`1) Erkin tushish, tinch holatdan: $v_0=0$, $v=gt$.<br>2) $t=\dfrac{v}{g}=\dfrac{40}{10}=4.0$ s.`,
+31:R`1) Bir xil balandlikka qaytsa, uchish uzoqligi: $R=\dfrac{v_0^2\sin2\theta}{g}$.<br>2) $\theta=45^\circ\Rightarrow\sin90^\circ=1$.<br>3) $R=\dfrac{20^2}{10}=\dfrac{400}{10}=40$ m.<br><b>Tuzoq:</b> 80 m — formulada $\sin2\theta$ o'rniga 2 ni ko'paytirish; 28.3 — $\sin45^\circ$ ni qo'yish.`,
+33:R`1) Tekis tezlanuvchan harakat: $v=v_0+at$.<br>2) $v=8.0+3.0\cdot4.0=8.0+12.0=20.0$ m/s.<br><b>Tuzoq:</b> 12.0 — faqat $at$ qismi, $v_0$ ni qo'shishni unutish.`,
+38:R`1) Odamga kuchlar: og'irlik $mg$ (pastga) va tarozi reaksiyasi $N$ (yuqoriga).<br>2) Tezlanish pastga, pastni musbat olamiz: $mg-N=ma$.<br>3) $N=m(g-a)=70.0\cdot(9.80-1.20)=70.0\cdot8.60=602$ N.<br>Pastga tezlanishda tarozi kamroq ko'rsatadi.<br><b>Tuzoq:</b> 770 N — tezlanish yuqoriga bo'lganda ($g+a$); 686 — tezlanishsiz.`,
+39:R`1) Komponentlar: $A_x=A\cos\theta$, $A_y=A\sin\theta$ ($\theta$ $+x$ dan).<br>2) $A_y=10.0\cdot\sin120^\circ=10.0\cdot0.866=8.66$.<br>3) $120^\circ$ II chorakda → $y>0$ (musbat), $x<0$ ($A_x=-5.00$).<br><b>Tuzoq:</b> $-5.00$ — bu x-komponent.`,
+41:R`1) O'tish vaqti faqat qirg'oqqa perpendikulyar tezlikka bog'liq.<br>2) $t=\dfrac{\text{kenglik}}{v_\perp}=\dfrac{900}{3.0}=300$ s.<br>3) Oqim (1.5 m/s) qayiqni pastga suradi, lekin o'tish vaqtini o'zgartirmaydi.<br><b>Tuzoq:</b> 200 s — tezliklarni qo'shish ($900/4.5$); 600 s — oqim tezligiga bo'lish.`,
+42:R`1) Qiyalik bo'ylab kuchlar: yuqoriga $F=40.0$ N, pastga $mg\sin\theta$.<br>2) $mg\sin30^\circ=5.00\cdot9.80\cdot0.5=24.5$ N.<br>3) $F_{net}=40.0-24.5=15.5$ N, $a=\dfrac{15.5}{5.00}=3.10$ m/s².<br><b>Tuzoq:</b> 8.00 — og'irlikni hisobga olmaslik; $\cos30^\circ$ ishlatish (u normal kuch uchun).`,
+43:R`1) Kattalik va bitta komponent ma'lum: $A_x^2+A_y^2=A^2$.<br>2) $|A_y|=\sqrt{20.0^2-12.0^2}=\sqrt{400-144}=\sqrt{256}=16.0$ N.<br>3) II chorak: $x<0$, $y>0$ → $A_y=+16.0$ N.<br><b>Tuzoq:</b> $-16.0$ — chorak ishorasini adashtirish (III/IV chorakda y manfiy).`,
+48:R`1) Sterjen markazdan aylanadi → har bir uchgacha masofa $r=1.00$ m.<br>2) CW (o'ng uch): $15.0\cdot1.00=15.0$ N·m. CCW (chap uch): $10.0\cdot1.00=10.0$ N·m.<br>3) Net: $15.0-10.0=5.00$ N·m, kattasi CW → CW.<br><b>Tuzoq:</b> 25.0 — momentlarni qo'shish; $r=2.00$ m deb olish (to'liq uzunlik emas, yarmi!).`,
+49:R`1) Ko'chish formulasi: $s=v_0t+\frac12at^2$.<br>2) $s=5.0\cdot6.0+\frac12\cdot2.0\cdot6.0^2=30+36=66$ m.<br><b>Tuzoq:</b> 36 m — $v_0t$ ni unutish; 72 m — $\frac12$ ni unutish.`,
+50:R`1) Tinch holatdan tushish: $h=\frac12gt^2$.<br>2) $80.0=\frac12\cdot10\cdot t^2=5t^2\Rightarrow t^2=16$.<br>3) $t=4.0$ s.<br><b>Tuzoq:</b> 8.0 s — $\frac{h}{g}$ ni ildizsiz olish yoki $\frac12$ ni unutish.`,
+52:R`1) CCW: $\tau_1=40.0\cdot0.300=12.0$ N·m.<br>2) CW: $\tau_2=25.0\cdot0.200=5.00$ N·m.<br>3) Net: $12.0-5.00=7.00$ N·m, kattasi CCW → CCW.<br><b>Tuzoq:</b> 17.0 — qo'shish; yo'nalishni noto'g'ri olish.`,
+53:R`1) Yo'nalish tanlaymiz: sharq $+$, g'arb $-$.<br>2) $v_{poyezd}=-20.0$, $v_{yo'lovchi/poyezd}=+1.50$.<br>3) $v=-20.0+1.50=-18.5$ m/s → 18.5 m/s g'arbga.<br><b>Tuzoq:</b> 21.5 — tezliklarni qarama-qarshi bo'lsa ham qo'shish.`,
+57:R`1) Samolyot sharqqa, shamol shimolga → perpendikulyar vektorlar.<br>2) Pifagor: $v=\sqrt{200^2+50.0^2}=\sqrt{40000+2500}=\sqrt{42500}$.<br>3) $v\approx206$ km/h.<br><b>Tuzoq:</b> 250 yoki 150 — perpendikulyar vektorlarni oddiy qo'shish/ayirish.`,
+58:R`1) $s=v_0t+\frac12at^2$.<br>2) $s=12.0\cdot4.00+\frac12\cdot3.00\cdot4.00^2=48.0+24.0=72.0$ m.<br><b>Tuzoq:</b> 48.0 — faqat $v_0t$; 96.0 — $\frac12$ ni unutish.`,
+59:R`1) Perpendikulyar kuchlar → Pifagor: $R=\sqrt{10.0^2+10.0^2}=\sqrt{200}=14.1$ N.<br>2) Yo'nalish: $\tan\theta=\dfrac{10.0}{10.0}=1\Rightarrow\theta=45.0^\circ$.<br><b>Tuzoq:</b> 20.0 N — perpendikulyar kuchlarni oddiy qo'shish.`,
+60:R`1) Tinch holatdan: $h=\frac12gt^2\Rightarrow t=\sqrt{\dfrac{2h}{g}}$.<br>2) $t=\sqrt{\dfrac{2\cdot45.0}{10.0}}=\sqrt9=3.0$ s.<br><b>Tuzoq:</b> 4.5 s — $\frac{h}{g}$ (ildizsiz).`,
+62:R`1) Gorizontal otilish: vertikal harakat erkin tushish kabi ($v_{0y}=0$).<br>2) Vaqt: $45.0=\frac12\cdot10\cdot t^2\Rightarrow t^2=9\Rightarrow t=3.0$ s.<br>3) Gorizontal masofa: $x=v_0t=12.0\cdot3.0=36.0$ m.<br><b>Tuzoq:</b> gorizontal tezlik tushish vaqtiga ta'sir qilmaydi.`,
+64:R`1) Moment: $\tau=rF\sin\theta$, $\theta$ — kuch va richag orasidagi burchak.<br>2) $\tau=0.500\cdot60.0\cdot\sin30.0^\circ=30.0\cdot0.5=15.0$ N·m.<br><b>Tuzoq:</b> 26.0 — $\cos30^\circ$ ishlatish; 30.0 — burchakni e'tiborsiz qoldirish.`,
+65:R`1) Vertikal tashkil etuvchi: $v_{0y}=20.0\sin30.0^\circ=10.0$ m/s.<br>2) Ko'tarilish vaqti $\frac{v_{0y}}{g}=1.0$ s, tushish ham 1.0 s.<br>3) Umumiy: $T=\dfrac{2v_{0y}}{g}=2.0$ s.<br><b>Tuzoq:</b> 1.0 s — faqat ko'tarilish.`,
+66:R`1) CW: $\tau_1=30.0\cdot0.400=12.0$ N·m.<br>2) CCW: $\tau_2=18.0\cdot0.500=9.00$ N·m.<br>3) Net: $12.0-9.00=3.00$ N·m, kattasi CW → CW.<br><b>Tuzoq:</b> 21.0 — momentlarni qo'shish; yo'nalishni kichigiga qarab tanlash.`,
+67:R`1) $F_{net}=50.0-14.0=36.0$ N.<br>2) $a=\dfrac{36.0}{12.0}=3.00$ m/s².<br><b>Tuzoq:</b> ishqalanishni hisobga olmasangiz $\frac{50}{12}\approx4.17$ chiqadi; ishqalanish doim tortish kuchidan ayiriladi.`,
+68:R`1) Tekis tezlanishda o'rtacha tezlik: $v_{o'rt}=\dfrac{v_0+v}{2}=\dfrac{10.0+25.0}{2}=17.5$ m/s.<br>2) $s=v_{o'rt}\cdot t=17.5\cdot5.00=87.5$ m.<br><b>Tuzoq:</b> 125 m — faqat oxirgi tezlikni olish ($25\cdot5$).`,
+70:R`1) Shimolga suzish + sharqqa oqim → perpendikulyar.<br>2) $v=\sqrt{1.20^2+1.60^2}=\sqrt{1.44+2.56}=\sqrt{4.00}=2.00$ m/s.<br><b>Tuzoq:</b> 2.80 — oddiy qo'shish; 0.40 — ayirish.`,
+71:R`1) Eng yuqori nuqtada $v=0$: $0=v_0-gt$.<br>2) $t=\dfrac{v_0}{g}=\dfrac{30.0}{10.0}=3.0$ s.<br><b>Tuzoq:</b> 6.0 s — bu yuqoriga chiqib, qaytib tushishgacha bo'lgan umumiy vaqt.`,
+72:R`1) $A_x=A\cos\theta=15.0\cdot0.600=9.00$.<br>2) (Tekshiruv: $A_y=15.0\cdot0.800=12.0$, $\sqrt{81+144}=15$ ✓.)<br><b>Tuzoq:</b> 12.0 — bu y-komponent (sin).`,
+73:R`1) Kuchlar: tros tarangligi $T$ (yuqoriga), og'irlik $mg$ (pastga). Tezlanish yuqoriga.<br>2) $T-mg=ma\Rightarrow T=m(g+a)$.<br>3) $T=5.00\cdot(9.80+2.00)=5.00\cdot11.8=59.0$ N.<br><b>Tuzoq:</b> 39.0 — $g-a$ (pastga tezlanish uchun); 49.0 — tezlanishsiz.`,
+74:R`1) Kattalik: $|d|=\sqrt{8.0^2+6.0^2}=\sqrt{100}=10.0$ m.<br>2) Burchak sharqdan janubga: $\tan\theta=\dfrac{6.0}{8.0}=0.75\Rightarrow\theta=36.9^\circ$.<br><b>Tuzoq:</b> 53.1° — $\frac86$ (janubdan sharqqa burchak); 14.0 m — oddiy qo'shish.`,
+75:R`1) Pastga musbat: $h=v_0t+\frac12gt^2\Rightarrow 60.0=5.00t+5.00t^2$.<br>2) 5 ga bo'lamiz: $t^2+t-12=0\Rightarrow(t+4)(t-3)=0$.<br>3) Vaqt musbat: $t=3.00$ s.<br><b>Tuzoq:</b> 4.00 s — manfiy ildizni olish yoki $v_0$ ni hisobga olmaslik ($\sqrt{12}\approx3.46$).`,
+76:R`1) Sharq $+$: mashina $+25.0$, yo'lovchi mashinaga nisbatan $-1.50$.<br>2) $v=25.0-1.50=+23.5$ m/s → 23.5 m/s sharqqa.<br><b>Tuzoq:</b> 26.5 — qo'shish; "g'arbga" — yo'nalishni yo'lovchiniki deb olish.`,
+77:R`1) Markazdan uchgacha masofa: $r=\frac{3.00}{2}=1.50$ m.<br>2) CW (o'ng uch): $20.0\cdot1.50=30.0$ N·m; CCW (chap uch): $12.0\cdot1.50=18.0$ N·m.<br>3) Net: $30.0-18.0=12.0$ N·m CW.<br><b>Tuzoq:</b> 48.0 — momentlarni qo'shish; $r=3.00$ deb olish.`,
+78:R`1) Gorizontal otilishda vertikal boshlang'ich tezlik 0.<br>2) $h=\frac12gt^2\Rightarrow t=\sqrt{\dfrac{2\cdot20.0}{10.0}}=\sqrt4=2.00$ s.<br>3) Gorizontal 15.0 m/s vaqtga ta'sir qilmaydi.<br><b>Tuzoq:</b> 4.00 s — ildizni olmaslik.`
+};
+PQ.forEach((q,i)=>{if(PS[i+1])q.s=PS[i+1]});
+
+const ET=["Learning: zamonlar va gaplar","Symbols: akademik fe'llar, ta'riflar","Ethics: akademik so'zlar, artikllar","Facts: trendlar va taqqoslash","Environment: qo'shimchalar, fikr bildirish","Science: so'z yasalishi, qisqartmalar","Language: kollokatsiya, sinonim, iqtibos","Formation: passiv, o'tgan zamon hikoyasi","Health: kollokatsiya, sabab-oqibat","Location: rasmiy so'zlar, bog'lovchilar","Writing: email, xat, CV"];
+const EQ=[];
+function E(t,d,q,o,h,s){EQ.push({t,d,q,o,h,s})}
+// 0 Learning
+E(0,1,`She usually ___ to the library after lectures.`,[`goes`,`is going`,`go`,`went`],`"usually" = odat → Present Simple, he/she/it ga -s.`,`1) "usually" odatiy, takrorlanadigan ish → Present Simple.<br>2) Ega "she" (3-shaxs birlik) → fe'lga -s/-es: goes.<br><b>Tuzoq:</b> "is going" hozir sodir bo'layotgan ish uchun.`);
+E(0,1,`Look! The professor ___ the results on the board right now.`,[`is writing`,`writes`,`wrote`,`has written`],`"Look!", "right now" → Present Continuous.`,`1) "right now", "Look!" — ish ayni paytda bo'lmoqda.<br>2) Present Continuous: am/is/are + V-ing → is writing.`);
+E(0,2,`While I ___ for the exam, my phone rang.`,[`was studying`,`studied`,`am studying`,`study`],`Uzoq davom etgan ish (Past Continuous) + uni bo'lgan qisqa ish (Past Simple).`,`1) "While" + davom etayotgan fon harakat → Past Continuous: was studying.<br>2) Qisqa, to'satdan bo'lgan ish → Past Simple: rang.<br><b>Tuzoq:</b> ikkalasini ham Past Simple qilish.`);
+E(0,1,`They ___ their final project last Friday.`,[`submitted`,`have submitted`,`submit`,`were submit`],`"last Friday" — aniq o'tgan vaqt → Past Simple.`,`1) Aniq o'tgan vaqt (last Friday, yesterday, in 2020) → Past Simple.<br>2) Present Perfect aniq o'tgan vaqt bilan ishlatilmaydi.`);
+E(0,2,`Which sentence is a COMPOUND sentence?`,[`I studied hard, but I failed the test.`,`I studied hard.`,`Because I studied hard.`,`Studying hard every day.`],`Compound = ikki mustaqil gap + and/but/or/so.`,`1) Compound sentence: ikkita mustaqil gap (har birida ega+kesim) bog'lovchi (FANBOYS: for, and, nor, but, or, yet, so) bilan.<br>2) "I studied hard" + "I failed the test" + "but" ✓.<br><b>Tuzoq:</b> "Because I studied hard." — to'liq bo'lmagan gap (fragment).`);
+E(0,1,`Which is a SIMPLE sentence?`,[`Students learn faster in groups.`,`Students learn faster, and they enjoy it.`,`Students learn faster when they work in groups.`,`Students learn, but teachers teach.`],`Simple = bitta ega + bitta kesim (bitta mustaqil gap).`,`1) Simple sentence — bitta mustaqil gap.<br>2) Qolganlarida ikkita gap bor (and/but/when bilan).`);
+E(0,2,`Water ___ at 100°C at sea level.`,[`boils`,`is boiling`,`boiled`,`boil`],`Ilmiy fakt, umumiy haqiqat → Present Simple.`,`1) Umumiy haqiqatlar, ilmiy faktlar → Present Simple.<br>2) Ega "water" (birlik) → boils.`);
+E(0,3,`At 9 p.m. yesterday, we ___ a group presentation.`,[`were preparing`,`prepared`,`are preparing`,`had prepare`],`O'tmishdagi aniq bir paytda davom etayotgan ish → Past Continuous.`,`1) "At 9 p.m. yesterday" — o'tmishdagi aniq nuqta, ish o'sha paytda davom etyapti.<br>2) Past Continuous: was/were + V-ing; "we" → were preparing.`);
+// 1 Symbols
+E(1,1,`A symbol is something that ___ an idea or object.`,[`represents`,`representing`,`represent`,`is represent`],`"that" dan keyin ega birlik → represents.`,`1) "something that ___" — "that" birlik "something" ga ishora qiladi.<br>2) Present Simple 3-shaxs: represents.<br>Ta'rif qolipi: "X is a/something that + fe'l".`);
+E(1,2,`Choose the correct verb + noun collocation: "to ___ research"`,[`conduct`,`make`,`take`,`give`],`"conduct research" — akademik kollokatsiya.`,`1) To'g'ri birikmalar: conduct/carry out/do research.<br>2) "make research" — keng tarqalgan xato.<br>Yana: draw a conclusion, play a role, raise a question.`);
+E(1,2,`Choose the correct collocation: "to ___ a conclusion"`,[`draw`,`do`,`take`,`put`],`"draw a conclusion" = xulosa chiqarmoq.`,`Akademik birikma: draw/reach/come to a conclusion. "Do a conclusion" ishlatilmaydi.`);
+E(1,2,`Which is the best ACADEMIC definition structure?`,[`A logo is a symbol which identifies a company.`,`Logo is like company thing.`,`A logo, you know, is a picture.`,`Logos are cool pictures.`],`Ta'rif: Term + is a/an + umumiy guruh + which/that + farqlovchi belgi.`,`1) Akademik ta'rif qolipi: <i>Term + is a + category + which/that + detail</i>.<br>2) "A logo (term) is a symbol (category) which identifies a company (detail)" ✓.<br><b>Tuzoq:</b> "you know", "cool" — og'zaki, norasmiy.`);
+E(1,1,`The colour red often ___ danger.`,[`indicates`,`indicating`,`indicate`,`indicated by`],`Ega birlik, umumiy fakt → indicates.`,`"indicate" — akademik fe'l (ko'rsatmoq, bildirmoq). Ega "the colour red" birlik → indicates.`);
+E(1,2,`Academic verbs: "The study ___ that symbols differ across cultures."`,[`demonstrates`,`says loudly`,`thinks`,`wants`],`Tadqiqot "demonstrate/show/suggest" qiladi, "think" qilmaydi.`,`1) Tadqiqot jonsiz → "think/want" mos emas.<br>2) Akademik fe'llar: demonstrate, show, indicate, suggest, reveal.`);
+E(1,3,`"To ___ a role" means to have an effect or function.`,[`play`,`make`,`do`,`take`],`"play a role" — rol o'ynamoq.`,`Kollokatsiya: play a role / play a part (in something).`);
+// 2 Ethics
+E(2,1,`Which word is more ACADEMIC than "get"?`,[`obtain`,`grab`,`pick up`,`snag`],`Akademik: obtain, acquire, receive.`,`1) Norasmiy fe'llar (get, grab, pick up) akademik matnda almashtiriladi.<br>2) get → obtain/acquire; show → demonstrate; find out → discover.`);
+E(2,1,`Which word is the academic equivalent of "a lot of"?`,[`a considerable amount of`,`loads of`,`tons of`,`heaps of`],`Akademik: a considerable amount/number of, numerous.`,`"loads/tons/heaps of" — so'zlashuv. Akademik: considerable, numerous, a significant number of.`);
+E(2,2,`Choose the correct preposition: "Scientists are responsible ___ their findings."`,[`for`,`of`,`to`,`at`],`responsible FOR something.`,`Kollokatsiya: responsible for (biror narsa uchun), responsible to (kimdir oldida). Bu yerda "findings" — narsa → for.`);
+E(2,2,`Choose the correct preposition: "The company was accused ___ cheating."`,[`of`,`for`,`with`,`about`],`accuse someone OF something.`,`accuse + of (accused of cheating). Shunga o'xshash: guilty of, aware of.`);
+E(2,1,`Choose the correct article: "___ honest scientist reports all results."`,[`An`,`A`,`The`,`—`],`"honest" — h o'qilmaydi, unli tovush → an.`,`1) Artikl yozuvga emas, TOVUSHga qaraydi.<br>2) "honest" /ˈɒnɪst/ unli tovush bilan boshlanadi → an.<br><b>Tuzoq:</b> "a university" (/ju:/ — undosh tovush), "an hour".`);
+E(2,2,`Choose the correct article: "___ ethics of animal testing is a complex issue."`,[`The`,`A`,`An`,`—`],`Aniq, ma'lum narsa (animal testing etikasi) → the.`,`1) "of" bilan aniqlangan ot (the ethics OF animal testing) → the.<br>2) Umumiy ma'noda "Ethics is important" — artiklsiz.`);
+E(2,3,`Which is a correct NOUN PHRASE?`,[`the rapid growth of online learning`,`the growth rapid of learning online`,`rapid the growth online`,`growth of the rapid online`],`Tartib: article + adjective + noun + of + ...`,`Ot birikmasi tartibi: <i>determiner + adjective + head noun + post-modifier (of...)</i>.<br>the (det) + rapid (adj) + growth (noun) + of online learning ✓.`);
+E(2,2,`She has ___ university degree in law.`,[`a`,`an`,`the`,`—`],`"university" /ju:/ — undosh tovush → a.`,`Artikl tovushga qaraydi: university /ˈjuːnɪ.../ — "y" tovushi undosh → a university.`);
+// 3 Facts
+E(3,1,`Sales rose ___ 20% in 2023 (i.e. the increase was 20%).`,[`by`,`to`,`at`,`of`],`"by" = o'zgarish miqdori; "to" = yakuniy qiymat.`,`1) rise BY 20% — 20% ga oshdi (farq).<br>2) rise TO 500 — 500 gacha oshdi (yakuniy son).<br>3) "a rise OF 20%" — ot bilan of.`);
+E(3,2,`The price increased from 10 USD ___ 15 USD.`,[`to`,`by`,`at`,`on`],`from ... to ... — boshlang'ich va yakuniy qiymat.`,`from X to Y — X dan Y gacha. "by" faqat farqni ko'rsatadi (5 USD).`);
+E(3,1,`Which word means a SUDDEN large decrease?`,[`plummet`,`rise`,`fluctuate`,`stabilise`],`plummet / plunge / drop sharply = keskin tushmoq.`,`Trend so'zlari: rise/increase/grow (o'sish), fall/decline/drop (tushish), plummet (keskin tushish), soar (keskin o'sish), fluctuate (tebranish), level off/stabilise (barqarorlashish).`);
+E(3,1,`The opposite (antonym) of "increase" is ___.`,[`decrease`,`grow`,`rise`,`expand`],`increase ↔ decrease.`,`Antonimlar: increase ↔ decrease, rise ↔ fall, maximum ↔ minimum, expand ↔ shrink.`);
+E(3,2,`Prices went up and down many times during the year. They ___.`,[`fluctuated`,`plummeted`,`levelled off`,`soared`],`Ko'tarilib-tushib turish = fluctuate.`,`fluctuate — goh ko'tarilib, goh tushib turmoq. level off — o'zgarmay qolmoq.`);
+E(3,1,`Tashkent is ___ than Samarkand.`,[`bigger`,`more big`,`biggest`,`the bigger`],`Qisqa sifat (1 bo'g'in) → -er; oxirgi undosh ikkilanadi: big → bigger.`,`1) Bir bo'g'inli sifat: -er (big → bigger, undosh ikkilanadi).<br>2) Uzun sifat: more + adj (more expensive).<br><b>Tuzoq:</b> "more big" xato.`);
+E(3,2,`This method is ___ than the old one.`,[`more efficient`,`efficienter`,`most efficient`,`more efficienter`],`Uzun sifat (3+ bo'g'in) → more + adj.`,`efficient — 3 bo'g'in → more efficient than. "most" — orttirma daraja (the most efficient).`);
+E(3,3,`The number of students rose ___ 1,200 in 2020 ___ 1,800 in 2024.`,[`from / to`,`by / to`,`to / by`,`at / on`],`from (boshlanish) ... to (yakun).`,`from 1,200 to 1,800 — boshlanishdan yakunga. Farq "by 600" bo'lardi.`);
+E(3,2,`This is ___ result in the whole experiment.`,[`the most significant`,`more significant`,`the significantest`,`most significant than`],`Orttirma daraja: the most + uzun sifat.`,`Orttirma (superlative): the + -est (qisqa) yoki the most + (uzun sifat). "in the whole experiment" — guruh ichida eng.`);
+// 4 Environment
+E(4,1,`Choose the correct NOUN: "The ___ of forests is a serious problem."`,[`destruction`,`destroy`,`destructive`,`destroyed`],`"The ___ of" — ot kerak: -tion qo'shimchasi.`,`1) "The ___ of ..." — artikldan keyin OT kerak.<br>2) destroy (fe'l) → destruction (ot), destructive (sifat).<br>Ot qo'shimchalari: -tion, -ment, -ness, -ity, -ance/-ence.`);
+E(4,1,`pollute (verb) → noun: ___`,[`pollution`,`pollutive`,`pollutement`,`pollutness`],`-tion: pollute → pollution.`,`Fe'l + -ion/-tion → ot: pollute → pollution, protect → protection, conserve → conservation.`);
+E(4,2,`develop (verb) → noun: ___`,[`development`,`develoption`,`developness`,`developity`],`-ment: develop → development.`,`Fe'l + -ment → ot: develop → development, govern → government, manage → management.`);
+E(4,2,`Which phrase is used to politely DISAGREE?`,[`I see your point, but ...`,`You are completely wrong.`,`That's stupid.`,`No way!`],`Akademik muhokamada muloyim e'tiroz: I see your point, but...`,`Muloyim e'tiroz: "I see your point, but...", "I'm not sure I agree...", "That may be true, however...". Qo'pol iboralar akademik muhitda ishlatilmaydi.`);
+E(4,2,`Which sentence uses HEDGING (careful, less certain language)?`,[`Climate change may contribute to more floods.`,`Climate change causes all floods.`,`Floods always happen because of climate.`,`It is 100% certain.`],`Hedging: may, might, could, appear to, tend to, possibly.`,`1) Hedging — fikrni ehtiyotkorlik bilan aytish: may, might, could, seems to, it is likely that.<br>2) "causes all", "always", "100%" — juda qat'iy, akademik emas.`);
+E(4,2,`Which phrase shows the writer's STANCE (opinion)?`,[`It is clear that recycling is essential.`,`Recycling is a process.`,`There are bins.`,`Recycling started in the 1970s.`],`Stance = muallifning pozitsiyasi: It is clear that, Clearly, Arguably...`,`Stance markers: clearly, it is clear that, undoubtedly, arguably, unfortunately. Qolganlari shunchaki fakt.`);
+E(4,1,`Which phrase shows AGREEMENT?`,[`I couldn't agree more.`,`I'm afraid I disagree.`,`That's not quite right.`,`I'm not convinced.`],`"I couldn't agree more" = to'liq qo'shilaman.`,`"I couldn't agree more" — "bundan ortiq qo'shila olmayman" ya'ni to'liq roziman. Qolganlari e'tiroz.`);
+E(4,3,`aware (adjective) → noun: ___`,[`awareness`,`awarement`,`awarity`,`awaretion`],`Sifat + -ness → ot.`,`Sifat + -ness → ot: aware → awareness, happy → happiness, effective → effectiveness.`);
+// 5 Science
+E(5,1,`Choose the correct form: "The experiment was ___ successful."`,[`highly`,`high`,`height`,`highness`],`Sifatni (successful) aniqlash uchun ravish kerak.`,`1) Sifatni kuchaytiruvchi so'z — ravish (adverb).<br>2) highly successful, extremely important.<br><b>Tuzoq:</b> "high successful" — sifat sifatni aniqlamaydi.`);
+E(5,1,`science (noun) → adjective: ___`,[`scientific`,`sciencely`,`sciential`,`scienceful`],`science → scientific.`,`Sifat qo'shimchalari: -ic (science → scientific), -al (nature → natural), -ful, -ous, -ive.`);
+E(5,2,`The researchers ___ the problem and found a solution. (= investigated)`,[`looked into`,`looked after`,`looked up to`,`looked forward to`],`look into = tekshirmoq, o'rganmoq.`,`Multi-part (phrasal) verbs: look into (tekshirmoq), carry out (o'tkazmoq), set up (tashkil qilmoq), find out (bilib olmoq).`);
+E(5,2,`"To ___ an experiment" means to conduct it.`,[`carry out`,`carry on`,`put off`,`give up`],`carry out = bajarmoq, o'tkazmoq.`,`carry out an experiment/a survey — o'tkazmoq. carry on — davom etmoq. put off — kechiktirmoq. give up — tashlab qo'ymoq.`);
+E(5,1,`What does "e.g." mean?`,[`for example`,`that is`,`and so on`,`compare`],`e.g. = exempli gratia = for example.`,`Qisqartmalar: e.g. — for example; i.e. — that is (ya'ni); etc. — and so on; cf. — compare; et al. — and others.`);
+E(5,2,`What does "i.e." mean?`,[`that is / in other words`,`for example`,`and others`,`approximately`],`i.e. = id est = that is.`,`i.e. — aniqlashtirish (ya'ni). e.g. — misol. Ko'p adashtiriladi!`);
+E(5,2,`Which sentence is the best TOPIC SENTENCE for a paragraph about solar energy?`,[`Solar energy has several important advantages.`,`For example, panels are cheap.`,`In conclusion, it is good.`,`Also, the sun is hot.`],`Topic sentence = paragrafning asosiy g'oyasi, umumiy.`,`1) Topic sentence paragraf boshida keladi va asosiy g'oyani aytadi.<br>2) "For example..." — dalil (supporting sentence). "In conclusion" — yakunlovchi gap.`);
+E(5,3,`Choose the correct adverb: "The data was analysed ___."`,[`carefully`,`careful`,`care`,`carefulness`],`Fe'lni (analysed) aniqlash uchun ravish: -ly.`,`Fe'lni ravish aniqlaydi: careful (sifat) + -ly → carefully.`);
+E(5,2,`What does "et al." mean in a citation (Smith et al., 2020)?`,[`and others`,`for example`,`that is`,`see also`],`et al. = and others (boshqa mualliflar).`,`3+ muallif bo'lsa: Smith et al. (2020) — "Smith va boshqalar".`);
+// 6 Language
+E(6,1,`Choose the correct collocation: "to ___ attention to something"`,[`pay`,`give`,`make`,`do`],`pay attention to.`,`Kollokatsiya: pay attention to. Shunga o'xshash: pay a visit, pay a compliment.`);
+E(6,2,`Which is the best SYNONYM for "important" in a paraphrase?`,[`significant`,`tiny`,`useless`,`old`],`important ≈ significant, crucial, essential.`,`Parafraz qilishda sinonim: important → significant/crucial/essential; show → demonstrate; many → numerous.`);
+E(6,2,`Which is a good PARAPHRASE of: "Many students find grammar difficult."`,[`A large number of learners struggle with grammar.`,`Many students find grammar difficult.`,`Grammar is easy for students.`,`Students many find difficult grammar.`],`Parafraz = ma'no saqlanadi, so'zlar va tuzilish o'zgaradi.`,`1) Yaxshi parafraz: ma'no bir xil, so'zlar (many → a large number; students → learners; find difficult → struggle with) va tuzilish o'zgargan.<br>2) Aynan nusxa — parafraz emas. Ma'noni o'zgartirish ham xato.`);
+E(6,1,`Which word is a SIGNPOST that adds a contrasting point?`,[`However,`,`Firstly,`,`In addition,`,`For example,`],`Contrast: however, on the other hand, nevertheless.`,`Signposting: Firstly (tartib), In addition (qo'shimcha), For example (misol), However (qarama-qarshi), In conclusion (xulosa).`);
+E(6,2,`Which is a correct in-text citation (APA style)?`,[`(Brown, 2019)`,`(2019 Brown)`,`[Brown said 2019]`,`(Brown: two thousand nineteen)`],`APA: (Familiya, yil).`,`APA in-text: (Author, Year) yoki Author (Year) states that... Masalan: (Brown, 2019) yoki Brown (2019).`);
+E(6,2,`Which sentence correctly introduces a quotation?`,[`According to Smith (2018), "language shapes thought."`,`Smith 2018 language shapes thought.`,`"Language shapes thought" I think.`,`Language shapes thought, everyone knows.`],`According to + Muallif (yil), "iqtibos".`,`Reporting: According to X (year), ...; X (year) argues/states/claims that ... Manbasiz iqtibos — plagiat.`);
+E(6,3,`To use someone's ideas without citing them is called ___.`,[`plagiarism`,`paraphrasing`,`summarising`,`referencing`],`plagiarism = o'zlashtirish (manbasiz).`,`Plagiarism — boshqa birovning g'oyasi/matnini manba ko'rsatmasdan ishlatish. Parafraz qilsangiz ham manba ko'rsatish shart.`);
+E(6,1,`Finally, to sum up, ___ — which signpost introduces the conclusion?`,[`In conclusion,`,`Firstly,`,`For instance,`,`Moreover,`],`Xulosa: In conclusion, To sum up, Overall.`,`Xulosa signpostlari: In conclusion, To summarise, Overall, To sum up.`);
+// 7 Formation
+E(7,1,`Make it PASSIVE: "Scientists discovered the cave in 1950."`,[`The cave was discovered in 1950.`,`The cave discovered in 1950.`,`The cave is discovered in 1950.`,`The cave has discover in 1950.`],`Passive: be + V3. O'tgan zamon: was/were + V3.`,`1) Obyekt (the cave) egaga aylanadi.<br>2) Zamon saqlanadi: discovered (Past Simple) → was discovered.<br>3) Ijrochi muhim bo'lmasa "by scientists" tushirib qoldiriladi.`);
+E(7,2,`The mountains ___ millions of years ago.`,[`were formed`,`formed by`,`were form`,`are formed`],`Passive, o'tgan zamon, ko'plik: were + V3.`,`"millions of years ago" — o'tgan zamon; ega ko'plik → were; V3 → formed.`);
+E(7,2,`By the time we arrived, the lecture ___.`,[`had already started`,`already started`,`has already started`,`was already start`],`O'tmishdagi ishdan OLDIN bo'lgan ish → Past Perfect (had + V3).`,`1) Ikki o'tgan ish: arrived (keyinroq) va started (oldinroq).<br>2) Oldinroq bo'lgan → Past Perfect: had started.`);
+E(7,1,`Choose the correct preposition of place: "The book is ___ the table."`,[`on`,`in`,`at`,`into`],`Sirt ustida → on.`,`on — sirt ustida; in — ichida; at — nuqtada (at the door, at the bus stop); under — ostida.`);
+E(7,2,`Choose the correct preposition: "The river runs ___ the two cities."`,[`between`,`among`,`along`,`at`],`Ikki narsa orasida → between.`,`between — ikkita narsa orasida; among — ko'p narsa orasida.`);
+E(7,2,`Which word shows SEQUENCE in a process?`,[`Subsequently,`,`However,`,`Although,`,`Despite`],`Ketma-ketlik: First, Then, Next, Subsequently, Finally.`,`Ketma-ketlik so'zlari: First, Then, Next, After that, Subsequently, Finally. However/Although — qarama-qarshilik.`);
+E(7,3,`The bridge ___ by engineers at the moment.`,[`is being built`,`is building`,`has built`,`builds`],`Hozirgi davomli passiv: is/are being + V3.`,`"at the moment" + passiv → Present Continuous Passive: is being built.`);
+E(7,2,`I ___ dinner when the lights went out.`,[`was cooking`,`cooked`,`had cook`,`am cooking`],`Fon harakat (davomli) → Past Continuous.`,`Hikoya: fon (was cooking) + to'satdan bo'lgan voqea (went out).`);
+// 8 Health
+E(8,1,`Choose the correct adjective + noun collocation: "a ___ diet"`,[`balanced`,`strong`,`heavy`,`fast`],`balanced diet = muvozanatli ovqatlanish.`,`Sog'liq kollokatsiyalari: balanced diet, regular exercise, chronic disease, mental health, side effects.`);
+E(8,2,`Choose the correct collocation: "___ illness" (lasting a long time)`,[`chronic`,`strong`,`long`,`heavy`],`chronic illness/disease = surunkali kasallik.`,`chronic — uzoq davom etadigan; acute — keskin, qisqa muddatli.`);
+E(8,2,`Which word links CAUSE and EFFECT?`,[`As a result,`,`However,`,`In contrast,`,`For example,`],`Natija: as a result, therefore, consequently.`,`Sabab: because, due to, since. Natija: therefore, as a result, consequently, so.`);
+E(8,2,`Many people became ill ___ the polluted water.`,[`due to`,`because`,`therefore`,`as a result`],`"due to" + OT; "because" + GAP.`,`1) due to / because of + ot (the polluted water).<br>2) because + to'liq gap (because the water was polluted).<br><b>Tuzoq:</b> "because the polluted water" — xato.`);
+E(8,3,`Which pair are HOMONYMS (same spelling, different meaning)?`,[`bank (river) / bank (money)`,`big / large`,`happy / sad`,`run / ran`],`Homonim: bir xil yozuv, boshqa ma'no.`,`Homonimlar: bank (daryo qirg'og'i / bank), bat (ko'rshapalak / tayoq), patient (bemor / sabrli). big/large — sinonim; happy/sad — antonim.`);
+E(8,1,`Smoking can ___ serious diseases.`,[`lead to`,`lead`,`result from`,`due to`],`lead to = olib kelmoq (sabab → natija).`,`X leads to Y / X causes Y / Y results from X. Bu yerda chekish — sabab → lead to.`);
+E(8,2,`"The patient was very patient." — this sentence shows a ___.`,[`homonym`,`synonym`,`antonym`,`prefix`],`patient (bemor) va patient (sabrli) — homonim.`,`Bir xil yozilib, ma'nosi boshqa so'zlar — homonim.`);
+// 9 Location
+E(9,1,`Which is the FORMAL equivalent of "lots of people live here"?`,[`The area is densely populated.`,`Loads of people live here.`,`It's packed here.`,`Tons of folks live here.`],`Rasmiy: densely populated.`,`Akademik/rasmiy: densely populated, a large population. Norasmiy: loads of, packed, folks.`);
+E(9,2,`Choose the correct prefix: "___possible" (not possible)`,[`im`,`un`,`dis`,`in`],`p, b, m oldidan → im-.`,`Inkor prefikslari: un- (unhappy), in- (incorrect), im- (impossible — p/b/m oldidan), il- (illegal), ir- (irregular), dis- (disagree).`);
+E(9,2,`Choose the correct prefix: "___regular"`,[`ir`,`un`,`im`,`dis`],`r oldidan → ir-.`,`r bilan boshlansa → ir-: irregular, irrelevant, irresponsible.`);
+E(9,1,`Which word ADDS information?`,[`Furthermore,`,`However,`,`Although`,`Whereas`],`Qo'shimcha: furthermore, moreover, in addition.`,`Addition: furthermore, moreover, in addition, also. Contrast: however, although, whereas, on the other hand.`);
+E(9,2,`The city is large; ___, the village is small.`,[`in contrast`,`moreover`,`therefore`,`in addition`],`Qarama-qarshi taqqoslash → in contrast.`,`Shahar katta ↔ qishloq kichik — qarama-qarshilik → in contrast / on the other hand / whereas.`);
+E(9,3,`___ the weather was bad, the trip continued.`,[`Although`,`However`,`Despite`,`Moreover`],`Although + to'liq gap.`,`1) Although + gap (Although the weather was bad,...).<br>2) Despite + ot (Despite the bad weather,...).<br>3) However — gap boshida, vergul bilan, ikki gapni bog'lamaydi.`);
+E(9,2,`Choose the FORMAL word for "near":`,[`in close proximity to`,`next-door-ish`,`kinda near`,`right by-ish`],`Rasmiy: in close proximity to, adjacent to.`,`near → in close proximity to / adjacent to / in the vicinity of.`);
+// 10 Writing
+E(10,1,`Which is the best opening for a FORMAL email to a professor you don't know?`,[`Dear Professor Smith,`,`Hey Prof!`,`Hi there,`,`Yo Smith,`],`Rasmiy: Dear + unvon + familiya.`,`Rasmiy xat boshlanishi: Dear Professor/Dr/Mr/Ms + Familiya. Ism noma'lum bo'lsa: Dear Sir or Madam.`);
+E(10,1,`If you start with "Dear Sir or Madam," you should end with ___.`,[`Yours faithfully,`,`Yours sincerely,`,`Cheers,`,`Love,`],`Ism noma'lum → Yours faithfully (UK).`,`Qoida (UK): Dear Sir/Madam → Yours faithfully; Dear Mr Brown (ism ma'lum) → Yours sincerely. Cheers/Love — norasmiy.`);
+E(10,2,`If you start with "Dear Mr Brown," you should end with ___.`,[`Yours sincerely,`,`Yours faithfully,`,`See ya,`,`Bye,`],`Ism ma'lum → Yours sincerely.`,`Ism bilan murojaat → Yours sincerely. Ismsiz (Sir/Madam) → Yours faithfully.`);
+E(10,2,`Which sentence is the most polite REQUEST in a formal letter?`,[`I would be grateful if you could send me the schedule.`,`Send me the schedule.`,`Give me the schedule now.`,`I want the schedule.`],`Muloyim so'rov: I would be grateful if you could...`,`Rasmiy so'rov: I would be grateful if you could..., Could you please..., I would appreciate it if... Buyruq gap — qo'pol.`);
+E(10,2,`Which sentence best fits a COMPLAINT letter?`,[`I am writing to express my dissatisfaction with the service.`,`Your service sucks.`,`I'm super angry, guys.`,`Whatever, fix it.`],`Shikoyat: I am writing to complain about / express dissatisfaction with...`,`Shikoyat xati: rasmiy, aniq, xotirjam. "I am writing to complain about...", "I would like a refund / replacement".`);
+E(10,2,`Which section of a CV lists your university and degree?`,[`Education`,`Hobbies`,`References`,`Personal statement`],`Ta'lim ma'lumoti → Education.`,`CV bo'limlari: Personal details, Personal statement/Profile, Education, Work experience, Skills, References.`);
+E(10,2,`A COVER LETTER is mainly used to ___.`,[`explain why you are suitable for a job`,`list all your hobbies`,`complain about a company`,`confirm a hotel booking`],`Cover letter = ishga nega mos ekaningizni tushuntiruvchi xat.`,`Cover letter CV bilan yuboriladi: qaysi lavozim, nega mossiz, tajriba/ko'nikmalar, intervyuga tayyorlik.`);
+E(10,1,`Which phrase is used to CONFIRM something in a formal email?`,[`I am writing to confirm my attendance at the meeting.`,`Yeah I'll come.`,`OK see you.`,`Sure thing!`],`Tasdiqlash: I am writing to confirm...`,`Rasmiy tasdiq: "I am writing to confirm...", "I would like to confirm that...".`);
+E(10,3,`Which is a correct ADJUSTMENT letter (reply to a complaint) sentence?`,[`We apologise for the inconvenience and will refund your payment.`,`It's not our fault.`,`Stop complaining.`,`We don't care.`],`Adjustment letter: kechirim + yechim.`,`Adjustment letter — shikoyatga javob: uzr so'rash, sababni tushuntirish, yechim taklif qilish (refund, replacement).`);
+E(10,2,`Which closing line is best for a formal email?`,[`I look forward to hearing from you.`,`Text me back!`,`Bye bye.`,`Laters.`],`Rasmiy yakun: I look forward to hearing from you.`,`"I look forward to hearing from you" — "to" dan keyin -ing (hearing). Keyin: Yours sincerely/faithfully + ism.`);
+EQ.forEach((x,i)=>x.n=i+1);
+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -348,18 +756,53 @@ const $=i=>document.getElementById(i);
 const NONE='There is no correct answer';
 const L='ABCDE';
 const DIFF=['','Oson',"O'rta-oson","O'rta-qiyin",'Qiyin'];
-const GROUPS=[["Algebra asoslari",[0,1,2,3,4,5,6]],["Matritsalar va sistemalar",[7,8,9,10]],["Funksiyalar",[11,12,13,14,15]],["Trigonometriya va limitlar",[16,17,18,19]]];
-const KEY='ttpu-math1-v1';
-let st={r:{},best:null,w:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r)st=Object.assign(st,s);if(!st.w)st.w={}}catch(e){}
-// bring over older data: wrong answers go into the notebook
-Object.keys(st.r).forEach(n=>{if(st.r[n]===0&&!st.w[n])st.w[n]={c:1,k:0}});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+PQ.forEach((q,i)=>q.n=i+1);
+const SUBJ={
+ math:{id:'math',name:'Matematika 1',big:'∑',cls:'s-math',Q:Q,T:TOPICS,key:'ttpu-math1-v1',none:true,hard:q=>q.d===4,
+  groups:[["Algebra asoslari",[0,1,2,3,4,5,6]],["Matritsalar va sistemalar",[7,8,9,10]],["Funksiyalar",[11,12,13,14,15]],["Trigonometriya va limitlar",[16,17,18,19]]],
+  title:'Matematika 1 finaliga <span>tayyormisiz?</span>',lead:"LMS'dagi 100 ta namunaviy savol, 20 mavzu. Variantlar imtihondagidek aralashadi, har savolga qisqa izoh va bosqichma-bosqich to'liq yechim.",
+  src:"LMS'dagi tartibda, 4 bo'limga ajratilgan.",tag:'100 savol · LMS',date:[2026,11,19],glyph:['∫','lim','det A','eˣ','π','Σ'],real:true},
+ phys:{id:'phys',name:'Fizika 1',big:'F',cls:'s-phys',Q:PQ,T:PT,key:'ttpu-phys1-v1',none:false,hard:q=>q.d>=3,
+  groups:[["Kinematika",[0,1,2,4]],["Dinamika va moment",[3,5,7]],["Vektorlar",[6]]],
+  title:'Fizika 1 finaliga <span>tayyormisiz?</span>',lead:"LMS'dagi 10 ta imtihon namunasi (Variant 1–10), jami 80 savol. Har biri yechib chiqilgan: qisqa izoh va to'liq yechim.",
+  src:"Mavzular bo'yicha yoki LMS variantlari bo'yicha ishlang.",tag:'80 savol · 10 variant',glyph:['F=ma','v₀','g','τ','a','Δx'],variants:10},
+ eng:{id:'eng',name:'Ingliz tili 1',big:'Aa',cls:'s-eng',Q:EQ,T:ET,key:'ttpu-eng1-v1',none:false,hard:q=>q.d>=3,
+  groups:[["Grammatika",[0,3,7]],["Lug'at va so'z yasalishi",[1,2,4,5,8,9]],["Akademik yozuv",[6,10]]],
+  title:'Ingliz tili 1 finaliga <span>tayyormisiz?</span>',lead:"Kurs sillabusidagi 10 mavzu va yozma ishlar (email, xat, CV) bo'yicha 89 ta test. Har savolga o'zbekcha tushuntirish.",
+  src:"Sillabus mavzulari bo'yicha.",tag:'89 savol · sillabus',glyph:['Aa','Bb','the','-tion','e.g.','Dear'],
+  note:"LMS'da ingliz tili uchun tayyor test banki yo'q edi. Bu savollar kurs sillabusidagi grammatika, lug'at va yozuv mavzulari asosida tuzilgan."}
+};
+let C=null,Q0=[],T0=[],st=null,byN={};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const math=el=>{try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
-const byN={};Q.forEach(q=>byN[q.n]=q);
-const bookList=()=>Q.filter(q=>st.w[q.n]).map(q=>q.n);
+const load=k=>{let s={r:{},best:null,w:{}};try{const x=JSON.parse(localStorage.getItem(k));if(x&&x.r)s=Object.assign(s,x);if(!s.w)s.w={}}catch(e){}Object.keys(s.r).forEach(n=>{if(s.r[n]===0&&!s.w[n])s.w[n]={c:1,k:0}});return s};
+const save=()=>{try{localStorage.setItem(C.key,JSON.stringify(st))}catch(e){}};
+const bookList=()=>Q0.filter(q=>st.w[q.n]).map(q=>q.n);
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
+
+function landing(){
+  clearInterval(tick);S=null;C=null;document.body.dataset.s='';
+  $('landing').hidden=false;['hero','main','foot'].forEach(i=>$(i).hidden=true);
+  $('subs').innerHTML=Object.values(SUBJ).map(s=>{const x=load(s.key),ok=s.Q.filter(q=>x.r[q.n]===1).length;
+    return `<button class="sub3 ${s.cls}" data-s="${s.id}"><span class="big">${s.big}</span><span class="tag">${s.tag}</span><h3>${s.name}</h3><span class="d">${ok}/${s.Q.length} to'g'ri yechilgan</span><span class="bar"><i style="width:${ok/s.Q.length*100}%"></i></span><span class="go">→</span></button>`}).join('');
+  if(location.hash)history.replaceState(null,'',location.pathname);
+  scrollTo(0,0);
+}
+function openSubj(id){
+  C=SUBJ[id];if(!C)return landing();
+  Q0=C.Q;T0=C.T;st=load(C.key);byN={};Q0.forEach(q=>byN[q.n]=q);
+  document.body.dataset.s=id;document.title=C.name+' — Final tayyorgarlik';
+  $('landing').hidden=true;['hero','main','foot'].forEach(i=>$(i).hidden=false);
+  $('hTitle').innerHTML=C.title;$('hLead').textContent=C.lead;$('fName').textContent=C.name;
+  const pos=[[700,80],[1080,300],[760,380],[1090,120],[860,60],[40,400]];
+  $('glyphs').innerHTML=C.glyph.map((g,i)=>`<text x="${pos[i][0]}" y="${pos[i][1]}">${g}</text>`).join('');
+  $('mReal').hidden=!C.real;
+  $('modeSub').textContent=C.real?"Haqiqiy imtihon: 12 savol × 2 ball, 50 daqiqa. 20 talik imtihon esa kengroq mashq uchun.":"20 talik imtihon 60 daqiqa. Cheksiz mashqda savollar tugamaydi.";
+  $('topSub').textContent=C.src;
+  $('engNote').innerHTML=C.note?`<div class="note-eng">${C.note}</div>`:'';
+  if(location.hash!=='#'+id)history.replaceState(null,'',location.pathname+'#'+id);
+  home();
+}
 
 function record(n,ok){
   st.r[n]=ok?1:0;
@@ -367,8 +810,9 @@ function record(n,ok){
   else{const w=st.w[n]||{c:0,k:0};w.c++;w.k=0;st.w[n]=w;return 'in'}
 }
 function build(q){
-  const drop=Math.random()<0.15;
   let list=q.o.map((t,i)=>({t,c:i===0}));
+  if(!C.none)return {n:q.n,opts:shuf(list),pick:null,drop:false};
+  const drop=Math.random()<0.15;
   if(drop)list=list.slice(1);
   list=shuf(list);
   list.splice(Math.random()*(list.length+1)|0,0,{t:NONE,c:drop,none:1});
@@ -376,14 +820,23 @@ function build(q){
 }
 let S=null,tick=null;
 function view(id){['home','quiz','result','book'].forEach(s=>$(s).hidden=s!==id);$('hero').hidden=id!=='home';scrollTo(0,0)}
-function start(nums,exam,title){
+function start(nums,mode,title,mins){
   if(!nums.length)return;
-  S={items:shuf(nums).map(n=>build(byN[n])),i:0,exam,title,end:exam?Date.now()+50*60000:0,done:false};
+  const exam=mode==='exam',endless=mode==='endless';
+  S={items:shuf(nums).map(n=>build(byN[n])),i:0,exam,endless,title,end:exam?Date.now()+mins*60000:0,done:false,mins,streak:0,size:nums.length};
   view('quiz');
   $('qTitle').textContent=title;
-  $('dots').hidden=!exam;$('timer').hidden=!exam;
+  $('dots').hidden=!exam;$('timer').hidden=!exam;$('streak').hidden=!endless;
   clearInterval(tick);if(exam){tick=setInterval(clock,1000);clock()}
   show();
+}
+function pickEndless(){
+  const last=S.items.slice(-Math.min(15,Q0.length-1)).map(x=>x.n);
+  const fresh=a=>a.filter(n=>!last.includes(n));
+  const bk=fresh(bookList()),nw=fresh(Q0.filter(q=>st.r[q.n]==null).map(q=>q.n)),all=fresh(Q0.map(q=>q.n));
+  const r=Math.random();
+  const pool=(bk.length&&r<.4)?bk:(nw.length&&r<.8)?nw:all;
+  return pool[Math.random()*pool.length|0];
 }
 function clock(){
   const ms=S.end-Date.now();
@@ -392,109 +845,132 @@ function clock(){
 }
 function show(){
   const it=S.items[S.i],q=byN[it.n];
-  $('qPos').textContent=(S.i+1)+' / '+S.items.length;
-  $('qProg').style.width=((S.i+(it.pick!=null?1:0))/S.items.length*100)+'%';
-  $('qMeta').innerHTML=`<span class="chip">${TOPICS[q.t]}</span><span class="chip d${q.d}">${DIFF[q.d]}</span><span class="chip">№${q.n}</span>`;
+  if(S.endless){const a=S.items.filter(x=>x.pick!=null),ok=a.filter(x=>x.opts[x.pick].c).length;$('qPos').textContent=a.length+' ta · '+ok+' ✓';$('streak').textContent='🔥 '+S.streak;$('qProg').style.width=(S.streak%10)*10+'%'}
+  else{$('qPos').textContent=(S.i+1)+' / '+S.items.length;$('qProg').style.width=((S.i+(it.pick!=null?1:0))/S.items.length*100)+'%'}
+  $('qMeta').innerHTML=`<span class="chip">${T0[q.t]}</span><span class="chip d${q.d}">${DIFF[q.d]}</span>${q.v?`<span class="chip">Variant ${q.v}</span>`:''}<span class="chip">№${q.n}</span>`;
   $('qText').innerHTML=q.q;math($('qText'));
   $('opts').innerHTML=it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${o.none?NONE:o.t}</span><span class="mk"></span></button>`).join('');
   math($('opts'));
   paint();
-  $('prev').style.visibility=S.exam&&S.i>0?'visible':'hidden';
-  $('next').textContent=S.i===S.items.length-1?(S.exam?'Yakunlash':'Natija'):'Keyingi →';
+  $('prev').style.visibility=(S.exam||S.endless)&&S.i>0?'visible':'hidden';
+  $('next').textContent=S.endless?'Keyingi →':S.i===S.items.length-1?(S.exam?'Yakunlash':'Natija'):'Keyingi →';
   if(S.exam)$('dots').innerHTML=S.items.map((x,k)=>`<button class="dot${x.pick!=null?' a':''}${k===S.i?' cur':''}" data-d="${k}">${k+1}</button>`).join('');
 }
+const full=(q,open)=>q.s?`<details class="full"${open?' open':''}><summary>To'liq yechim (bosqichma-bosqich)</summary><div class="sol">${q.s}</div></details>`:'';
 function paint(){
   const it=S.items[S.i],q=byN[it.n];
   const btns=[...$('opts').children];
   const answered=it.pick!=null&&!S.exam;
   btns.forEach((b,k)=>{
-    b.className='opt';b.lastChild.textContent='';
+    b.className='opt';b.lastChild.textContent='';b.disabled=false;
     if(S.exam){if(it.pick===k)b.classList.add('sel');return}
     if(answered){b.disabled=true;if(it.opts[k].c){b.classList.add('ok');b.lastChild.textContent='✓'}else if(it.pick===k){b.classList.add('bad');b.lastChild.textContent='✗'}}
   });
   const h=$('hint');
   if(!answered){h.innerHTML='';return}
-  const good=it.opts[it.pick].c;
-  const real=it.drop?`<p style="margin:0 0 6px">Bu safar variantlarda to'g'ri javob yo'q edi. To'g'risi: ${q.o[0]}</p>`:'';
+  const p=it.opts[it.pick],good=p.c;
+  const real=it.drop?`<p class="why">Bu safar variantlarda to'g'ri javob yo'q edi, shuning uchun "${NONE}" to'g'ri. Asl javob: ${q.o[0]}</p>`:'';
+  const why=good?`<p class="why">Siz to'g'ri usulni qo'lladingiz. Quyidagi izoh asosiy qadamni eslatadi:</p>`:`<p class="why"><b>Siz tanladingiz:</b> ${p.none?NONE:p.t}<br><b>To'g'ri javob:</b> ${it.drop?NONE:q.o[0]}</p><p class="why"><b>Nimaga e'tibor berish kerak:</b></p>`;
   const note=it.note==='in'?"Xato daftarga yozildi.":it.note==='out'?"Zo'r! Bu savol xato daftardan o'chirildi.":'';
-  h.innerHTML=`<div class="hint ${good?'ok':'bad'}"><b class="t">${good?"To'g'ri!":"Xato"}</b>${real}<div>${q.h}</div>${note?`<div class="nb">${note}</div>`:''}</div>`;
+  h.innerHTML=`<div class="hint ${good?'ok':'bad'}"><b class="t">${good?"To'g'ri!":"Xato"}</b>${real}${why}<div>${q.h}</div>${note?`<div class="nb">${note}</div>`:''}</div>${full(q,!good)}`;
   math(h);
 }
 function choose(k){
   const it=S.items[S.i];
   if(!S.exam&&it.pick!=null)return;
   it.pick=k;
-  if(!S.exam){it.note=record(it.n,it.opts[k].c);save()}
+  if(!S.exam){const c=it.opts[k].c;it.note=record(it.n,c);save();if(S.endless){S.streak=c?S.streak+1:0;show();return}}
   paint();
   $('qProg').style.width=((S.i+1)/S.items.length*100)+'%';
   if(S.exam)$('dots').children[S.i].classList.add('a');
 }
-function next(){if(S.i<S.items.length-1){S.i++;show();scrollTo(0,0)}else finish()}
+function next(){
+  if(S.endless){if(S.i===S.items.length-1){if(S.items[S.i].pick==null){toast('Avval javob bering');return}S.items.push(build(byN[pickEndless()]))}S.i++;show();scrollTo(0,0);return}
+  if(S.i<S.items.length-1){S.i++;show();scrollTo(0,0)}else finish()}
 function finish(){
   if(S.done)return;S.done=true;clearInterval(tick);
+  const items=S.endless?S.items.filter(x=>x.pick!=null):S.items;
+  if(!items.length){home();return}
   let ok=0;
-  S.items.forEach(it=>{const c=it.pick!=null&&it.opts[it.pick].c;if(c)ok++;if(S.exam)record(it.n,c)});
-  const tot=S.items.length,pct=Math.round(ok/tot*100);
+  items.forEach(it=>{const c=it.pick!=null&&it.opts[it.pick].c;if(c)ok++;if(S.exam)record(it.n,c)});
+  const tot=items.length,pct=Math.round(ok/tot*100);
   if(S.exam&&(st.best==null||pct>st.best))st.best=pct;
   save();
-  const rows=S.items.map((it,k)=>{
+  const rows=items.map((it,k)=>{
     const q=byN[it.n],c=it.pick!=null&&it.opts[it.pick].c;
     const yours=it.pick==null?"javob berilmagan":(it.opts[it.pick].none?NONE:it.opts[it.pick].t);
-    return `<div class="rv ${c?'ok':'bad'}"><small>${k+1}. ${TOPICS[q.t]} · №${q.n}</small><div>${q.q}</div><div class="a"><b>Sizning javob:</b> ${yours}</div>${c?'':`<div class="a"><b>To'g'ri:</b> ${it.drop?NONE+' ('+q.o[0]+')':q.o[0]}</div><div class="a">${q.h}</div>`}</div>`}).join('');
+    return `<div class="rv ${c?'ok':'bad'}"><small>${k+1}. ${T0[q.t]} · №${q.n}</small><div>${q.q}</div><div class="a"><b>Sizning javob:</b> ${yours}</div>${c?'':`<div class="a"><b>To'g'ri:</b> ${it.drop?NONE+' ('+q.o[0]+')':q.o[0]}</div><div class="a">${q.h}</div>`}${full(q,false)}</div>`}).join('');
   const msg=pct>=80?"Ajoyib natija! Shu tempda davom eting.":pct>=60?"Yaxshi, o'tish chegarasidasiz. Xato daftarni ko'rib chiqing.":"Xato daftarni oching va o'sha savollarni qayta ishlang.";
   const r=$('result');
-  r.innerHTML=`<div class="qwrap"><div class="res"><div class="big">${ok}<span>/${tot}</span></div><p>${pct}%${S.exam?' · '+ok*2+' / '+tot*2+' ball':''}<br>${msg}</p><div class="cta"><button class="b1" id="again">Yana ishlash</button>${bookList().length?'<button class="b2" id="toBook">Xato daftar</button>':''}<button class="b2" id="home2">Bosh sahifa</button></div></div><h2>Tahlil</h2>${rows}</div>`;
+  r.innerHTML=`<div class="qwrap"><div class="res"><div class="big">${ok}<span>/${tot}</span></div><p>${pct}%${S.exam&&C.real&&tot===12?' · '+ok*2+' / 24 ball':''}<br>${msg}</p><div class="cta"><button class="b1" id="again">Yana ishlash</button>${bookList().length?'<button class="b2" id="toBook">Xato daftar</button>':''}<button class="b2" id="home2">${C.name}</button></div></div><h2>Tahlil</h2>${rows}</div>`;
   math(r);
-  const nums=S.items.map(x=>x.n),ex=S.exam,tt=S.title;
-  $('again').onclick=()=>ex?examStart():start(nums,false,tt);
+  const nums=S.items.map(x=>x.n),ex=S.exam,en=S.endless,tt=S.title,sz=S.size,mn=S.mins;
+  $('again').onclick=()=>ex?examStart(sz,mn):en?endless():start(nums,'practice',tt);
   $('home2').onclick=home;
   if($('toBook'))$('toBook').onclick=book;
   view('result');
 }
-function examStart(){
-  const tops=shuf([...Array(20).keys()]).slice(0,12);
-  start(tops.map(t=>{const p=Q.filter(q=>q.t===t);return p[Math.random()*p.length|0].n}),true,'Imtihon');
+function examStart(n,mins){
+  n=n||20;mins=mins||60;
+  // spread questions over topics as evenly as possible
+  const byT={};shuf(Q0).forEach(q=>(byT[q.t]=byT[q.t]||[]).push(q.n));
+  const pick=[];let ts=shuf(Object.keys(byT));
+  while(pick.length<Math.min(n,Q0.length)){ts=ts.filter(t=>byT[t].length);for(const t of ts){if(pick.length>=n)break;pick.push(byT[t].pop())}}
+  start(pick,'exam',n===12?'Haqiqiy format':'Imtihon · '+n+' savol',mins);
 }
+function endless(){start([pickEndlessInit()],'endless','Cheksiz mashq')}
+function pickEndlessInit(){const bk=bookList(),nw=Q0.filter(q=>st.r[q.n]==null).map(q=>q.n),p=bk.length?bk:nw.length?nw:Q0.map(q=>q.n);return p[Math.random()*p.length|0]}
 function book(){
   clearInterval(tick);S=null;
   const list=bookList().sort((a,b)=>st.w[b].c-st.w[a].c);
   $('bRedo').hidden=!list.length;
-  $('paper').innerHTML=list.length?list.map(n=>{const q=byN[n];return `<div class="entry"><div class="hd"><span>№${n}</span><span>·</span><span>${TOPICS[q.t]}</span><span class="x">${st.w[n].c} marta xato</span>${st.w[n].k?`<span class="chip d1">${st.w[n].k}/2 to'g'ri</span>`:''}</div><div>${q.q}</div><div class="ans"><b>Javob:</b> ${q.o[0]}</div><div class="hw">${q.h}</div><div class="acts"><button class="sm" data-one="${n}">Qayta ishlash</button><button class="sm" data-rm="${n}">Tushundim, o'chirish</button></div></div>`}).join(''):`<div class="empty">Daftar hozircha toza ✓<br>Xato qilgan savollaringiz shu yerga yoziladi.</div>`;
+  $('paper').innerHTML=list.length?list.map(n=>{const q=byN[n];return `<div class="entry"><div class="hd"><span>№${n}</span><span>·</span><span>${T0[q.t]}</span><span class="x">${st.w[n].c} marta xato</span>${st.w[n].k?`<span class="chip d1">${st.w[n].k}/2 to'g'ri</span>`:''}</div><div>${q.q}</div><div class="ans"><b>Javob:</b> ${q.o[0]}</div><div class="hw">${q.h}</div>${full(q,false)}<div class="acts"><button class="sm" data-one="${n}">Qayta ishlash</button><button class="sm" data-rm="${n}">Tushundim, o'chirish</button></div></div>`}).join(''):`<div class="empty">Daftar hozircha toza ✓<br>Xato qilgan savollaringiz shu yerga yoziladi.</div>`;
   math($('paper'));
   view('book');
 }
 function home(){
   clearInterval(tick);S=null;
-  const r=st.r,ok=Q.filter(q=>r[q.n]===1).length,nb=bookList().length,nw=Q.filter(q=>r[q.n]==null).length;
-  $('rPct').textContent=ok+'%';$('rArc').style.strokeDashoffset=326.7*(1-ok/100);
-  $('sDone').textContent=ok+'/100';$('sBad').textContent=nb;$('sBest').textContent=st.best==null?'–':st.best+'%';
-  $('nBook').textContent=nb;$('nNew').textContent=nw;$('mNew').disabled=!nw;
-  const days=Math.ceil((new Date(2026,11,19)-new Date(new Date().toDateString()))/864e5);
-  $('cd').hidden=days<0;$('cd').textContent=days>0?`Qayta topshirishgacha ${days} kun qoldi · 19-dekabr`:days===0?"Bugun imtihon kuni. Omad!":'';
-  $('groups').innerHTML=GROUPS.map(([g,ts])=>{
-    const all=Q.filter(q=>ts.includes(q.t)),gk=all.filter(q=>r[q.n]===1).length;
-    return `<div class="grp"><h3>${g}<small>${gk}/${all.length}</small></h3>${ts.map(i=>{const qs=Q.filter(q=>q.t===i),k=qs.filter(q=>r[q.n]===1).length,b=qs.filter(q=>st.w[q.n]).length;
-    return `<button class="tp" data-t="${i}"><b>${i+1}. ${TOPICS[i]}</b><small>${k}/${qs.length}${b?' · '+b+' ✗':''}</small><span class="tb"><i style="width:${k/qs.length*100}%"></i></span></button>`}).join('')}</div>`}).join('');
+  const r=st.r,N=Q0.length,ok=Q0.filter(q=>r[q.n]===1).length,nb=bookList().length,nw=Q0.filter(q=>r[q.n]==null).length,pc=Math.round(ok/N*100);
+  $('rPct').textContent=pc+'%';$('rArc').style.strokeDashoffset=326.7*(1-ok/N);
+  $('sDone').textContent=ok+'/'+N;$('sBad').textContent=nb;$('sBest').textContent=st.best==null?'–':st.best+'%';
+  $('nBook').textContent=nb;$('nNew').textContent=nw;$('mNew').disabled=!nw;$('nAll').textContent=N;$('nHard').textContent=Q0.filter(C.hard).length;
+  if(C.date){const days=Math.ceil((new Date(...C.date)-new Date(new Date().toDateString()))/864e5);
+  $('cd').hidden=days<0;$('cd').textContent=days>0?`Qayta topshirishgacha ${days} kun qoldi · 19-dekabr`:days===0?"Bugun imtihon kuni. Omad!":''}else $('cd').hidden=true;
+  const tile=i=>{const qs=Q0.filter(q=>q.t===i),k=qs.filter(q=>r[q.n]===1).length,b=qs.filter(q=>st.w[q.n]).length;
+    return `<button class="tp" data-t="${i}"><b>${i+1}. ${T0[i]}</b><small>${k}/${qs.length}${b?' · '+b+' ✗':''}</small><span class="tb"><i style="width:${k/qs.length*100}%"></i></span></button>`};
+  let html=C.groups.map(([g,ts])=>{const all=Q0.filter(q=>ts.includes(q.t)),gk=all.filter(q=>r[q.n]===1).length;
+    return `<div class="grp"><h3>${g}<small>${gk}/${all.length}</small></h3>${ts.map(tile).join('')}</div>`}).join('');
+  if(C.variants){html+=`<div class="grp"><h3>LMS variantlari<small>8 savoldan</small></h3>${[...Array(C.variants)].map((_,i)=>{const v=i+1,qs=Q0.filter(q=>q.v===v),k=qs.filter(q=>r[q.n]===1).length;
+    return `<button class="tp" data-v="${v}"><b>Variant ${v}</b><small>${k}/${qs.length}</small><span class="tb"><i style="width:${k/qs.length*100}%"></i></span></button>`}).join('')}</div>`}
+  $('groups').innerHTML=html;
   view('home');
 }
-$('groups').onclick=e=>{const b=e.target.closest('[data-t]');if(b)start(Q.filter(q=>q.t==b.dataset.t).map(q=>q.n),false,TOPICS[b.dataset.t])};
-$('mAll').onclick=$('hAll').onclick=()=>start(Q.map(q=>q.n),false,'Hamma savollar');
-$('mNew').onclick=()=>start(Q.filter(q=>st.r[q.n]==null).map(q=>q.n),false,'Yechilmaganlar');
-$('mHard').onclick=()=>start(Q.filter(q=>q.d===4).map(q=>q.n),false,'Qiyin savollar');
-$('mExam').onclick=$('hExam').onclick=examStart;
+$('subs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)openSubj(b.dataset.s)};
+$('toSubs').onclick=landing;
+$('groups').onclick=e=>{const b=e.target.closest('[data-t]'),v=e.target.closest('[data-v]');
+  if(b)start(Q0.filter(q=>q.t==b.dataset.t).map(q=>q.n),'practice',T0[b.dataset.t]);
+  if(v)start(Q0.filter(q=>q.v==v.dataset.v).map(q=>q.n),'practice','Variant '+v.dataset.v)};
+$('mAll').onclick=()=>start(Q0.map(q=>q.n),'practice','Aralash');
+$('mNew').onclick=()=>start(Q0.filter(q=>st.r[q.n]==null).map(q=>q.n),'practice','Yechilmaganlar');
+$('mHard').onclick=()=>start(Q0.filter(C.hard).map(q=>q.n),'practice','Qiyin savollar');
+$('mExam').onclick=$('hExam').onclick=()=>examStart(20,60);
+$('mReal').onclick=()=>examStart(12,50);
+$('mEndless').onclick=$('hEndless').onclick=endless;
 $('mBook').onclick=book;$('bBack').onclick=home;
-$('bRedo').onclick=()=>start(bookList(),false,'Xato daftar');
+$('bRedo').onclick=()=>start(bookList(),'practice','Xato daftar');
 $('paper').onclick=e=>{const a=e.target.closest('[data-one]'),b=e.target.closest('[data-rm]');
-  if(a)start([+a.dataset.one],false,'Xato daftar');
+  if(a)start([+a.dataset.one],'practice','Xato daftar');
   if(b){delete st.w[b.dataset.rm];save();toast("Daftardan o'chirildi");book()}};
 $('opts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)choose(+b.dataset.k)};
 $('dots').onclick=e=>{const b=e.target.closest('[data-d]');if(b){S.i=+b.dataset.d;show()}};
 $('next').onclick=next;
 $('prev').onclick=()=>{if(S.i>0){S.i--;show()}};
-$('back').onclick=()=>{const b=$('back');if(S&&S.exam&&!S.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Yana bosing';setTimeout(()=>{delete b.dataset.sure;b.textContent='← Chiqish'},3000);return}delete b.dataset.sure;b.textContent='← Chiqish';home()};
-$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Ishonchingiz komilmi?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Qaytadan boshlash'},3000);return}st={r:{},best:null,w:{}};save();delete b.dataset.sure;b.textContent='Qaytadan boshlash';toast('Natijalar tozalandi');home()};
+$('back').onclick=()=>{const b=$('back');if(S&&S.exam&&!S.done&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Yana bosing';setTimeout(()=>{delete b.dataset.sure;b.textContent='← Chiqish'},3000);return}delete b.dataset.sure;b.textContent='← Chiqish';if(S&&S.endless&&S.items.some(x=>x.pick!=null))finish();else home()};
+$('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Ishonchingiz komilmi?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Bu fanni qaytadan boshlash'},3000);return}st={r:{},best:null,w:{}};save();delete b.dataset.sure;b.textContent='Bu fanni qaytadan boshlash';toast('Natijalar tozalandi');home()};
 addEventListener('keydown',e=>{if(!S||$('quiz').hidden)return;const k='12345'.indexOf(e.key);if(k>=0&&k<S.items[S.i].opts.length)choose(k);else if(e.key==='Enter'){e.preventDefault();next()}});
-home();
+const route=()=>{const h=location.hash.slice(1);if(SUBJ[h])openSubj(h);else landing()};
+addEventListener('hashchange',route);
+route();
 }
 </script>
 </body>
