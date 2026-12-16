@@ -159,7 +159,13 @@ footer b{color:var(--ink)}
 /* landing + subjects */
 body[data-s=phys]{--navy:#06343a;--acc:#5ff0c6}
 body[data-s=eng]{--navy:#2a0f57;--acc:#ff9ec7}
-body[data-s=phys] .b1,body[data-s=eng] .b1{color:var(--navy)}
+body[data-s=prog]{--navy:#101820;--acc:#7cf29c}
+body[data-s=philo]{--navy:#3a1e0c;--acc:#f5c16c}
+.s-prog{background:linear-gradient(135deg,#1f8a52,#101820)}
+.s-philo{background:linear-gradient(135deg,#c0782a,#3a1e0c)}
+pre.code{background:#0f1629;color:#e6edf3;border-radius:12px;padding:12px 14px;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;margin:10px 0 0;white-space:pre}
+code{font:14.5px ui-monospace,Consolas,monospace}
+body[data-s] .b1{color:var(--navy)}
 .land{background:#0b1a5c;color:#fff;position:relative;overflow:hidden;min-height:100vh;padding:28px 0 40px}
 .land .wrap{position:relative}
 .land svg.bgm{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
@@ -804,6 +810,190 @@ E(10,3,`Which is a correct ADJUSTMENT letter (reply to a complaint) sentence?`,[
 E(10,2,`Which closing line is best for a formal email?`,[`I look forward to hearing from you.`,`Text me back!`,`Bye bye.`,`Laters.`],`Rasmiy yakun: I look forward to hearing from you.`,`"I look forward to hearing from you" — "to" dan keyin -ing (hearing). Keyin: Yours sincerely/faithfully + ism.`);
 EQ.forEach((x,i)=>x.n=i+1);
 
+// Programming (Python) — built from LMS lecture topics. o[0] = correct.
+const GT=["Python asoslari","O'zgaruvchilar va ma'lumot turlari","Operatorlar va ifodalar","Shart operatorlari (if)","Sikllar (for, while)","Funksiyalar","Ro'yxat va kortejlar (list, tuple)","Lug'at va to'plamlar (dict, set)","Sanoq sistemalari","Daraxtlar va graflar"];
+const GQ=[];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function G(t,d,q,code,o,h,s){GQ.push({t,d,q:q+(code?`<pre class="code">${esc(code)}</pre>`:''),o:o.map(x=>`<code>${esc(String(x))}</code>`),h,s})}
+// 0 basics
+G(0,1,`Which function prints text to the screen in Python?`,``,[`print()`,`echo()`,`write()`,`console.log()`],`Python'da ekranga chiqarish: print().`,`1) Python'da natijani ekranga chiqarish uchun o'rnatilgan print() funksiyasi ishlatiladi.<br>2) echo — shell/PHP, console.log — JavaScript.`);
+G(0,1,`Which symbol starts a single-line comment in Python?`,``,[`#`,`//`,`/*`,`--`],`Izoh # bilan boshlanadi.`,`Python'da # dan keyingi qator oxirigacha bo'lgan qism izoh (interpreter uni o'qimaydi). // va /* — C, Java, JavaScript'da.`);
+G(0,1,`How does Python define a block of code (e.g. the body of an if)?`,``,[`By indentation`,`By curly braces { }`,`By the keywords begin/end`,`By semicolons`],`Python'da blok chekinish (indentation) bilan belgilanadi.`,`1) Python'da { } ishlatilmaydi.<br>2) if, for, def dan keyin ikki nuqta : qo'yiladi va keyingi qatorlar bir xil chekinish bilan yoziladi (odatda 4 bo'sh joy).<br><b>Tuzoq:</b> chekinish noto'g'ri bo'lsa IndentationError chiqadi.`);
+G(0,2,`What is the output?`,`x = input()  # user types 5\nprint(type(x))`,[`<class 'str'>`,`<class 'int'>`,`<class 'float'>`,`5`],`input() har doim satr (str) qaytaradi.`,`1) input() foydalanuvchi nima kiritsa ham uni satr sifatida qaytaradi.<br>2) Son kerak bo'lsa: int(input()).<br><b>Tuzoq:</b> 5 raqam kiritilgani uchun int deb o'ylash.`);
+G(0,1,`Python is a(n) ___ language.`,``,[`interpreted, high-level`,`assembly`,`machine code`,`markup`],`Python — yuqori darajali, interpretatsiya qilinadigan til.`,`Python kodi qatorma-qator interpreter tomonidan bajariladi va yuqori darajali (inson tiliga yaqin) til hisoblanadi. HTML — markup tili.`);
+// 1 variables & types
+G(1,1,`What is the output?`,`print(type(3.0))`,[`<class 'float'>`,`<class 'int'>`,`<class 'str'>`,`<class 'double'>`],`Nuqtali son — float.`,`3.0 da kasr nuqtasi bor → float. Python'da double turi yo'q.`);
+G(1,1,`Which is NOT a valid variable name?`,``,[`2name`,`name2`,`_name`,`my_name`],`O'zgaruvchi nomi raqam bilan boshlanmaydi.`,`Qoidalar: harf yoki _ bilan boshlanadi, keyin harf/raqam/_; bo'sh joy va maxsus belgilar mumkin emas; kalit so'zlar (if, for) mumkin emas.`);
+G(1,2,`What is the output?`,`a = "5"\nb = 3\nprint(a * b)`,[`555`,`15`,`8`,`TypeError`],`Satr × son = satrni takrorlash.`,`1) "5" — satr, 3 — butun son.<br>2) str * int → satr shuncha marta takrorlanadi: "555".<br><b>Tuzoq:</b> 15 — agar a = int("5") bo'lganda.`);
+G(1,2,`What is the output?`,`print(int("12") + int(3.9))`,[`15`,`16`,`15.9`,`123`],`int(3.9) yaxlitlamaydi, kasr qismini tashlaydi → 3.`,`1) int("12") = 12.<br>2) int(3.9) = 3 (kasr qismi kesiladi, yaxlitlanmaydi).<br>3) 12 + 3 = 15.<br><b>Tuzoq:</b> 16 — 3.9 ni 4 ga yaxlitlash.`);
+G(1,2,`What is the output?`,`print("2" + "3")`,[`23`,`5`,`"5"`,`TypeError`],`Satrlarni + qo'shsa ulanadi (konkatenatsiya).`,`Ikki satr + bilan ulanadi: "2" + "3" = "23". Son sifatida qo'shish uchun int() kerak.`);
+G(1,1,`Which type stores True or False?`,``,[`bool`,`int`,`str`,`bit`],`Mantiqiy tur — bool.`,`bool turida ikki qiymat: True va False (bosh harf bilan!).`);
+G(1,3,`What is the output?`,`print(bool(""), bool("0"), bool(0))`,[`False True False`,`False False False`,`True True False`,`False True True`],`Bo'sh satr False, "0" satri bo'sh emas → True.`,`1) bool("") → bo'sh satr → False.<br>2) bool("0") → satr bo'sh emas → True.<br>3) bool(0) → nol → False.<br><b>Tuzoq:</b> "0" satrini 0 son deb o'ylash.`);
+// 2 operators
+G(2,1,`What is the output?`,`print(7 // 2)`,[`3`,`3.5`,`4`,`1`],`// — butun bo'lish (qoldiqsiz).`,`// operatori bo'linmaning butun qismini beradi: 7 // 2 = 3. Oddiy / esa 3.5 beradi.`);
+G(2,1,`What is the output?`,`print(7 % 3)`,[`1`,`2`,`2.33`,`0`],`% — qoldiq.`,`7 = 3·2 + 1, qoldiq 1.`);
+G(2,1,`What is the output?`,`print(2 ** 3)`,[`8`,`6`,`9`,`5`],`** — darajaga ko'tarish.`,`2 ** 3 = 2·2·2 = 8. ^ belgisi Python'da daraja emas (XOR).`);
+G(2,2,`What is the output?`,`print(2 + 3 * 4 ** 2)`,[`50`,`400`,`80`,`196`],`Tartib: ** → * → +.`,`1) Avval daraja: 4 ** 2 = 16.<br>2) Keyin ko'paytirish: 3 * 16 = 48.<br>3) Oxirida qo'shish: 2 + 48 = 50.`);
+G(2,2,`What is the output?`,`print(10 / 4)`,[`2.5`,`2`,`2.0`,`3`],`/ har doim float qaytaradi.`,`Python 3 da / oddiy bo'lish, natija float: 10 / 4 = 2.5.`);
+G(2,2,`What is the output?`,`x = 5\nx += 3\nx *= 2\nprint(x)`,[`16`,`13`,`11`,`10`],`x += 3 → 8, x *= 2 → 16.`,`1) x = 5.<br>2) x += 3 → x = 8.<br>3) x *= 2 → x = 16.`);
+G(2,2,`What is the output?`,`print(5 > 3 and 2 > 4)`,[`False`,`True`,`None`,`Error`],`and — ikkalasi ham True bo'lishi kerak.`,`5 > 3 → True, 2 > 4 → False. True and False = False.`);
+G(2,3,`What is the output?`,`print(-7 // 2)`,[`-4`,`-3`,`-3.5`,`3`],`// pastga (kichik tomonga) yaxlitlaydi.`,`1) -7 / 2 = -3.5.<br>2) // — floor (pastga) yaxlitlash: -3.5 → -4.<br><b>Tuzoq:</b> -3 — nolga qarab kesish (bu C tilida shunday).`);
+G(2,2,`What is the output?`,`print(not True or False)`,[`False`,`True`,`None`,`Error`],`not avval bajariladi.`,`1) not True = False.<br>2) False or False = False.`);
+// 3 conditionals
+G(3,1,`What is the output?`,`x = 10\nif x > 5:\n    print("A")\nelse:\n    print("B")`,[`A`,`B`,`A B`,`nothing`],`10 > 5 — True → if bloki.`,`Shart rost bo'lgani uchun faqat if bloki bajariladi: A.`);
+G(3,2,`What is the output?`,`x = 7\nif x > 10:\n    print("big")\nelif x > 5:\n    print("medium")\nelse:\n    print("small")`,[`medium`,`big`,`small`,`medium small`],`elif — birinchi rost shart bajariladi.`,`1) 7 > 10 — False.<br>2) 7 > 5 — True → "medium" va qolganlar tekshirilmaydi.`);
+G(3,2,`What is the output?`,`x = 3\nif x > 1:\n    print("a")\nif x > 2:\n    print("b")`,[`a then b (two lines)`,`a`,`b`,`nothing`],`Ikkita alohida if — ikkalasi ham tekshiriladi.`,`Bu elif emas, ikkita mustaqil if. Ikkala shart ham rost → "a" va "b" chiqadi.<br><b>Tuzoq:</b> elif bo'lganda faqat "a" chiqardi.`);
+G(3,1,`Which operator checks equality?`,``,[`==`,`=`,`===`,`!=`],`= — qiymat berish, == — tenglikni tekshirish.`,`= o'zlashtirish, == taqqoslash, != teng emas. === Python'da yo'q (JavaScript'da).`);
+G(3,3,`What is the output?`,`x = 0\nprint("yes" if x else "no")`,[`no`,`yes`,`0`,`Error`],`0 — False deb hisoblanadi.`,`Ternar ifoda: A if shart else B. x = 0 → False → "no".`);
+G(3,2,`What is the output?`,`n = 15\nif n % 3 == 0 and n % 5 == 0:\n    print("FizzBuzz")\nelif n % 3 == 0:\n    print("Fizz")\nelse:\n    print(n)`,[`FizzBuzz`,`Fizz`,`15`,`Buzz`],`15 ham 3 ga, ham 5 ga bo'linadi.`,`15 % 3 = 0 va 15 % 5 = 0 → birinchi shart rost → "FizzBuzz".`);
+// 4 loops
+G(4,1,`What does range(5) produce?`,``,[`0, 1, 2, 3, 4`,`1, 2, 3, 4, 5`,`0, 1, 2, 3, 4, 5`,`5`],`range(n) — 0 dan n-1 gacha.`,`range(5) — 0 dan boshlanadi, 5 ga kirmaydi: 0,1,2,3,4 (5 ta son).`);
+G(4,2,`What is the output?`,`s = 0\nfor i in range(1, 5):\n    s += i\nprint(s)`,[`10`,`15`,`4`,`5`],`range(1,5) = 1,2,3,4.`,`1) i = 1,2,3,4 (5 kirmaydi).<br>2) s = 1+2+3+4 = 10.<br><b>Tuzoq:</b> 15 — 5 ni ham qo'shish.`);
+G(4,2,`What is the output?`,`for i in range(0, 10, 3):\n    print(i, end=" ")`,[`0 3 6 9`,`0 3 6`,`3 6 9`,`0 3 6 9 12`],`range(start, stop, step).`,`0 dan boshlab 3 qadam bilan, 10 dan kichik: 0 3 6 9.`);
+G(4,2,`How many times does the loop body run?`,`i = 0\nwhile i < 5:\n    i += 2`,[`3`,`2`,`5`,`infinite`],`i: 0 → 2 → 4 → 6.`,`1) i=0 (<5) → 2. 2) i=2 → 4. 3) i=4 → 6. 4) i=6 — shart False, to'xtaydi. Jami 3 marta.`);
+G(4,2,`What is the output?`,`for i in range(5):\n    if i == 3:\n        break\n    print(i, end=" ")`,[`0 1 2`,`0 1 2 3`,`0 1 2 4`,`3`],`break — siklni butunlay to'xtatadi.`,`i = 3 bo'lganda break → sikl tugaydi. Oldin 0 1 2 chiqqan.`);
+G(4,2,`What is the output?`,`for i in range(5):\n    if i == 3:\n        continue\n    print(i, end=" ")`,[`0 1 2 4`,`0 1 2`,`0 1 2 3 4`,`3`],`continue — faqat shu qadamni o'tkazib yuboradi.`,`continue joriy iteratsiyaning qolgan qismini o'tkazadi, sikl davom etadi: 3 chiqmaydi.<br><b>Tuzoq:</b> break bilan adashtirish.`);
+G(4,3,`What is the output?`,`for i in range(3):\n    for j in range(2):\n        print("*", end="")\nprint()`,[`******`,`***`,`**`,`*****`],`Ichki sikl 2 marta × tashqi 3 marta = 6.`,`Ichma-ich sikl: 3 · 2 = 6 ta yulduzcha, bir qatorda (end="").`);
+G(4,1,`Python has no built-in ___ loop.`,``,[`do-while`,`for`,`while`,`nested`],`Python'da do-while yo'q.`,`Python'da faqat for va while bor. do-while ni while True: ... break bilan yasash mumkin.`);
+G(4,3,`What is the output?`,`n = 1234\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s)`,[`10`,`1234`,`4`,`24`],`Raqamlar yig'indisi: 1+2+3+4.`,`1) n % 10 — oxirgi raqam, n //= 10 — oxirgi raqamni olib tashlash.<br>2) 4+3+2+1 = 10.`);
+// 5 functions
+G(5,1,`Which keyword defines a function?`,``,[`def`,`function`,`func`,`define`],`Funksiya def bilan e'lon qilinadi.`,`Sintaksis: def nom(parametrlar): va ichida chekinish bilan tana.`);
+G(5,2,`What is the output?`,`def f(x):\n    return x * 2\nprint(f(4) + f(1))`,[`10`,`8`,`9`,`6`],`f(4)=8, f(1)=2.`,`f(4) = 8, f(1) = 2, yig'indi 10.`);
+G(5,2,`What is the output?`,`def f(x):\n    print(x * 2)\nr = f(3)\nprint(r)`,[`6 then None`,`6 then 6`,`6`,`None`],`return yo'q → funksiya None qaytaradi.`,`1) f(3) ichida print → 6 chiqadi.<br>2) return yo'q, shuning uchun r = None → None chiqadi.<br><b>Tuzoq:</b> print va return bir xil deb o'ylash.`);
+G(5,2,`What is the output?`,`def greet(name="World"):\n    return "Hello " + name\nprint(greet())`,[`Hello World`,`Hello`,`Hello name`,`Error`],`Standart (default) parametr.`,`Argument berilmasa standart qiymat ishlatiladi: name = "World".`);
+G(5,3,`What is the output?`,`x = 10\ndef f():\n    x = 5\n    return x\nf()\nprint(x)`,[`10`,`5`,`None`,`Error`],`Funksiya ichidagi x — lokal.`,`Funksiya ichidagi x = 5 faqat funksiyada mavjud (lokal o'zgaruvchi). Global x = 10 o'zgarmaydi.`);
+G(5,3,`What is the output?`,`def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)\nprint(fact(4))`,[`24`,`10`,`4`,`120`],`Rekursiya: 4·3·2·1.`,`fact(4) = 4·fact(3) = 4·3·fact(2) = 4·3·2·fact(1) = 4·3·2·1·fact(0) = 24.`);
+G(5,2,`What is the output?`,`f = lambda a, b: a - b\nprint(f(10, 3))`,[`7`,`13`,`-7`,`30`],`lambda — qisqa funksiya.`,`lambda a, b: a - b — ikki argumentli anonim funksiya. 10 - 3 = 7.`);
+G(5,2,`What is the output?`,`def f(a, b):\n    return a, b\nx = f(1, 2)\nprint(type(x))`,[`<class 'tuple'>`,`<class 'list'>`,`<class 'int'>`,`<class 'dict'>`],`Bir nechta qiymat qaytarilsa — kortej (tuple).`,`return a, b aslida (a, b) kortejini qaytaradi.`);
+// 6 lists & tuples
+G(6,1,`What is the output?`,`a = [10, 20, 30, 40]\nprint(a[1])`,[`20`,`10`,`30`,`IndexError`],`Indeks 0 dan boshlanadi.`,`a[0]=10, a[1]=20.`);
+G(6,1,`What is the output?`,`a = [10, 20, 30, 40]\nprint(a[-1])`,[`40`,`10`,`30`,`IndexError`],`Manfiy indeks — oxiridan.`,`a[-1] — oxirgi element: 40. a[-2] = 30.`);
+G(6,2,`What is the output?`,`a = [1, 2, 3, 4, 5]\nprint(a[1:4])`,[`[2, 3, 4]`,`[1, 2, 3, 4]`,`[2, 3, 4, 5]`,`[1, 2, 3]`],`Kesim [start:stop] — stop kirmaydi.`,`a[1:4] → indekslar 1, 2, 3: [2, 3, 4].`);
+G(6,2,`What is the output?`,`a = [1, 2, 3]\na.append([4, 5])\nprint(len(a))`,[`4`,`5`,`3`,`2`],`append bitta element qo'shadi (ro'yxat bo'lsa ham).`,`append([4, 5]) ro'yxatni bitta element sifatida qo'shadi: [1, 2, 3, [4, 5]] → uzunlik 4.<br><b>Tuzoq:</b> extend([4,5]) bo'lganda 5 bo'lardi.`);
+G(6,2,`What is the output?`,`a = [3, 1, 2]\nb = a\nb.append(4)\nprint(a)`,[`[3, 1, 2, 4]`,`[3, 1, 2]`,`[1, 2, 3, 4]`,`Error`],`b = a nusxa emas, o'sha ro'yxatga havola.`,`b = a — ikkalasi bitta ro'yxatni ko'rsatadi. b o'zgarsa a ham o'zgaradi. Nusxa: b = a.copy().`);
+G(6,2,`Which statement about tuples is true?`,``,[`Tuples are immutable`,`Tuples use square brackets [ ]`,`Tuples cannot store different types`,`Tuples can be appended to`],`Kortej o'zgarmas (immutable).`,`tuple ( ) bilan yoziladi va yaratilgandan keyin o'zgartirib bo'lmaydi. list [ ] — o'zgaruvchan.`);
+G(6,3,`What is the output?`,`print([x * x for x in range(4)])`,[`[0, 1, 4, 9]`,`[1, 4, 9, 16]`,`[0, 1, 2, 3]`,`[0, 2, 4, 6]`],`List comprehension: 0..3 kvadratlari.`,`range(4) = 0,1,2,3 → kvadratlari [0, 1, 4, 9].`);
+G(6,2,`What is the output?`,`a = [5, 2, 8]\na.sort()\nprint(a)`,[`[2, 5, 8]`,`[8, 5, 2]`,`[5, 2, 8]`,`None`],`sort() o'sish tartibida saralaydi.`,`a.sort() ro'yxatni joyida saralaydi (o'sish tartibi). Teskari: a.sort(reverse=True).`);
+G(6,3,`What happens?`,`t = (1, 2, 3)\nt[0] = 10`,[`TypeError`,`t becomes (10, 2, 3)`,`IndexError`,`Nothing`],`Kortejni o'zgartirib bo'lmaydi.`,`tuple immutable — elementga qiymat berish TypeError beradi.`);
+G(6,1,`What is the output?`,`print(len([1, [2, 3], 4]))`,[`3`,`4`,`2`,`5`],`Ichki ro'yxat bitta element.`,`Elementlar: 1, [2, 3], 4 — jami 3 ta.`);
+// 7 dict & set
+G(7,1,`What is the output?`,`d = {"a": 1, "b": 2}\nprint(d["b"])`,[`2`,`1`,`b`,`KeyError`],`Lug'atdan kalit bo'yicha olish.`,`d["b"] — "b" kalitining qiymati: 2.`);
+G(7,2,`What is the output?`,`d = {"a": 1}\nd["a"] = 5\nd["c"] = 3\nprint(len(d))`,[`2`,`3`,`1`,`Error`],`Mavjud kalit yangilanadi, yangisi qo'shiladi.`,`"a" qiymati 5 ga yangilandi (yangi kalit emas), "c" qo'shildi → 2 ta kalit.`);
+G(7,2,`What is the output?`,`s = {1, 2, 2, 3, 3, 3}\nprint(len(s))`,[`3`,`6`,`1`,`4`],`To'plamda takror bo'lmaydi.`,`set faqat noyob elementlarni saqlaydi: {1, 2, 3} → 3.`);
+G(7,2,`What is the output?`,`d = {"x": 1}\nprint(d.get("y", 0))`,[`0`,`None`,`KeyError`,`1`],`get(kalit, standart) — kalit yo'q bo'lsa standart qaytadi.`,`"y" kaliti yo'q → standart qiymat 0. d["y"] esa KeyError berardi.`);
+G(7,3,`What is the output?`,`a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b)`,[`{2, 3}`,`{1, 2, 3, 4}`,`{1, 4}`,`{1}`],`& — kesishma.`,`& — ikkala to'plamda bor elementlar: {2, 3}. | — birlashma, - — ayirma.`);
+G(7,2,`Which can NOT be a dictionary key?`,``,[`a list`,`a string`,`an integer`,`a tuple`],`Kalit o'zgarmas (hashable) bo'lishi kerak.`,`Kalit sifatida o'zgarmas turlar: str, int, tuple. list o'zgaruvchan → kalit bo'la olmaydi (TypeError).`);
+G(7,3,`What is the output?`,`d = {"a": 1, "b": 2}\nfor k, v in d.items():\n    print(k, v, end="; ")`,[`a 1; b 2; `,`a; b; `,`1; 2; `,`(a, 1); (b, 2); `],`items() — (kalit, qiymat) juftliklari.`,`d.items() har qadamda (kalit, qiymat) beradi, k va v ga ajratiladi.`);
+G(7,2,`What is the output?`,`print("b" in {"a": 1, "b": 2})`,[`True`,`False`,`2`,`Error`],`in lug'atda KALITni tekshiradi.`,`"b" — kalitlardan biri → True. Qiymatlarni tekshirish uchun: 2 in d.values().`);
+// 8 number systems
+G(8,1,`Convert binary 1011 to decimal.`,``,[`11`,`13`,`9`,`1011`],`8+0+2+1.`,`1) Pozitsiya vaznlari: 8, 4, 2, 1.<br>2) 1·8 + 0·4 + 1·2 + 1·1 = 11.`);
+G(8,2,`Convert decimal 25 to binary.`,``,[`11001`,`10011`,`11010`,`10101`],`25 = 16+8+1.`,`1) 2 ga ketma-ket bo'lamiz: 25→12 (q 1), 12→6 (0), 6→3 (0), 3→1 (1), 1→0 (1).<br>2) Qoldiqlarni pastdan yuqoriga o'qiymiz: 11001.<br>Tekshiruv: 16+8+1 = 25 ✓.`);
+G(8,2,`Convert hexadecimal 2F to decimal.`,``,[`47`,`32`,`215`,`45`],`2·16 + 15.`,`F = 15. 2F = 2·16 + 15 = 47.`);
+G(8,2,`What is the output?`,`print(bin(10))`,[`0b1010`,`1010`,`0b1100`,`0x10`],`bin() 0b prefiksi bilan qaytaradi.`,`10 = 8+2 → 1010; bin() natijaga '0b' qo'shadi: '0b1010'.`);
+G(8,2,`What is the output?`,`print(int("101", 2))`,[`5`,`101`,`3`,`7`],`int(satr, asos).`,`int("101", 2) — ikkilik sanoq sistemasidagi 101 → 4+0+1 = 5.`);
+G(8,3,`Convert octal 17 to decimal.`,``,[`15`,`17`,`8`,`23`],`1·8 + 7.`,`Sakkizlik: 17₈ = 1·8 + 7 = 15.`);
+G(8,1,`How many bits are in one byte?`,``,[`8`,`4`,`16`,`2`],`1 bayt = 8 bit.`,`1 bayt = 8 bit; 1 bit — 0 yoki 1.`);
+// 9 trees & graphs
+G(9,1,`In a tree, the node with no parent is called the ___.`,``,[`root`,`leaf`,`edge`,`branch`],`Ota-onasiz tugun — ildiz (root).`,`root — eng yuqori tugun, ota-onasi yo'q. leaf — bolalari yo'q tugun.`);
+G(9,1,`A node with no children is called a ___.`,``,[`leaf`,`root`,`parent`,`vertex list`],`Bolasiz tugun — barg (leaf).`,`leaf (barg) — daraxtning oxirgi tugunlari.`);
+G(9,2,`In a binary tree, each node has at most ___ children.`,``,[`2`,`1`,`3`,`unlimited`],`Binary = ikkilik → ko'pi bilan 2.`,`Ikkilik daraxtda har tugunning chap va o'ng bolasi bo'lishi mumkin (0, 1 yoki 2 ta).`);
+G(9,2,`Which traversal visits nodes in the order Left → Root → Right?`,``,[`In-order`,`Pre-order`,`Post-order`,`Level-order`],`In-order: Chap, Ildiz, O'ng.`,`Pre-order: Root-L-R; In-order: L-Root-R; Post-order: L-R-Root. Binary search tree'da in-order saralangan tartibni beradi.`);
+G(9,3,`A binary expression tree has root "*", left child "+" (with children 2 and 3), right child 4. What is its value?`,``,[`20`,`14`,`24`,`9`],`(2 + 3) * 4.`,`1) Chap qism: 2 + 3 = 5.<br>2) Ildiz: 5 * 4 = 20.<br><b>Tuzoq:</b> 14 — 2 + 3*4 (daraxt tartibini e'tiborsiz qoldirish).`);
+G(9,3,`What is the post-order traversal of the expression tree for (2 + 3) * 4?`,``,[`2 3 + 4 *`,`* + 2 3 4`,`2 + 3 * 4`,`4 * 3 + 2`],`Post-order: chap, o'ng, ildiz (teskari polyak yozuvi).`,`Post-order: chap qism (2 3 +), o'ng (4), ildiz (*): "2 3 + 4 *".`);
+G(9,2,`A graph consists of ___.`,``,[`vertices and edges`,`only nodes`,`rows and columns`,`keys and values`],`Graf = uchlar (vertices) + qirralar (edges).`,`G = (V, E): V — uchlar, E — ularni bog'lovchi qirralar.`);
+G(9,2,`Which data structure is commonly used to represent a graph?`,``,[`adjacency list or adjacency matrix`,`a single integer`,`a string`,`a tuple of two numbers`],`Qo'shnilik ro'yxati yoki qo'shnilik matritsasi.`,`Adjacency matrix: n×n jadval, A[i][j]=1 agar qirra bo'lsa. Adjacency list: har uch uchun qo'shnilar ro'yxati (Python'da dict of lists).`);
+G(9,3,`An undirected graph has 4 vertices and every pair is connected. How many edges does it have?`,``,[`6`,`4`,`8`,`12`],`n(n-1)/2.`,`To'liq graf: n(n-1)/2 = 4·3/2 = 6.`);
+GQ.forEach((x,i)=>x.n=i+1);
+
+// Philosophy — built from the LMS syllabus (15 lecture topics). o[0] = correct.
+const FT=["Falsafaning mohiyati","Sharq falsafasi","G'arb falsafasi va fan","Borliq falsafasi (ontologiya)","Taraqqiyot falsafasi (dialektika)","Bilish falsafasi (gnoseologiya)","Mantiq","Jamiyat falsafasi","Tarix, sivilizatsiya va madaniyat","Inson falsafasi (antropologiya)","Qadriyatlar falsafasi (aksiologiya)","Etika","Estetika","Global jarayonlar va barqaror rivojlanish","Korrupsiya: mohiyati va unga qarshi kurash"];
+const FQ=[];
+function P(t,d,q,o,h,s){FQ.push({t,d,q,o,h,s})}
+// 0
+P(0,1,`The word "philosophy" comes from Greek and literally means:`,[`love of wisdom`,`science of nature`,`study of God`,`art of speech`],`phileo (sevmoq) + sophia (donolik).`,`1) Yunoncha "phileo" — sevaman, "sophia" — donolik.<br>2) Falsafa — "donolikka muhabbat".<br>Atamani birinchi bo'lib Pifagor ishlatgan deyiladi.`);
+P(0,1,`Who is traditionally credited with first using the term "philosopher"?`,[`Pythagoras`,`Aristotle`,`Kant`,`Hegel`],`An'anaga ko'ra — Pifagor.`,`Rivoyatga ko'ra Pifagor o'zini "dono" emas, "donolikni sevuvchi" (philosophos) deb atagan.`);
+P(0,2,`Which is NOT a classical branch of philosophy?`,[`astronomy`,`ontology`,`epistemology`,`ethics`],`Astronomiya — tabiiy fan.`,`Falsafa bo'limlari: ontologiya (borliq), gnoseologiya/epistemologiya (bilish), mantiq, etika, estetika, aksiologiya (qadriyatlar), ijtimoiy falsafa.`);
+P(0,2,`The "fundamental question of philosophy" concerns the relationship between:`,[`matter and consciousness`,`state and law`,`supply and demand`,`man and technology`],`Materiya va ong munosabati.`,`Falsafaning asosiy masalasi: nima birlamchi — materiya yoki ong? Javobga ko'ra materializm va idealizm yo'nalishlari ajraladi.`);
+P(0,2,`The view that MATTER is primary and consciousness is secondary is called:`,[`materialism`,`idealism`,`dualism`,`agnosticism`],`Materiya birlamchi → materializm.`,`Materializm — materiya birlamchi. Idealizm — ong/g'oya birlamchi. Dualizm — ikkalasi teng mustaqil (Dekart). Agnostitsizm — dunyoni to'liq bilib bo'lmaydi.`);
+P(0,1,`Philosophy as a WORLDVIEW (dunyoqarash) mainly answers questions about:`,[`the world, man and man's place in the world`,`only physical laws`,`only economic growth`,`grammar rules`],`Dunyoqarash: dunyo va undagi inson o'rni.`,`Dunyoqarash — insonning dunyo, o'zi va dunyodagi o'rni haqidagi qarashlar tizimi. Turlari: mifologik, diniy, falsafiy, ilmiy.`);
+// 1
+P(1,1,`The "Avesta" is the sacred book of which religion?`,[`Zoroastrianism`,`Buddhism`,`Confucianism`,`Hinduism`],`Avesto — zardushtiylik.`,`Avesto — zardushtiylikning muqaddas kitobi, Markaziy Osiyo (shu jumladan Xorazm) bilan bog'liq. Unda yaxshilik va yomonlik kurashi g'oyasi bor.`);
+P(1,2,`Which ancient Indian texts are the oldest sources of Indian philosophy?`,[`the Vedas`,`the Analects`,`the Avesta`,`the Republic`],`Vedalar — qadimgi Hind manbalari.`,`Vedalar (va Upanishadlar) — Hind falsafasining eng qadimgi manbalari. Analects — Konfutsiy, Republic — Platon.`);
+P(1,2,`Confucius is a philosopher from:`,[`China`,`India`,`Greece`,`Persia`],`Konfutsiy — Xitoy.`,`Konfutsiy (Kong Fuzi) — Qadimgi Xitoy faylasufi; asosiy g'oyalari: axloq, oila, davlat tartibi, "jen" (insonparvarlik).`);
+P(1,2,`Al-Farabi, known as the "Second Teacher", wrote about:`,[`the virtuous city`,`the theory of relativity`,`the invisible hand of the market`,`the categorical imperative`],`Forobiy — "Fozil odamlar shahri".`,`Abu Nasr Forobiy — "Ikkinchi muallim" (birinchisi Aristotel). Asari "Fozil odamlar shahri" — ideal jamiyat haqida.`);
+P(1,2,`Which medieval scholar from Central Asia wrote "The Canon of Medicine"?`,[`Ibn Sina (Avicenna)`,`Al-Khwarizmi`,`Al-Biruni`,`Ulugh Beg`],`"Tib qonunlari" — Ibn Sino.`,`Ibn Sino — "Tib qonunlari" va "Kitob ash-Shifo" mualliflari; faylasuf va tabib. Xorazmiy — algebra, Beruniy — tabiiy fanlar, Ulug'bek — astronomiya.`);
+P(1,3,`The influence of medieval Eastern philosophy on the Western Renaissance came mainly through:`,[`translations of Arabic works of Ibn Sina, Ibn Rushd and others into Latin`,`the printing of the Vedas in Europe`,`Chinese military campaigns`,`the Avesta being taught in Rome`],`Arab tilidagi asarlar lotinchaga tarjima qilingan.`,`O'rta asr Sharq olimlarining (Ibn Sino, Forobiy, Ibn Rushd) asarlari lotin tiliga tarjima qilinib, Yevropa universitetlarida o'qitildi va Uyg'onish davriga ta'sir ko'rsatdi.`);
+// 2
+P(2,1,`Who said "I think, therefore I am" (Cogito, ergo sum)?`,[`René Descartes`,`Francis Bacon`,`Immanuel Kant`,`Socrates`],`Dekart — ratsionalizm.`,`Rene Dekart — yangi davr ratsionalizmi asoschisi. Shubha qilish orqali aniq bilimga kelish metodi.`);
+P(2,2,`Francis Bacon is considered the founder of:`,[`empiricism and the inductive method`,`existentialism`,`dialectical idealism`,`stoicism`],`Bekon — empirizm, induksiya.`,`Frensis Bekon: bilim tajribadan keladi (empirizm), xususiydan umumiyga — induksiya. "Bilim — kuch" (Scientia potentia est).`);
+P(2,2,`"Knowledge is power" (Scientia potentia est) is associated with:`,[`Francis Bacon`,`Plato`,`Nietzsche`,`Marx`],`Bekon iborasi.`,`Bu ibora Frensis Bekon nomi bilan bog'lanadi: bilim inson tabiat ustidan hukmronligining vositasi.`);
+P(2,2,`Plato's theory says that true reality consists of:`,[`ideas (forms)`,`atoms`,`sensations`,`money and goods`],`Platon — g'oyalar olami.`,`Platon idealizmi: haqiqiy borliq — abadiy g'oyalar (formalar) olami; sezgi dunyosi esa ularning soyasi ("g'or" allegoriyasi).`);
+P(2,2,`Which ancient philosopher taught that everything consists of indivisible atoms?`,[`Democritus`,`Plato`,`Socrates`,`Thales`],`Demokrit — atomizm.`,`Demokrit (va Levkipp): olam bo'shliq va bo'linmas atomlardan iborat — qadimgi materializm.`);
+P(2,3,`Immanuel Kant's "categorical imperative" belongs to the field of:`,[`ethics`,`aesthetics`,`logic of syllogisms`,`ontology of atoms`],`Kant — axloqiy qonun.`,`Kategorik imperativ: "Shunday harakat qilki, xatti-harakating qoidasi umumiy qonun bo'la olsin" — axloq (etika) tamoyili.`);
+P(2,2,`Positivism (Auguste Comte) claims that real knowledge comes from:`,[`scientific, empirical facts`,`religious revelation only`,`pure imagination`,`myths`],`Pozitivizm — ilmiy, tajribaviy faktlar.`,`Ogyust Kont: haqiqiy (pozitiv) bilim faqat fan va kuzatish orqali olinadi; metafizikani rad etadi.`);
+// 3
+P(3,1,`Ontology is the philosophical study of:`,[`being (existence)`,`knowledge`,`beauty`,`correct reasoning`],`Ontologiya — borliq haqidagi ta'limot.`,`Ontologiya (ontos — mavjud, logos — ta'limot) — borliq, mavjudlik haqidagi ta'limot. Bilish — gnoseologiya, go'zallik — estetika, to'g'ri fikrlash — mantiq.`);
+P(3,2,`In philosophy, MATTER is defined as:`,[`objective reality that exists independently of consciousness`,`only what we can touch`,`a product of the mind`,`a religious concept`],`Materiya — ongdan mustaqil obyektiv reallik.`,`Falsafiy ta'rif: materiya — ongimizdan tashqarida va unga bog'liq bo'lmagan holda mavjud obyektiv reallik.`);
+P(3,2,`Space and time in philosophy are considered:`,[`forms of the existence of matter`,`illusions only`,`properties of numbers`,`types of consciousness`],`Makon va zamon — materiya mavjudligi shakllari.`,`Makon — materiyaning ko'lami, joylashuvi; zamon — davomiyligi, ketma-ketligi. Ular materiyadan ajralmas.`);
+P(3,2,`The noosphere (V. Vernadsky) is the sphere of:`,[`human reason influencing the biosphere`,`the Earth's atmosphere only`,`ocean life`,`outer space`],`Noosfera — aql sferasi.`,`Noosfera (yunon. noos — aql) — inson aqli va faoliyati biosferani o'zgartiruvchi asosiy kuchga aylangan bosqich (Vernadskiy).`);
+P(3,3,`Which statement best describes the difference between physical and philosophical ontology?`,[`physics studies specific forms of matter, philosophy studies being in general`,`they are exactly the same`,`physics studies values, philosophy studies atoms`,`philosophy rejects matter completely`],`Fizika — aniq shakllar, falsafa — umuman borliq.`,`Fizik ontologiya materiyaning konkret shakllari va qonunlarini o'rganadi; falsafiy ontologiya esa borliqning eng umumiy tamoyillari, mohiyati haqida.`);
+// 4
+P(4,1,`Dialectics is the philosophical doctrine of:`,[`development and universal connection`,`unchanging being`,`only beauty`,`the market economy`],`Dialektika — taraqqiyot va aloqadorlik haqida.`,`Dialektika — olamdagi hamma narsa o'zaro bog'liq va doimiy rivojlanishda ekanligi haqidagi ta'limot. Uning aksi — metafizika (o'zgarmas deb qarash).`);
+P(4,2,`Which is one of the three main laws of dialectics?`,[`transition of quantitative changes into qualitative ones`,`the law of supply and demand`,`Newton's third law`,`the law of diminishing returns`],`Miqdor → sifat o'zgarishi qonuni.`,`Dialektikaning 3 qonuni: 1) miqdor o'zgarishlarining sifatga o'tishi; 2) qarama-qarshiliklar birligi va kurashi; 3) inkorni inkor.`);
+P(4,2,`Water turning into steam at 100°C illustrates the law of:`,[`quantitative changes turning into qualitative changes`,`negation of negation`,`unity of opposites`,`causality only`],`Harorat (miqdor) ortib, holat (sifat) o'zgaradi.`,`Harorat asta oshadi (miqdor), ma'lum nuqtada (100°C — "me'yor chegarasi") suv bug'ga aylanadi (yangi sifat).`);
+P(4,2,`Which philosopher developed idealist dialectics (thesis–antithesis–synthesis scheme)?`,[`G. W. F. Hegel`,`J. Locke`,`T. Hobbes`,`D. Hume`],`Gegel — idealistik dialektika.`,`Gegel dialektikani tizimli ishlab chiqdi (ko'pincha tezis–antitezis–sintez sxemasi bilan tushuntiriladi). Marks uni materialistik ko'rinishga o'tkazgan.`);
+P(4,3,`The source of development, according to dialectics, is:`,[`the struggle and unity of opposites`,`external chance only`,`the will of a ruler`,`repetition without change`],`Rivojlanish manbai — qarama-qarshiliklar kurashi.`,`Qarama-qarshiliklar birligi va kurashi qonuni — rivojlanishning ichki manbasini ko'rsatadi.`);
+// 5
+P(5,1,`Epistemology (gnoseology) studies:`,[`knowledge and cognition`,`being`,`society`,`beauty`],`Gnoseologiya — bilish nazariyasi.`,`Gnoseologiya/epistemologiya — bilishning mohiyati, manbalari, chegaralari va haqiqat mezonlari haqidagi ta'limot.`);
+P(5,2,`The two main stages (levels) of cognition are:`,[`sensory and rational`,`religious and mythical`,`economic and political`,`natural and artificial`],`Hissiy va aqliy bilish.`,`Hissiy bilish: sezgi, idrok, tasavvur. Aqliy (ratsional) bilish: tushuncha, hukm, xulosa.`);
+P(5,2,`The view that the world cannot be fully known is called:`,[`agnosticism`,`rationalism`,`empiricism`,`materialism`],`Agnostitsizm — bilib bo'lmaslik.`,`Agnostitsizm (Yum, Kant) — dunyoning mohiyatini to'liq bilish mumkin emas degan qarash.`);
+P(5,2,`In classical theory, the criterion of truth is most often considered to be:`,[`practice`,`authority`,`majority opinion`,`emotion`],`Haqiqat mezoni — amaliyot.`,`Klassik (materialistik) qarash: bilimning haqiqiyligi amaliyotda tekshiriladi.`);
+P(5,3,`Rationalism holds that the main source of reliable knowledge is:`,[`reason`,`sense experience`,`tradition`,`intuition of animals`],`Ratsionalizm — aql.`,`Ratsionalizm (Dekart, Spinoza, Leybnits) — ishonchli bilim manbai aql. Empirizm (Bekon, Lokk) — tajriba.`);
+// 6
+P(6,1,`Logic is the science of:`,[`the laws and forms of correct thinking`,`the structure of the atom`,`moral values`,`historical events`],`Mantiq — to'g'ri fikrlash qonunlari.`,`Mantiq — to'g'ri tafakkur shakllari (tushuncha, hukm, xulosa) va qonunlari haqidagi fan. Asoschisi — Aristotel.`);
+P(6,2,`Who is considered the founder of formal logic?`,[`Aristotle`,`Socrates`,`Kant`,`Descartes`],`Aristotel — formal mantiq asoschisi.`,`Aristotel "Organon" asarida sillogizm va mantiq qonunlarini tizimlashtirgan.`);
+P(6,2,`"A statement cannot be both true and false at the same time and in the same respect." This is the law of:`,[`non-contradiction`,`identity`,`excluded middle`,`sufficient reason`],`Ziddiyatsizlik qonuni.`,`Formal mantiq qonunlari: ayniyat (A = A), ziddiyatsizlik (A va not-A birga rost emas), uchinchisi istisno (A yoki not-A), yetarli asos.`);
+P(6,2,`"All men are mortal. Socrates is a man. Therefore Socrates is mortal." This is an example of:`,[`deduction (syllogism)`,`induction`,`analogy`,`hypothesis`],`Umumiydan xususiyga — deduksiya.`,`Deduksiya — umumiy qoidadan xususiy xulosa. Bu klassik sillogizm: katta asos, kichik asos, xulosa.`);
+P(6,3,`Drawing a general conclusion from many particular observations is called:`,[`induction`,`deduction`,`definition`,`division`],`Xususiydan umumiyga — induksiya.`,`Induksiya: "Ko'rgan barcha oqqushlar oq → barcha oqqushlar oq". Xulosa ehtimoliy bo'lishi mumkin.`);
+// 7
+P(7,1,`Social philosophy studies:`,[`society as a whole system`,`only the human body`,`chemical reactions`,`only nature`],`Ijtimoiy falsafa — jamiyat.`,`Jamiyat falsafasi jamiyatning tuzilishi, rivojlanish qonuniyatlari, sohalari (iqtisodiy, siyosiy, ijtimoiy, ma'naviy) haqida.`);
+P(7,2,`Which are the main spheres of social life?`,[`economic, political, social, spiritual`,`physical, chemical, biological`,`north, south, east, west`,`past, present, future`],`Jamiyatning 4 sohasi.`,`Jamiyat hayoti sohalari: iqtisodiy (moddiy ishlab chiqarish), siyosiy (hokimiyat), ijtimoiy (guruhlar, munosabatlar), ma'naviy (fan, din, san'at, axloq).`);
+P(7,2,`Civil society is:`,[`the sphere of voluntary, self-organized citizens' associations independent of the state`,`the army`,`the government only`,`a religious order`],`Fuqarolik jamiyati — davlatdan mustaqil tashkilotlar.`,`Fuqarolik jamiyati — fuqarolarning ixtiyoriy birlashmalari (NNT, uyushmalar, ommaviy axborot vositalari), davlat bilan muloqot qiladi.`);
+P(7,3,`The information society is characterized by:`,[`information and knowledge being the main resource`,`agriculture being the main sector`,`the absence of technology`,`slave labour`],`Axborot jamiyati — bilim asosiy resurs.`,`Jamiyat bosqichlari: agrar → industrial → postindustrial/axborot. Axborot jamiyatida bilim va axborot asosiy resurs bo'ladi.`);
+// 8
+P(8,1,`Civilization, in philosophy of history, usually means:`,[`a stage of social development after barbarism, with cities, writing and the state`,`only modern technology`,`a type of religion`,`a sports competition`],`Sivilizatsiya — yovvoyilik va varvarlikdan keyingi bosqich.`,`Sivilizatsiya — shaharlar, yozuv, davlat paydo bo'lgan jamiyat rivojlanish bosqichi; shuningdek o'ziga xos madaniy-tarixiy tip (Toynbi).`);
+P(8,2,`Arnold Toynbee and Oswald Spengler are known for:`,[`theories of local civilizations`,`the theory of relativity`,`the periodic table`,`the invisible hand`],`Lokal sivilizatsiyalar nazariyasi.`,`Shpengler ("Yevropaning so'nishi") va Toynbi tarixni alohida sivilizatsiyalarning paydo bo'lishi, gullashi va inqirozi sifatida ko'rgan.`);
+P(8,2,`Culture in the broad sense is:`,[`everything created by humans, material and spiritual`,`only theatre and music`,`only nature`,`only language`],`Madaniyat — inson yaratgan hamma narsa.`,`Keng ma'noda madaniyat — insoniyat yaratgan moddiy va ma'naviy boyliklar yig'indisi.`);
+// 9
+P(9,1,`Philosophical anthropology studies:`,[`the nature and essence of man`,`ancient pottery`,`the solar system`,`grammar`],`Inson falsafasi.`,`Falsafiy antropologiya — insonning mohiyati, tabiati, hayot mazmuni haqidagi bo'lim.`);
+P(9,2,`Man is often described as a "biosocial being". This means:`,[`man has both biological and social nature`,`man is only an animal`,`man is only a social role`,`man is a machine`],`Inson — biologik va ijtimoiy mavjudot.`,`Inson biologik (tana, instinktlar) va ijtimoiy (til, mehnat, ong, madaniyat) tabiatlarning birligi.`);
+P(9,2,`The difference between "individual" and "personality" is that personality is:`,[`a set of socially significant qualities formed in society`,`just a biological organism`,`a passport number`,`a genetic code`],`Shaxs — jamiyatda shakllangan sifatlar.`,`Individ — insoniyat turining yakka vakili. Shaxs — ijtimoiy sifatlar, ong, mas'uliyat egasi; jamiyatda shakllanadi.`);
+P(9,3,`Existentialism (Sartre, Camus) focuses on:`,[`human freedom, choice and responsibility`,`atoms and the void`,`market prices`,`mathematical proofs`],`Ekzistensializm — erkinlik va tanlov.`,`Ekzistensializm: inson o'z mohiyatini o'zi yaratadi ("mavjudlik mohiyatdan oldin"), erkinlik va mas'uliyat markaziy.`);
+// 10
+P(10,1,`Axiology is the philosophical study of:`,[`values`,`being`,`logic`,`the cosmos`],`Aksiologiya — qadriyatlar haqida.`,`Aksiologiya (axios — qimmatli) — qadriyatlarning tabiati, turlari va iyerarxiyasi haqidagi ta'limot.`);
+P(10,2,`Which is an example of a SPIRITUAL value?`,[`justice`,`a car`,`a house`,`money`],`Ma'naviy qadriyat — adolat.`,`Moddiy qadriyatlar: uy, mashina, pul. Ma'naviy qadriyatlar: adolat, erkinlik, ezgulik, haqiqat, go'zallik.`);
+P(10,2,`Universal (human) values include:`,[`life, freedom, peace, human dignity`,`only national holidays`,`only family recipes`,`one company's brand`],`Umuminsoniy qadriyatlar.`,`Umuminsoniy qadriyatlar barcha xalqlar uchun ahamiyatli: hayot, tinchlik, erkinlik, inson qadr-qimmati. Milliy qadriyatlar esa muayyan xalqqa xos.`);
+// 11
+P(11,1,`Ethics is the philosophical study of:`,[`morality`,`beauty`,`being`,`numbers`],`Etika — axloq haqida.`,`Etika — axloq, ezgulik va yovuzlik, burch, vijdon haqidagi falsafiy fan.`);
+P(11,2,`"Treat others as you would like to be treated" is known as:`,[`the Golden Rule of morality`,`Occam's razor`,`the law of identity`,`Murphy's law`],`Axloqning oltin qoidasi.`,`Oltin qoida ko'plab madaniyat va dinlarda uchraydi; Kantning kategorik imperativi bilan bog'liq.`);
+P(11,2,`Which concepts are central categories of ethics?`,[`good and evil, duty, conscience`,`mass and energy`,`supply and demand`,`subject and predicate`],`Etika kategoriyalari.`,`Etikaning asosiy kategoriyalari: ezgulik va yovuzlik, burch, vijdon, sha'n, or-nomus, baxt, adolat.`);
+P(11,3,`Aristotle's ethics says virtue is often:`,[`the golden mean between two extremes`,`the maximum of pleasure`,`obedience to any order`,`avoiding all emotions`],`Fazilat — ikki chekka o'rtasidagi o'rta.`,`Aristotel: fazilat — ikki illat orasidagi "oltin o'rtalik". Masalan, jasorat — qo'rqoqlik va telbalarcha botirlik orasida.`);
+// 12
+P(12,1,`Aesthetics is the philosophical study of:`,[`beauty and art`,`morality`,`knowledge`,`logic`],`Estetika — go'zallik va san'at.`,`Estetika — go'zallik, ulug'vorlik, fojiaviylik, kulgililik va san'at haqidagi falsafiy fan. Atamani A. Baumgarten kiritgan.`);
+P(12,2,`Which are the main categories of aesthetics?`,[`the beautiful, the sublime, the tragic, the comic`,`good and evil`,`true and false`,`matter and motion`],`Estetik kategoriyalar.`,`Asosiy estetik kategoriyalar: go'zallik–xunuklik, ulug'vorlik–tubanlik, fojiaviylik, kulgililik.`);
+P(12,2,`Who introduced the term "aesthetics" as a separate philosophical discipline?`,[`Alexander Baumgarten`,`Plato`,`Marx`,`Al-Farabi`],`Baumgarten (XVIII asr).`,`Nemis faylasufi Aleksandr Baumgarten 1750-yillarda estetikani alohida fan sifatida nomladi.`);
+// 13
+P(13,1,`Sustainable development means:`,[`meeting present needs without compromising the ability of future generations to meet theirs`,`maximum profit today at any cost`,`stopping all economic growth`,`only planting trees`],`Barqaror rivojlanish — kelajak avlod manfaatini saqlab.`,`BMT ta'rifi (Brundtland hisoboti, 1987): hozirgi ehtiyojlarni kelajak avlodlarning imkoniyatiga zarar yetkazmasdan qondirish. Uch ustun: iqtisodiy, ijtimoiy, ekologik.`);
+P(13,2,`Which is an example of a GLOBAL problem?`,[`climate change`,`a broken bicycle`,`a local traffic jam`,`a family argument`],`Global — butun insoniyatga taalluqli.`,`Global muammolar: iqlim o'zgarishi, ekologik inqiroz, urush va terrorizm, qashshoqlik, pandemiyalar, resurslar tanqisligi. Masalan, Orol fojiasi — mintaqaviy-global ekologik muammo.`);
+P(13,2,`Globalization is:`,[`the growing interconnection of countries in economy, culture and information`,`the isolation of each country`,`only the use of maps`,`a religious movement`],`Globallashuv — dunyo integratsiyasi.`,`Globallashuv — iqtisodiyot, siyosat, madaniyat va axborotning jahon miqyosida o'zaro bog'lanishi va integratsiyasi.`);
+P(13,3,`Which threat is associated with globalization in the information sphere?`,[`cyberterrorism and spread of destructive ideas`,`the growth of local farming`,`higher literacy`,`better translation tools`],`Axborot xurujlari, kiberterrorizm.`,`Sillabus ta'kidlaydi: globallashuv sharoitida kiberterrorizm, kiberbulling va zararli g'oyalarga qarshi "mafkuraviy immunitet" kerak.`);
+// 14
+P(14,1,`Corruption is:`,[`the abuse of entrusted power for private gain`,`any form of trade`,`paying taxes`,`a type of election`],`Korrupsiya — mansabni shaxsiy manfaat uchun suiiste'mol qilish.`,`Korrupsiya — lavozim yoki ishonib topshirilgan vakolatdan shaxsiy (yoki uchinchi shaxs) manfaati uchun foydalanish: pora, tanish-bilishchilik, mablag'ni o'zlashtirish.`);
+P(14,2,`Which is a form of corruption?`,[`bribery`,`volunteering`,`paying a legal fee`,`public tender with open results`],`Poraxo'rlik.`,`Korrupsiya shakllari: poraxo'rlik, nepotizm (qarindoshlarni ishga olish), mablag'ni o'zlashtirish, mansabni suiiste'mol qilish.`);
+P(14,2,`Which measure helps fight corruption?`,[`transparency and public control`,`hiding government spending`,`removing all laws`,`banning the press`],`Shaffoflik va jamoatchilik nazorati.`,`Korrupsiyaga qarshi mexanizmlar: shaffoflik, elektron davlat xizmatlari, jamoatchilik nazorati, mustaqil sud, huquqiy ong va madaniyat.`);
+P(14,3,`Which is a social CONSEQUENCE of corruption?`,[`loss of public trust in institutions`,`faster honest competition`,`lower prices for everyone`,`stronger rule of law`],`Davlat institutlariga ishonch yo'qoladi.`,`Korrupsiya oqibatlari: ishonch yo'qolishi, adolatsizlik, investitsiya kamayishi, iqtisodiy o'sish sekinlashishi, qonun ustuvorligi zaiflashishi.`);
+FQ.forEach((x,i)=>x.n=i+1);
+
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -827,7 +1017,17 @@ const SUBJ={
   groups:[["Grammatika",[0,3,7]],["Lug'at va so'z yasalishi",[1,2,4,5,8,9]],["Akademik yozuv",[6,10]]],
   title:'Ingliz tili 1 finaliga <span>tayyormisiz?</span>',lead:"Kurs sillabusidagi 10 mavzu va yozma ishlar (email, xat, CV) bo'yicha 89 ta test. Har savolga o'zbekcha tushuntirish.",
   src:"Sillabus mavzulari bo'yicha.",tag:'89 savol · sillabus',quote:'«The limits of my language mean the limits of my world» <i>— L. Wittgenstein</i>',glyph:['Aa','Bb','the','-tion','e.g.','Dear'],
-  note:"LMS'da ingliz tili uchun tayyor test banki yo'q edi. Bu savollar kurs sillabusidagi grammatika, lug'at va yozuv mavzulari asosida tuzilgan."}
+  note:"LMS'da ingliz tili uchun tayyor test banki yo'q edi. Bu savollar kurs sillabusidagi grammatika, lug'at va yozuv mavzulari asosida tuzilgan."},
+ prog:{id:'prog',name:'Dasturlash (Python)',big:'</>',cls:'s-prog',Q:GQ,T:GT,key:'ttpu-prog1-v1',none:false,hard:q=>q.d>=3,
+  groups:[["Python asoslari",[0,1,2]],["Boshqaruv va funksiyalar",[3,4,5]],["Ma'lumot tuzilmalari",[6,7,9]],["Sanoq sistemalari",[8]]],
+  title:'Dasturlash: <span>Python</span>',lead:"LMS'dagi ma'ruza slaydlari mavzulari bo'yicha 78 ta savol: kod natijasini toping, xatoni aniqlang. Har biriga o'zbekcha tushuntirish.",
+  src:"Ma'ruza mavzulari bo'yicha.",tag:'78 savol · ma\'ruzalar',glyph:['def','for','[ ]','{ }','0b1010','print'],quote:'«Simple is better than complex» <i>— The Zen of Python</i>',
+  note:"LMS'da dasturlash uchun tayyor test banki yo'q, faqat ma'ruza slaydlari bor. Savollar o'sha mavzular asosida tuzilgan, barcha kod natijalari Python'da tekshirilgan."},
+ philo:{id:'philo',name:'Falsafa',big:'Φ',cls:'s-philo',Q:FQ,T:FT,key:'ttpu-philo1-v1',none:false,hard:q=>q.d>=3,
+  groups:[["Falsafa tarixi",[0,1,2]],["Borliq, taraqqiyot, bilish",[3,4,5,6]],["Jamiyat va inson",[7,8,9]],["Qadriyatlar, axloq, go'zallik",[10,11,12]],["Zamonaviy muammolar",[13,14]]],
+  title:'Falsafa: <span>savollar va javoblar</span>',lead:"Sillabusdagi 15 ta ma'ruza mavzusi bo'yicha 68 ta test: atamalar, faylasuflar, qonunlar. Har savolga qisqa tushuntirish.",
+  src:"Sillabusdagi 15 ta ma'ruza tartibida.",tag:'68 savol · 15 mavzu',glyph:['Φ','λόγος','Platon','Kant','Forobiy','Ibn Sino'],quote:'«Bilim — kuch» <i>— F. Bekon</i>',
+  note:"LMS'da falsafa uchun faqat video ma'ruzalar va sillabus bor. Savollar sillabusdagi 15 mavzu asosida tuzilgan. Diqqat: falsafa finali yozma ish shaklida, bu testlar mavzularni takrorlash uchun."}
 };
 let C=null,Q0=[],T0=[],st=null,byN={};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
