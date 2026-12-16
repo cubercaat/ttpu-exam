@@ -1,4 +1,4 @@
-# TTPU 1-semestr — Final tayyorgarlik
+# TTPU Exam — 1-semestr final tayyorgarlik
 
 Matematika 1, Fizika 1 va Ingliz tili 1 fanlaridan finalga tayyorlanish uchun test sayti.
 
@@ -19,4 +19,4 @@ Zafarga rahmat deyishni unutmang!
 - Xato daftar va qiyin savollar bo'limi
 - Natijalar faqat sizning brauzeringizda saqlanadi
 
-Tayyorladi: Zafar
+Muallif: Zafar

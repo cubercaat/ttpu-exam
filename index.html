@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TTPU 1-semestr — Final tayyorgarlik</title>
-<meta name="claude:search" content="Interactive exam trainer for first-semester university finals in Mathematics 1, Physics 1 and English 1. A subject picker opens to topic practice, a 20-question timed exam, endless practice, step-by-step solutions and a mistake notebook. Practice by topic, take a timed 12-question mock exam, drill hard questions, and review a mistake notebook styled like lined paper. Uzbek interface with short solution hints, like a quiz app or flashcard trainer.">
+<title>TTPU Exam — 1-semestr final tayyorgarlik</title>
+<meta name="claude:search" content="Interactive exam trainer for first-semester university finals in Mathematics 1, Physics 1 and English 1. A subject picker opens to topic practice, a 20-question timed exam, endless practice, step-by-step solutions and a mistake notebook. Uzbek interface, like a quiz app or flashcard trainer.">
 <meta name="description" content="TTPU 1-semestr finallariga tayyorgarlik: Matematika, Fizika, Ingliz tili. 20 talik imtihon, cheksiz mashq, to'liq yechimlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -194,6 +194,58 @@ details.full .sol{padding:2px 16px 14px;line-height:1.75;overflow-x:auto;overflo
 .why b{font-weight:800}
 .note-eng{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;color:var(--mut);font-size:14px;margin-bottom:14px}
 .streak{background:var(--okbg);color:var(--ok);border-color:transparent}
+
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:Unbounded;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo b{width:34px;height:34px;border-radius:10px;background:#ffd84a;color:#0b1a5c;display:grid;place-items:center;font-family:serif;font-style:italic;font-size:22px}
+.logo span{color:#ffd84a}
+.motto{font-family:Georgia,'Times New Roman',serif;color:#cdd5ff;font-size:15px;border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:6px 14px}
+.motto i{color:#fff}
+.quote{font-family:Georgia,'Times New Roman',serif;font-size:14px;color:rgba(255,255,255,.85);border-left:3px solid var(--acc);padding:2px 0 2px 12px;max-width:52ch}
+.quote i{color:rgba(255,255,255,.6)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 0;max-width:720px}
+.stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.stats b{display:block;font-family:Unbounded;font-size:24px;color:#ffd84a;line-height:1.1}
+.stats span{color:#cdd5ff;font-size:13px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.how div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px;align-items:start}
+.how b{grid-row:span 2;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:Unbounded;font-size:14px}
+.how span{font-weight:800}.how small{color:#9fb0ff;font-size:13px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr)}}
+/* notebook v2 */
+.bk-top{margin:8px 0 12px}
+.bk-hero{background:var(--navy);color:#fff;border-radius:24px;padding:24px;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;position:relative;overflow:hidden}
+.bk-hero:after{content:"✗";position:absolute;right:-10px;top:-40px;font-size:200px;font-family:Unbounded;opacity:.06;line-height:1}
+.bk-hero h2{font-size:clamp(26px,4vw,38px);margin:4px 0 6px}
+.bk-hero p{margin:0;color:#cdd5ff;max-width:56ch}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.bk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.bk-stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.bk-stats b{display:block;font-family:Unbounded;font-size:24px}
+.bk-stats span{color:var(--mut);font-size:13px;font-weight:700}
+.bk-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.fchip{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:7px 14px;font-weight:700;font-size:14px;min-height:40px}
+.fchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mc{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:18px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--sh);overflow-x:auto;overflow-y:hidden}
+.mc header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--mut)}
+.mc .num{font-family:Unbounded;color:var(--ink)}
+.mc .tp2{background:var(--bg);border-radius:20px;padding:3px 10px}
+.prog2{margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.prog2 i{width:22px;height:8px;border-radius:4px;background:var(--line)}
+.prog2 i.on{background:var(--ok)}
+.prog2 small{margin-left:4px}
+.mq{font-size:17px;margin-bottom:12px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cmp>div,.key{border-radius:14px;padding:10px 14px;overflow-x:auto;overflow-y:hidden}
+.cmp small,.key small{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.cw{background:var(--badbg);color:var(--bad)}.cw div{color:var(--ink)}
+.cr{background:var(--okbg);color:var(--ok)}.cr div{color:var(--ink);font-weight:700}
+.key{background:var(--bg);margin-top:10px}
+.sm2{padding:8px 16px;min-height:40px;font-size:14px;border-radius:10px}
+.empty2{text-align:center;padding:46px 10px;background:var(--card);border:1px dashed var(--line);border-radius:20px}
+.empty2 .ok{width:56px;height:56px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;margin:0 auto 10px;font-size:26px;font-weight:800}
+.mc .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.empty2 h3{margin:0 0 4px}.empty2 p{margin:0;color:var(--mut)}
 </style>
 </head>
 <body data-s="">
@@ -204,10 +256,12 @@ details.full .sol{padding:2px 16px 14px;line-height:1.75;overflow-x:auto;overflo
 <g fill="#fff" stroke="none" font-family="serif" font-style="italic" font-size="34" opacity=".9"><text x="760" y="120">∫ f(x)dx</text><text x="1040" y="300">F = ma</text><text x="700" y="520">det A</text><text x="980" y="600">Aa Bb</text><text x="880" y="210">π</text><text x="1100" y="460">v = s/t</text></g>
 </svg>
 <div class="wrap">
-<span class="brand"><i>Z</i>Zafar tayyorladi · TTPU, 1-semestr</span>
+<div class="topline"><span class="logo"><b>∂</b>TTPU<span>Exam</span></span><span class="motto"><i>Scientia potentia est</i> — Bilim — kuch</span></div>
 <h1 class="thanks">Zafarga rahmat deyishni <span>unutmang <span class="heart">♥</span></span></h1>
 <p class="lead">Final imtihonlarga tayyorgarlik sayti. Fanni tanlang: mavzu bo'yicha, aralash, 20 talik imtihon yoki cheksiz mashq. Har bir savolga qisqa izoh va to'liq yechim bor.</p>
 <div class="subs" id="subs"></div>
+<div class="stats" id="lstats"></div>
+<div class="how"><div><b>1</b><span>Fanni tanlang</span><small>Mavzu, variant yoki aralash rejim</small></div><div><b>2</b><span>Savollarni ishlang</span><small>Har javobdan keyin izoh va to'liq yechim</small></div><div><b>3</b><span>Xatolarni yoping</span><small>Xato daftar: 2 marta to'g'ri ishlasangiz o'chadi</small></div></div>
 <p class="lfoot">Natijalaringiz faqat shu brauzerda saqlanadi. Do'stlaringizga ham ulashing.</p>
 </div>
 </section>
@@ -220,7 +274,7 @@ details.full .sol{padding:2px 16px 14px;line-height:1.75;overflow-x:auto;overflo
 </svg>
 <div class="wrap">
 <div>
-<div class="subbar"><button class="b2" id="toSubs">← Fanlar</button><span class="brand"><i>Z</i>Zafar tayyorladi · TTPU</span></div>
+<div class="subbar"><button class="b2" id="toSubs">← Fanlar</button><span class="quote" id="hQuote"></span></div>
 <h1 id="hTitle"></h1>
 <p class="lead" id="hLead"></p>
 <div class="cta"><button class="b1" id="hExam">20 talik imtihon</button><button class="b2" id="hEndless">Cheksiz mashq</button></div>
@@ -278,12 +332,15 @@ details.full .sol{padding:2px 16px 14px;line-height:1.75;overflow-x:auto;overflo
 <section id="result" hidden></section>
 
 <section id="book" hidden>
-<div class="nbhead"><div><button class="ghost" id="bBack">← Orqaga</button><h2 style="margin-top:14px">Xato daftar</h2><p class="sub" style="margin:4px 0 0;color:var(--mut)">Xato qilgan savol shu yerga yoziladi. Uni ketma-ket 2 marta to'g'ri ishlasangiz, daftardan o'chadi.</p></div><button class="btn" id="bRedo">Hammasini qayta ishlash</button></div>
-<div class="paper" id="paper"></div>
+<div class="bk-top"><button class="ghost" id="bBack">← Orqaga</button></div>
+<div class="bk-hero"><div><span class="eyebrow" id="bkSubj"></span><h2>Xato daftar</h2><p>Xato qilgan har bir savol shu yerga tushadi. Ketma-ket 2 marta to'g'ri ishlasangiz, daftardan o'zi o'chadi.</p></div><button class="b1" id="bRedo">Hammasini qayta ishlash</button></div>
+<div class="bk-stats" id="bkStats"></div>
+<div class="bk-filter" id="bkFilter"></div>
+<div id="paper"></div>
 </section>
 </main>
 
-<footer id="foot" hidden><div class="wrap"><span><b>Zafar</b> tayyorladi · <span id="fName"></span> · TTPU, 1-semestr</span><span>Natijalar faqat sizning brauzeringizda saqlanadi. <button class="sm" id="reset">Bu fanni qaytadan boshlash</button></span></div></footer>
+<footer id="foot" hidden><div class="wrap"><span><b>TTPU Exam</b> · <span id="fName"></span> · Muallif: Zafar</span><span>Natijalar faqat sizning brauzeringizda saqlanadi. <button class="sm" id="reset">Bu fanni qaytadan boshlash</button></span></div></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -761,15 +818,15 @@ const SUBJ={
  math:{id:'math',name:'Matematika 1',big:'∑',cls:'s-math',Q:Q,T:TOPICS,key:'ttpu-math1-v1',none:true,hard:q=>q.d===4,
   groups:[["Algebra asoslari",[0,1,2,3,4,5,6]],["Matritsalar va sistemalar",[7,8,9,10]],["Funksiyalar",[11,12,13,14,15]],["Trigonometriya va limitlar",[16,17,18,19]]],
   title:'Matematika 1 finaliga <span>tayyormisiz?</span>',lead:"LMS'dagi 100 ta namunaviy savol, 20 mavzu. Variantlar imtihondagidek aralashadi, har savolga qisqa izoh va bosqichma-bosqich to'liq yechim.",
-  src:"LMS'dagi tartibda, 4 bo'limga ajratilgan.",tag:'100 savol · LMS',date:[2026,11,19],glyph:['∫','lim','det A','eˣ','π','Σ'],real:true},
+  src:"LMS'dagi tartibda, 4 bo'limga ajratilgan.",tag:'100 savol · LMS',quote:'«Matematika — fanlar malikasi» <i>— C. F. Gauss</i>',date:[2026,11,19],glyph:['∫','lim','det A','eˣ','π','Σ'],real:true},
  phys:{id:'phys',name:'Fizika 1',big:'F',cls:'s-phys',Q:PQ,T:PT,key:'ttpu-phys1-v1',none:false,hard:q=>q.d>=3,
   groups:[["Kinematika",[0,1,2,4]],["Dinamika va moment",[3,5,7]],["Vektorlar",[6]]],
   title:'Fizika 1 finaliga <span>tayyormisiz?</span>',lead:"LMS'dagi 10 ta imtihon namunasi (Variant 1–10), jami 80 savol. Har biri yechib chiqilgan: qisqa izoh va to'liq yechim.",
-  src:"Mavzular bo'yicha yoki LMS variantlari bo'yicha ishlang.",tag:'80 savol · 10 variant',glyph:['F=ma','v₀','g','τ','a','Δx'],variants:10},
+  src:"Mavzular bo'yicha yoki LMS variantlari bo'yicha ishlang.",tag:'80 savol · 10 variant',quote:'«Tabiat kitobi matematika tilida yozilgan» <i>— G. Galiley</i>',glyph:['F=ma','v₀','g','τ','a','Δx'],variants:10},
  eng:{id:'eng',name:'Ingliz tili 1',big:'Aa',cls:'s-eng',Q:EQ,T:ET,key:'ttpu-eng1-v1',none:false,hard:q=>q.d>=3,
   groups:[["Grammatika",[0,3,7]],["Lug'at va so'z yasalishi",[1,2,4,5,8,9]],["Akademik yozuv",[6,10]]],
   title:'Ingliz tili 1 finaliga <span>tayyormisiz?</span>',lead:"Kurs sillabusidagi 10 mavzu va yozma ishlar (email, xat, CV) bo'yicha 89 ta test. Har savolga o'zbekcha tushuntirish.",
-  src:"Sillabus mavzulari bo'yicha.",tag:'89 savol · sillabus',glyph:['Aa','Bb','the','-tion','e.g.','Dear'],
+  src:"Sillabus mavzulari bo'yicha.",tag:'89 savol · sillabus',quote:'«The limits of my language mean the limits of my world» <i>— L. Wittgenstein</i>',glyph:['Aa','Bb','the','-tion','e.g.','Dear'],
   note:"LMS'da ingliz tili uchun tayyor test banki yo'q edi. Bu savollar kurs sillabusidagi grammatika, lug'at va yozuv mavzulari asosida tuzilgan."}
 };
 let C=null,Q0=[],T0=[],st=null,byN={};
@@ -781,19 +838,21 @@ const bookList=()=>Q0.filter(q=>st.w[q.n]).map(q=>q.n);
 let toastT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2200)}
 
 function landing(){
-  clearInterval(tick);S=null;C=null;document.body.dataset.s='';
+  clearInterval(tick);S=null;C=null;document.body.dataset.s='';document.title='TTPU Exam — 1-semestr final tayyorgarlik';
   $('landing').hidden=false;['hero','main','foot'].forEach(i=>$(i).hidden=true);
   $('subs').innerHTML=Object.values(SUBJ).map(s=>{const x=load(s.key),ok=s.Q.filter(q=>x.r[q.n]===1).length;
     return `<button class="sub3 ${s.cls}" data-s="${s.id}"><span class="big">${s.big}</span><span class="tag">${s.tag}</span><h3>${s.name}</h3><span class="d">${ok}/${s.Q.length} to'g'ri yechilgan</span><span class="bar"><i style="width:${ok/s.Q.length*100}%"></i></span><span class="go">→</span></button>`}).join('');
+  const tq=Object.values(SUBJ).reduce((a,s)=>a+s.Q.length,0);
+  $('lstats').innerHTML=`<div><b>${Object.keys(SUBJ).length}</b><span>fan</span></div><div><b>${tq}</b><span>savol</span></div><div><b>${tq}</b><span>to'liq yechim</span></div><div><b>∞</b><span>cheksiz mashq</span></div>`;
   if(location.hash)history.replaceState(null,'',location.pathname);
   scrollTo(0,0);
 }
 function openSubj(id){
   C=SUBJ[id];if(!C)return landing();
   Q0=C.Q;T0=C.T;st=load(C.key);byN={};Q0.forEach(q=>byN[q.n]=q);
-  document.body.dataset.s=id;document.title=C.name+' — Final tayyorgarlik';
+  document.body.dataset.s=id;document.title=C.name+' — TTPU Exam';
   $('landing').hidden=true;['hero','main','foot'].forEach(i=>$(i).hidden=false);
-  $('hTitle').innerHTML=C.title;$('hLead').textContent=C.lead;$('fName').textContent=C.name;
+  $('hTitle').innerHTML=C.title;$('hQuote').innerHTML=C.quote||'';$('hLead').textContent=C.lead;$('fName').textContent=C.name;
   const pos=[[700,80],[1080,300],[760,380],[1090,120],[860,60],[40,400]];
   $('glyphs').innerHTML=C.glyph.map((g,i)=>`<text x="${pos[i][0]}" y="${pos[i][1]}">${g}</text>`).join('');
   $('mReal').hidden=!C.real;
@@ -804,10 +863,10 @@ function openSubj(id){
   home();
 }
 
-function record(n,ok){
+function record(n,ok,ans){
   st.r[n]=ok?1:0;
   if(ok){if(st.w[n]){st.w[n].k=(st.w[n].k||0)+1;if(st.w[n].k>=2){delete st.w[n];return 'out'}}}
-  else{const w=st.w[n]||{c:0,k:0};w.c++;w.k=0;st.w[n]=w;return 'in'}
+  else{const w=st.w[n]||{c:0,k:0};w.c++;w.k=0;if(ans)w.a=ans;w.d=Date.now();st.w[n]=w;return 'in'}
 }
 function build(q){
   let list=q.o.map((t,i)=>({t,c:i===0}));
@@ -879,7 +938,7 @@ function choose(k){
   const it=S.items[S.i];
   if(!S.exam&&it.pick!=null)return;
   it.pick=k;
-  if(!S.exam){const c=it.opts[k].c;it.note=record(it.n,c);save();if(S.endless){S.streak=c?S.streak+1:0;show();return}}
+  if(!S.exam){const c=it.opts[k].c;it.note=record(it.n,c,ansText(it));save();if(S.endless){S.streak=c?S.streak+1:0;show();return}}
   paint();
   $('qProg').style.width=((S.i+1)/S.items.length*100)+'%';
   if(S.exam)$('dots').children[S.i].classList.add('a');
@@ -892,7 +951,7 @@ function finish(){
   const items=S.endless?S.items.filter(x=>x.pick!=null):S.items;
   if(!items.length){home();return}
   let ok=0;
-  items.forEach(it=>{const c=it.pick!=null&&it.opts[it.pick].c;if(c)ok++;if(S.exam)record(it.n,c)});
+  items.forEach(it=>{const c=it.pick!=null&&it.opts[it.pick].c;if(c)ok++;if(S.exam)record(it.n,c,ansText(it))});
   const tot=items.length,pct=Math.round(ok/tot*100);
   if(S.exam&&(st.best==null||pct>st.best))st.best=pct;
   save();
@@ -910,6 +969,7 @@ function finish(){
   if($('toBook'))$('toBook').onclick=book;
   view('result');
 }
+const ansText=it=>it.pick==null?'Javob berilmagan':it.opts[it.pick].none?NONE:it.opts[it.pick].t;
 function examStart(n,mins){
   n=n||20;mins=mins||60;
   // spread questions over topics as evenly as possible
@@ -920,11 +980,25 @@ function examStart(n,mins){
 }
 function endless(){start([pickEndlessInit()],'endless','Cheksiz mashq')}
 function pickEndlessInit(){const bk=bookList(),nw=Q0.filter(q=>st.r[q.n]==null).map(q=>q.n),p=bk.length?bk:nw.length?nw:Q0.map(q=>q.n);return p[Math.random()*p.length|0]}
+let bkF=-1;
 function book(){
   clearInterval(tick);S=null;
-  const list=bookList().sort((a,b)=>st.w[b].c-st.w[a].c);
-  $('bRedo').hidden=!list.length;
-  $('paper').innerHTML=list.length?list.map(n=>{const q=byN[n];return `<div class="entry"><div class="hd"><span>№${n}</span><span>·</span><span>${T0[q.t]}</span><span class="x">${st.w[n].c} marta xato</span>${st.w[n].k?`<span class="chip d1">${st.w[n].k}/2 to'g'ri</span>`:''}</div><div>${q.q}</div><div class="ans"><b>Javob:</b> ${q.o[0]}</div><div class="hw">${q.h}</div>${full(q,false)}<div class="acts"><button class="sm" data-one="${n}">Qayta ishlash</button><button class="sm" data-rm="${n}">Tushundim, o'chirish</button></div></div>`}).join(''):`<div class="empty">Daftar hozircha toza ✓<br>Xato qilgan savollaringiz shu yerga yoziladi.</div>`;
+  const all=bookList();
+  $('bkSubj').textContent=C.name;
+  $('bRedo').hidden=!all.length;
+  const tot=all.reduce((a,n)=>a+st.w[n].c,0),half=all.filter(n=>st.w[n].k).length;
+  const topics=[...new Set(all.map(n=>byN[n].t))].sort((a,b)=>a-b);
+  if(bkF>=0&&!topics.includes(bkF))bkF=-1;
+  $('bkStats').innerHTML=all.length?`<div><b>${all.length}</b><span>savol daftarda</span></div><div><b>${tot}</b><span>jami xato</span></div><div><b>${half}</b><span>yopilish arafasida (1/2)</span></div><div><b>${topics.length}</b><span>mavzuda xato bor</span></div>`:'';
+  $('bkFilter').innerHTML=topics.length>1?`<button class="fchip${bkF<0?' on':''}" data-f="-1">Hammasi · ${all.length}</button>`+topics.map(t=>`<button class="fchip${bkF===t?' on':''}" data-f="${t}">${T0[t]} · ${all.filter(n=>byN[n].t===t).length}</button>`).join(''):'';
+  const list=all.filter(n=>bkF<0||byN[n].t===bkF).sort((a,b)=>st.w[b].c-st.w[a].c||(st.w[b].d||0)-(st.w[a].d||0));
+  $('paper').innerHTML=list.length?list.map(n=>{const q=byN[n],w=st.w[n];
+    return `<article class="mc"><header><span class="num">№${n}</span><span class="tp2">${T0[q.t]}</span><span class="x">${w.c} marta xato</span><span class="prog2" title="Yopish uchun ketma-ket 2 marta to'g'ri"><i class="${w.k>=1?'on':''}"></i><i></i><small>${w.k||0}/2</small></span></header>
+    <div class="mq">${q.q}</div>
+    <div class="cmp">${w.a?`<div class="cw"><small>Siz tanlagan</small><div>✗ ${w.a}</div></div>`:''}<div class="cr"><small>To'g'ri javob</small><div>✓ ${q.o[0]}</div></div></div>
+    <div class="key"><small>Asosiy g'oya</small><div>${q.h}</div></div>
+    ${full(q,false)}
+    <div class="acts"><button class="btn sm2" data-one="${n}">Qayta ishlash</button><button class="sm" data-rm="${n}">Tushundim, o'chirish</button></div></article>`}).join(''):`<div class="empty2"><div class="ok">✓</div><h3>Daftar toza</h3><p>Xato qilgan savollaringiz shu yerga yoziladi, yechimi bilan.</p></div>`;
   math($('paper'));
   view('book');
 }
@@ -956,8 +1030,9 @@ $('mHard').onclick=()=>start(Q0.filter(C.hard).map(q=>q.n),'practice','Qiyin sav
 $('mExam').onclick=$('hExam').onclick=()=>examStart(20,60);
 $('mReal').onclick=()=>examStart(12,50);
 $('mEndless').onclick=$('hEndless').onclick=endless;
-$('mBook').onclick=book;$('bBack').onclick=home;
-$('bRedo').onclick=()=>start(bookList(),'practice','Xato daftar');
+$('mBook').onclick=()=>{bkF=-1;book()};$('bBack').onclick=home;
+$('bRedo').onclick=()=>start(bookList().filter(n=>bkF<0||byN[n].t===bkF),'practice','Xato daftar');
+$('bkFilter').onclick=e=>{const b=e.target.closest('[data-f]');if(b){bkF=+b.dataset.f;book()}};
 $('paper').onclick=e=>{const a=e.target.closest('[data-one]'),b=e.target.closest('[data-rm]');
   if(a)start([+a.dataset.one],'practice','Xato daftar');
   if(b){delete st.w[b.dataset.rm];save();toast("Daftardan o'chirildi");book()}};
